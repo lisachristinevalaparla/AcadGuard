@@ -1,0 +1,2079 @@
+[
+  {
+    "id": "G001",
+    "question": "exam pattern",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_30"
+    ],
+    "gold_pages": [
+      3
+    ],
+    "question_type": "generic",
+    "split": "dev",
+    "evidence": "Questions out of 6 Questions are to be answered with each carrying 14 marks . Part-A & Part-B put together gives",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "exam",
+          "pattern"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G002",
+    "question": "attendance rule",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_4"
+    ],
+    "gold_pages": [
+      4
+    ],
+    "question_type": "generic",
+    "split": "dev",
+    "evidence": "4. Attendance Requirements 1. A student is eligible to write the University examinations if he acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "attendance",
+          "rule"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G003",
+    "question": "credit requirements",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_2"
+    ],
+    "gold_pages": [
+      2
+    ],
+    "question_type": "generic",
+    "split": "test",
+    "evidence": "2. The candidate shall register for 180 credits and secure all the 180 credits. 2. Courses",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.5,
+        "matched_terms": [
+          "credit"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G004",
+    "question": "Under R16, what is the minimum aggregate attendance required to write university exams?",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_4"
+    ],
+    "gold_pages": [
+      4
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "4. Attendance Requirements 1. A student is eligible to write the University examinations if he acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.86,
+        "matched_terms": [
+          "minimum",
+          "aggregate",
+          "attendance",
+          "required",
+          "write",
+          "university"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G005",
+    "question": "Under R16, what is the condonation attendance threshold on medical grounds?",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_3"
+    ],
+    "gold_pages": [
+      4
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "3. Shortage of Attendance below 65% in aggregate shall not be condoned. 4. A student who",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "weak",
+        "overlap_ratio": 0.4,
+        "matched_terms": [
+          "condonation",
+          "attendance"
+        ]
+      }
+    },
+    "verification_status": "needs_human",
+    "needs_human_reason": "answers_question=weak (overlap=0.4)"
+  },
+  {
+    "id": "G006",
+    "question": "Under R16, how are internal mid-term marks weighted?",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_30"
+    ],
+    "gold_pages": [
+      3
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "30. Internal Marks can be calculated with 80% weightage for best of the two Mids and 20% weightage for other Mid",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.8,
+        "matched_terms": [
+          "internal",
+          "mid",
+          "marks",
+          "weighted"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G007",
+    "question": "Under R16, what is the minimum pass mark in end semester examination?",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_5"
+    ],
+    "gold_pages": [
+      4
+    ],
+    "question_type": "specific",
+    "split": "test",
+    "evidence": "5. Minimum Academic Requirements The following academic requirements have to be satisfied in addition to the attendance",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "minimum",
+          "pass",
+          "mark",
+          "end",
+          "semester",
+          "examination"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G008",
+    "question": "Under R16, how are SGPA and CGPA computed?",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_7"
+    ],
+    "gold_pages": [
+      5
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "7. CGPA Marks Range Theory (Max \u2013 100) Marks Range Lab (Max \u2013 75) Letter Grade Level Grade Point \u2265 90 \u2265 67 >90",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "sgpa",
+          "cgpa",
+          "computed"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G009",
+    "question": "Under R16, what are the promotion rules to the next year?",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_3"
+    ],
+    "gold_pages": [
+      8
+    ],
+    "question_type": "specific",
+    "split": "test",
+    "evidence": "3. Promotion Rule A student shall be promoted from second year to third year if he fulfills the minimum attendance",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.75,
+        "matched_terms": [
+          "promotion",
+          "rules",
+          "year"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G010",
+    "question": "Under R16, what is the CIE and SEE marks split for theory courses?",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_30"
+    ],
+    "gold_pages": [
+      3
+    ],
+    "question_type": "synonym",
+    "split": "dev",
+    "evidence": "Questions out of 6 Questions are to be answered with each carrying 14 marks . Part-A & Part-B put together gives",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.67,
+        "matched_terms": [
+          "cie",
+          "see",
+          "marks",
+          "theory"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G011",
+    "question": "Under R16, what is the backlog or supplementary exam rule?",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_6"
+    ],
+    "gold_pages": [
+      9
+    ],
+    "question_type": "synonym",
+    "split": "test",
+    "evidence": "other subjects the candidate(s) has (have) already appeared and shall not be permitted to appear for the remaining",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.5,
+        "matched_terms": [
+          "exam",
+          "rule"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G012",
+    "question": "Under R16, what is the minimum attendance requirement?",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_4"
+    ],
+    "gold_pages": [
+      4
+    ],
+    "question_type": "follow-up",
+    "split": "dev",
+    "evidence": "4. Attendance Requirements 1. A student is eligible to write the University examinations if he acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "minimum",
+          "attendance",
+          "requirement"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G013",
+    "question": "And what if attendance is below 75%?",
+    "regulation": "R16",
+    "doc_id": "R16_REGULATIONS",
+    "gold_clause_ids": [
+      "R16_SEC_3"
+    ],
+    "gold_pages": [
+      4
+    ],
+    "question_type": "follow-up",
+    "split": "dev",
+    "evidence": "3. Shortage of Attendance below 65% in aggregate shall not be condoned. 4. A student who",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "attendance",
+          "75%"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G014",
+    "question": "In R16, what is the college mess fee refund policy?",
+    "regulation": "R16",
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "not_in_pdf",
+    "split": "test",
+    "evidence": "Full-text search across all R16 PDFs for ['mess fee', 'mess refund'] returned 0 hits.",
+    "not_in_pdf_proof": {
+      "mess fee": 0,
+      "mess refund": 0
+    },
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "not_in_pdf": {
+        "terms": [
+          "mess fee",
+          "mess refund",
+          "mess charges",
+          "hostel mess",
+          "canteen fee",
+          "dining"
+        ],
+        "per_pdf_hits": {
+          "R16-GRACE-MARKS.pdf": {
+            "mess fee": 0,
+            "mess refund": 0,
+            "mess charges": 0,
+            "hostel mess": 0,
+            "canteen fee": 0,
+            "dining": 0
+          },
+          "R16-REGULATIONS.pdf": {
+            "mess fee": 0,
+            "mess refund": 0,
+            "mess charges": 0,
+            "hostel mess": 0,
+            "canteen fee": 0,
+            "dining": 0
+          }
+        },
+        "total_hits": 0,
+        "scanned_pdfs": [
+          "R16-GRACE-MARKS.pdf"
+        ]
+      }
+    },
+    "verification_status": "needs_human",
+    "needs_human_reason": "scanned PDF not searchable"
+  },
+  {
+    "id": "G015",
+    "question": "In R16, what is the campus bus pass renewal deadline?",
+    "regulation": "R16",
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "not_in_pdf",
+    "split": "test",
+    "evidence": "Full-text search across all R16 PDFs for ['bus pass', 'bus fee'] returned 0 hits.",
+    "not_in_pdf_proof": {
+      "bus pass": 0,
+      "bus fee": 0
+    },
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "not_in_pdf": {
+        "terms": [
+          "bus pass",
+          "bus fee",
+          "transport pass",
+          "college bus",
+          "bus card"
+        ],
+        "per_pdf_hits": {
+          "R16-GRACE-MARKS.pdf": {
+            "bus pass": 0,
+            "bus fee": 0,
+            "transport pass": 0,
+            "college bus": 0,
+            "bus card": 0
+          },
+          "R16-REGULATIONS.pdf": {
+            "bus pass": 0,
+            "bus fee": 0,
+            "transport pass": 0,
+            "college bus": 0,
+            "bus card": 0
+          }
+        },
+        "total_hits": 0,
+        "scanned_pdfs": [
+          "R16-GRACE-MARKS.pdf"
+        ]
+      }
+    },
+    "verification_status": "needs_human",
+    "needs_human_reason": "scanned PDF not searchable"
+  },
+  {
+    "id": "G016",
+    "question": "exam pattern",
+    "regulation": "R19",
+    "doc_id": "R19_REGULATION_RULES",
+    "gold_clause_ids": [
+      "R19_REGULATION_RULES_P2"
+    ],
+    "gold_pages": [
+      2
+    ],
+    "question_type": "generic",
+    "split": "dev",
+    "evidence": "external examiner. (vii) For the subject having design and / or drawing, (such as Engineering Graphics, Engineering",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "exam",
+          "pattern"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G017",
+    "question": "attendance rule",
+    "regulation": "R19",
+    "doc_id": "R19_REGULATION_RULES",
+    "gold_clause_ids": [
+      "R19_SEC_4"
+    ],
+    "gold_pages": [
+      3
+    ],
+    "question_type": "generic",
+    "split": "dev",
+    "evidence": "4. Attendance Requirements: i. A student is eligible to write the University examinations if lie acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "attendance",
+          "rule"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G018",
+    "question": "credit requirements",
+    "regulation": "R19",
+    "doc_id": "R19_REGULATION_RULES",
+    "gold_clause_ids": [
+      "R19_SEC_2"
+    ],
+    "gold_pages": [
+      1
+    ],
+    "question_type": "generic",
+    "split": "test",
+    "evidence": "2. The candidate shall register for 160 credits and secure all the 160 credits. The medium of instruction for",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.5,
+        "matched_terms": [
+          "credit"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G019",
+    "question": "Under R19, what is the minimum aggregate attendance required to write university exams?",
+    "regulation": "R19",
+    "doc_id": "R19_REGULATION_RULES",
+    "gold_clause_ids": [
+      "R19_SEC_4"
+    ],
+    "gold_pages": [
+      3
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "4. Attendance Requirements: i. A student is eligible to write the University examinations if lie acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.86,
+        "matched_terms": [
+          "minimum",
+          "aggregate",
+          "attendance",
+          "required",
+          "write",
+          "university"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G020",
+    "question": "Under R19, what is the condonation attendance threshold on medical grounds?",
+    "regulation": "R19",
+    "doc_id": "R19_REGULATION_RULES",
+    "gold_clause_ids": [
+      "R19_SEC_4"
+    ],
+    "gold_pages": [
+      3
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "v. Students whose shortage of attendance is not condoned in any semester are not eligible to write their end semester",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "weak",
+        "overlap_ratio": 0.4,
+        "matched_terms": [
+          "condonation",
+          "attendance"
+        ]
+      }
+    },
+    "verification_status": "needs_human",
+    "needs_human_reason": "answers_question=weak (overlap=0.4)"
+  },
+  {
+    "id": "G021",
+    "question": "Under R19, how are internal mid-term marks weighted?",
+    "regulation": "R19",
+    "doc_id": "R19_REGULATION_RULES",
+    "gold_clause_ids": [
+      "R19_REGULATION_RULES_P2"
+    ],
+    "gold_pages": [
+      2
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "are evaluated for 25 marks. (iv) Internal Marks can be calculated with 80% weightage for better of the two Mids",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "internal",
+          "mid",
+          "term",
+          "marks",
+          "weighted"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G022",
+    "question": "Under R19, how are SGPA and CGPA computed?",
+    "regulation": "R19",
+    "doc_id": "R19_REGULATION_RULES",
+    "gold_clause_ids": [
+      "R19_SEC_7"
+    ],
+    "gold_pages": [
+      4
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "7. CGPA 8. Computation of SGPA The following procedure is to be adopted to compute the Semester Grade Point Average.",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "sgpa",
+          "cgpa",
+          "computed"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G023",
+    "question": "Under R19, what is the CIE and SEE marks split for theory courses?",
+    "regulation": "R19",
+    "doc_id": "R19_REGULATION_RULES",
+    "gold_clause_ids": [
+      "R19_REGULATION_RULES_P2"
+    ],
+    "gold_pages": [
+      2
+    ],
+    "question_type": "synonym",
+    "split": "dev",
+    "evidence": "project work, 60 marks shall be for Internal Evaluation and 140 marks for the End Semester Examination. The End Semester",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.67,
+        "matched_terms": [
+          "cie",
+          "see",
+          "marks",
+          "theory"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G024",
+    "question": "Under R19, what is the minimum attendance requirement?",
+    "regulation": "R19",
+    "doc_id": "R19_REGULATION_RULES",
+    "gold_clause_ids": [
+      "R19_SEC_4"
+    ],
+    "gold_pages": [
+      3
+    ],
+    "question_type": "follow-up",
+    "split": "dev",
+    "evidence": "4. Attendance Requirements: i. A student is eligible to write the University examinations if lie acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "minimum",
+          "attendance",
+          "requirement"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G025",
+    "question": "And what if attendance is below 75%?",
+    "regulation": "R19",
+    "doc_id": "R19_REGULATION_RULES",
+    "gold_clause_ids": [
+      "R19_SEC_4"
+    ],
+    "gold_pages": [
+      3
+    ],
+    "question_type": "follow-up",
+    "split": "dev",
+    "evidence": "v. Students whose shortage of attendance is not condoned in any semester are not eligible to write their end semester",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "attendance",
+          "75%"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G026",
+    "question": "In R19, what is the college mess fee refund policy?",
+    "regulation": "R19",
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "not_in_pdf",
+    "split": "test",
+    "evidence": "Full-text search across all R19 PDFs for ['mess fee', 'mess refund'] returned 0 hits.",
+    "not_in_pdf_proof": {
+      "mess fee": 0,
+      "mess refund": 0
+    },
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "not_in_pdf": {
+        "terms": [
+          "mess fee",
+          "mess refund",
+          "mess charges",
+          "hostel mess",
+          "canteen fee",
+          "dining"
+        ],
+        "per_pdf_hits": {
+          "R19 Regulation rules.pdf": {
+            "mess fee": 0,
+            "mess refund": 0,
+            "mess charges": 0,
+            "hostel mess": 0,
+            "canteen fee": 0,
+            "dining": 0
+          }
+        },
+        "total_hits": 0,
+        "scanned_pdfs": []
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G027",
+    "question": "In R19, what is the campus bus pass renewal deadline?",
+    "regulation": "R19",
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "not_in_pdf",
+    "split": "test",
+    "evidence": "Full-text search across all R19 PDFs for ['bus pass', 'bus fee'] returned 0 hits.",
+    "not_in_pdf_proof": {
+      "bus pass": 0,
+      "bus fee": 0
+    },
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "not_in_pdf": {
+        "terms": [
+          "bus pass",
+          "bus fee",
+          "transport pass",
+          "college bus",
+          "bus card"
+        ],
+        "per_pdf_hits": {
+          "R19 Regulation rules.pdf": {
+            "bus pass": 0,
+            "bus fee": 0,
+            "transport pass": 0,
+            "college bus": 0,
+            "bus card": 0
+          }
+        },
+        "total_hits": 0,
+        "scanned_pdfs": []
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G028",
+    "question": "exam pattern",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_REGULATIONS_P7"
+    ],
+    "gold_pages": [
+      7
+    ],
+    "question_type": "generic",
+    "split": "dev",
+    "evidence": "the marks will be scaled as per the scaling factor. The recommendations of the Committee are final and binding.",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "exam",
+          "pattern"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G029",
+    "question": "attendance rule",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_SEC_8"
+    ],
+    "gold_pages": [
+      5
+    ],
+    "question_type": "generic",
+    "split": "dev",
+    "evidence": "8. Attendance Requirements a) A student is eligible to write the University examinations if he acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "attendance",
+          "rule"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G030",
+    "question": "credit requirements",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_SEC_4"
+    ],
+    "gold_pages": [
+      12
+    ],
+    "question_type": "generic",
+    "split": "test",
+    "evidence": "4. Award of Class After a student has satisfied the requirement prescribed for the completion of the program and",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "credit",
+          "requirements"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G031",
+    "question": "Under R20, what is the minimum aggregate attendance required to write university exams?",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_SEC_8"
+    ],
+    "gold_pages": [
+      5
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "8. Attendance Requirements a) A student is eligible to write the University examinations if he acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.86,
+        "matched_terms": [
+          "minimum",
+          "aggregate",
+          "attendance",
+          "required",
+          "write",
+          "university"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G032",
+    "question": "Under R20, what is the condonation attendance threshold on medical grounds?",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_SEC_8"
+    ],
+    "gold_pages": [
+      5
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "8. Attendance Requirements a) A student is eligible to write the University examinations if he acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "weak",
+        "overlap_ratio": 0.4,
+        "matched_terms": [
+          "condonation",
+          "attendance"
+        ]
+      }
+    },
+    "verification_status": "needs_human",
+    "needs_human_reason": "answers_question=weak (overlap=0.4)"
+  },
+  {
+    "id": "G033",
+    "question": "Under R20, how are internal mid-term marks weighted?",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_REGULATIONS_P7"
+    ],
+    "gold_pages": [
+      7
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "submitted to University examination section within one week after completion of second mid examination and it shall",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.8,
+        "matched_terms": [
+          "internal",
+          "mid",
+          "marks",
+          "weighted"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G034",
+    "question": "Under R20, what is the minimum pass mark in end semester examination?",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_SEC_9"
+    ],
+    "gold_pages": [
+      6
+    ],
+    "question_type": "specific",
+    "split": "test",
+    "evidence": "the minimum academic requirements if he has earned the credits allotted to each theory/practical design/drawing",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "minimum",
+          "pass",
+          "mark",
+          "end",
+          "semester",
+          "examination"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G035",
+    "question": "Under R20, how are SGPA and CGPA computed?",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_REGULATIONS_P10"
+    ],
+    "gold_pages": [
+      10
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "registered by student over all the semesters of a Programme i.e., in all eight semesters Where Si is SGPA of the ith",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "sgpa",
+          "cgpa",
+          "computed"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G036",
+    "question": "Under R20, what are the promotion rules to the next year?",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_SEC_3"
+    ],
+    "gold_pages": [
+      12
+    ],
+    "question_type": "specific",
+    "split": "test",
+    "evidence": "3. Promotion Rule A student shall be promoted from second year to third year if he fulfills the minimum attendance",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.75,
+        "matched_terms": [
+          "promotion",
+          "rules",
+          "year"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G037",
+    "question": "Under R20, what is the CIE and SEE marks split for theory courses?",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_SEC_9"
+    ],
+    "gold_pages": [
+      6
+    ],
+    "question_type": "synonym",
+    "split": "dev",
+    "evidence": "marks for theory subject and 50 marks for practical subject. For theory subjects the distribution shall be 30 marks",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.83,
+        "matched_terms": [
+          "cie",
+          "see",
+          "marks",
+          "theory",
+          "courses"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G038",
+    "question": "Under R20, what is the backlog or supplementary exam rule?",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_SEC_12"
+    ],
+    "gold_pages": [
+      9
+    ],
+    "question_type": "synonym",
+    "split": "test",
+    "evidence": "12. Supplementary Examinations: A student who has failed to secure the required credits can appear for a supplementary",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "backlog",
+          "supplementary",
+          "exam",
+          "rule"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G039",
+    "question": "Under R20, what is the minimum attendance requirement?",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_SEC_8"
+    ],
+    "gold_pages": [
+      5
+    ],
+    "question_type": "follow-up",
+    "split": "dev",
+    "evidence": "8. Attendance Requirements a) A student is eligible to write the University examinations if he acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "minimum",
+          "attendance",
+          "requirement"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G040",
+    "question": "And what if attendance is below 75%?",
+    "regulation": "R20",
+    "doc_id": "R20_REGULATIONS",
+    "gold_clause_ids": [
+      "R20_SEC_8"
+    ],
+    "gold_pages": [
+      5
+    ],
+    "question_type": "follow-up",
+    "split": "dev",
+    "evidence": "8. Attendance Requirements a) A student is eligible to write the University examinations if he acquires a minimum",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "attendance",
+          "75%"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G041",
+    "question": "In R20, what is the college mess fee refund policy?",
+    "regulation": "R20",
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "not_in_pdf",
+    "split": "test",
+    "evidence": "Full-text search across all R20 PDFs for ['mess fee', 'mess refund'] returned 0 hits.",
+    "not_in_pdf_proof": {
+      "mess fee": 0,
+      "mess refund": 0
+    },
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "not_in_pdf": {
+        "terms": [
+          "mess fee",
+          "mess refund",
+          "mess charges",
+          "hostel mess",
+          "canteen fee",
+          "dining"
+        ],
+        "per_pdf_hits": {
+          "R20-REGULATIONS.pdf": {
+            "mess fee": 0,
+            "mess refund": 0,
+            "mess charges": 0,
+            "hostel mess": 0,
+            "canteen fee": 0,
+            "dining": 0
+          }
+        },
+        "total_hits": 0,
+        "scanned_pdfs": []
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G042",
+    "question": "In R20, what is the campus bus pass renewal deadline?",
+    "regulation": "R20",
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "not_in_pdf",
+    "split": "test",
+    "evidence": "Full-text search across all R20 PDFs for ['bus pass', 'bus fee'] returned 0 hits.",
+    "not_in_pdf_proof": {
+      "bus pass": 0,
+      "bus fee": 0
+    },
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "not_in_pdf": {
+        "terms": [
+          "bus pass",
+          "bus fee",
+          "transport pass",
+          "college bus",
+          "bus card"
+        ],
+        "per_pdf_hits": {
+          "R20-REGULATIONS.pdf": {
+            "bus pass": 0,
+            "bus fee": 0,
+            "transport pass": 0,
+            "college bus": 0,
+            "bus card": 0
+          }
+        },
+        "total_hits": 0,
+        "scanned_pdfs": []
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G043",
+    "question": "exam pattern",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_P7"
+    ],
+    "gold_pages": [
+      7
+    ],
+    "question_type": "generic",
+    "split": "dev",
+    "evidence": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 0.936,
+      "evidence_match_method": "fuzzy_token_ratio=0.936",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "exam",
+          "pattern"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G044",
+    "question": "attendance rule",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_SEC_17"
+    ],
+    "gold_pages": [
+      15
+    ],
+    "question_type": "generic",
+    "split": "dev",
+    "evidence": "17. Attendance Requirements: i) A student shall be eligible to appear for the University external examinations",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "attendance",
+          "rule"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G045",
+    "question": "credit requirements",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_P94"
+    ],
+    "gold_pages": [
+      94
+    ],
+    "question_type": "generic",
+    "split": "test",
+    "evidence": "File No. SCHE-JNTK/4790/2025-JNTUK-EHE73 (Computer No. 3057882) Generated from eOffice by HAZARATH MURALI KRISHNA",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "credit",
+          "requirements"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G046",
+    "question": "Under R23, what is the minimum aggregate attendance required to write university exams?",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_SEC_17"
+    ],
+    "gold_pages": [
+      15
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "17. Attendance Requirements: i) A student shall be eligible to appear for the University external examinations",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.57,
+        "matched_terms": [
+          "minimum",
+          "aggregate",
+          "attendance",
+          "university"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G047",
+    "question": "Under R23, what is the condonation attendance threshold on medical grounds?",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_SEC_17"
+    ],
+    "gold_pages": [
+      15
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "17. Attendance Requirements: i) A student shall be eligible to appear for the University external examinations",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "weak",
+        "overlap_ratio": 0.4,
+        "matched_terms": [
+          "condonation",
+          "attendance"
+        ]
+      }
+    },
+    "verification_status": "needs_human",
+    "needs_human_reason": "answers_question=weak (overlap=0.4)"
+  },
+  {
+    "id": "G048",
+    "question": "Under R23, how are internal mid-term marks weighted?",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_P8"
+    ],
+    "gold_pages": [
+      8
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "marks shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "internal",
+          "mid",
+          "term",
+          "marks",
+          "weighted"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G049",
+    "question": "Under R23, what is the minimum pass mark in end semester examination?",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_SEC_3"
+    ],
+    "gold_pages": [
+      20
+    ],
+    "question_type": "specific",
+    "split": "test",
+    "evidence": "3. Minimum Academic Requirements The following academic requirements have to be satisfied in addition to the requirements",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "minimum",
+          "pass",
+          "mark",
+          "end",
+          "semester",
+          "examination"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G050",
+    "question": "Under R23, how are SGPA and CGPA computed?",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_P17"
+    ],
+    "gold_pages": [
+      17
+    ],
+    "question_type": "specific",
+    "split": "dev",
+    "evidence": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations i) A student obtaining Grade \u2018F\u2019 or Grade \u2018Ab\u2019 in",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 0.9703,
+      "evidence_match_method": "fuzzy_token_ratio=0.9703",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "sgpa",
+          "cgpa",
+          "computed"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G051",
+    "question": "Under R23, what are the promotion rules to the next year?",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_SEC_18"
+    ],
+    "gold_pages": [
+      16
+    ],
+    "question_type": "specific",
+    "split": "test",
+    "evidence": "18. Promotion Rules: The following academic requirements must be satisfied in addition to the attendance requirements",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.75,
+        "matched_terms": [
+          "promotion",
+          "rules",
+          "year"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G052",
+    "question": "Under R23, what is the CIE and SEE marks split for theory courses?",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_P7"
+    ],
+    "gold_pages": [
+      7
+    ],
+    "question_type": "synonym",
+    "split": "dev",
+    "evidence": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 0.936,
+      "evidence_match_method": "fuzzy_token_ratio=0.936",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 0.83,
+        "matched_terms": [
+          "cie",
+          "see",
+          "marks",
+          "theory",
+          "courses"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G053",
+    "question": "Under R23, what is the backlog or supplementary exam rule?",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_P9"
+    ],
+    "gold_pages": [
+      9
+    ],
+    "question_type": "synonym",
+    "split": "test",
+    "evidence": "secures 40% or more in the internal examinations. In case, the student fails, a re- Assessment Method | Marks",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": false,
+      "evidence_match_ratio": 0.8387,
+      "evidence_match_method": "fuzzy_token_ratio=0.8387"
+    },
+    "verification_status": "needs_human",
+    "needs_human_reason": "evidence_on_page failed (fuzzy_token_ratio=0.8387) for R23 p.[9]"
+  },
+  {
+    "id": "G054",
+    "question": "Under R23, what is the minimum attendance requirement?",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_SEC_17"
+    ],
+    "gold_pages": [
+      15
+    ],
+    "question_type": "follow-up",
+    "split": "dev",
+    "evidence": "17. Attendance Requirements: i) A student shall be eligible to appear for the University external examinations",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "minimum",
+          "attendance",
+          "requirement"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G055",
+    "question": "And what if attendance is below 75%?",
+    "regulation": "R23",
+    "doc_id": "R23",
+    "gold_clause_ids": [
+      "R23_SEC_17"
+    ],
+    "gold_pages": [
+      15
+    ],
+    "question_type": "follow-up",
+    "split": "dev",
+    "evidence": "17. Attendance Requirements: i) A student shall be eligible to appear for the University external examinations",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "evidence_match_ratio": 1.0,
+      "evidence_match_method": "exact_normalized",
+      "snippet_clean": true,
+      "answers_question": {
+        "bucket": "pass",
+        "overlap_ratio": 1.0,
+        "matched_terms": [
+          "attendance",
+          "75%"
+        ]
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G056",
+    "question": "In R23, what is the college mess fee refund policy?",
+    "regulation": "R23",
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "not_in_pdf",
+    "split": "test",
+    "evidence": "Full-text search across all R23 PDFs for ['mess fee', 'mess refund'] returned 0 hits.",
+    "not_in_pdf_proof": {
+      "mess fee": 0,
+      "mess refund": 0
+    },
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "not_in_pdf": {
+        "terms": [
+          "mess fee",
+          "mess refund",
+          "mess charges",
+          "hostel mess",
+          "canteen fee",
+          "dining"
+        ],
+        "per_pdf_hits": {
+          "(R23 REGULATION) I MID & ONLINE QUIZ EXAMINATIONS.pdf": {
+            "mess fee": 0,
+            "mess refund": 0,
+            "mess charges": 0,
+            "hostel mess": 0,
+            "canteen fee": 0,
+            "dining": 5
+          },
+          "R23 Honours.pdf": {
+            "mess fee": 0,
+            "mess refund": 0,
+            "mess charges": 0,
+            "hostel mess": 0,
+            "canteen fee": 0,
+            "dining": 0
+          },
+          "R23.pdf": {
+            "mess fee": 0,
+            "mess refund": 0,
+            "mess charges": 0,
+            "hostel mess": 0,
+            "canteen fee": 0,
+            "dining": 0
+          }
+        },
+        "total_hits": 5,
+        "scanned_pdfs": []
+      }
+    },
+    "verification_status": "needs_human",
+    "needs_human_reason": "not_in_pdf variant search had 5 hits (check if false positive, e.g., dining etiquette)"
+  },
+  {
+    "id": "G057",
+    "question": "In R23, what is the campus bus pass renewal deadline?",
+    "regulation": "R23",
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "not_in_pdf",
+    "split": "test",
+    "evidence": "Full-text search across all R23 PDFs for ['bus pass', 'bus fee'] returned 0 hits.",
+    "not_in_pdf_proof": {
+      "bus pass": 0,
+      "bus fee": 0
+    },
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "not_in_pdf": {
+        "terms": [
+          "bus pass",
+          "bus fee",
+          "transport pass",
+          "college bus",
+          "bus card"
+        ],
+        "per_pdf_hits": {
+          "(R23 REGULATION) I MID & ONLINE QUIZ EXAMINATIONS.pdf": {
+            "bus pass": 0,
+            "bus fee": 0,
+            "transport pass": 0,
+            "college bus": 0,
+            "bus card": 0
+          },
+          "R23 Honours.pdf": {
+            "bus pass": 0,
+            "bus fee": 0,
+            "transport pass": 0,
+            "college bus": 0,
+            "bus card": 0
+          },
+          "R23.pdf": {
+            "bus pass": 0,
+            "bus fee": 0,
+            "transport pass": 0,
+            "college bus": 0,
+            "bus card": 0
+          }
+        },
+        "total_hits": 0,
+        "scanned_pdfs": []
+      }
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G058",
+    "question": "What is the minimum attendance required?",
+    "regulation": null,
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "ambiguous",
+    "split": "dev",
+    "evidence": "Regulation omitted; requires Clarification Gate before retrieval.",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "snippet_clean": true,
+      "answers_question": "pass"
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G059",
+    "question": "How many total credits are needed to graduate?",
+    "regulation": null,
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "ambiguous",
+    "split": "dev",
+    "evidence": "Regulation omitted; requires Clarification Gate before retrieval.",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "snippet_clean": true,
+      "answers_question": "pass"
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G060",
+    "question": "What is the internal and external marks split?",
+    "regulation": null,
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "ambiguous",
+    "split": "test",
+    "evidence": "Regulation omitted; requires Clarification Gate before retrieval.",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "snippet_clean": true,
+      "answers_question": "pass"
+    },
+    "verification_status": "machine_checked"
+  },
+  {
+    "id": "G061",
+    "question": "What is the supplementary examination rule?",
+    "regulation": null,
+    "doc_id": "",
+    "gold_clause_ids": [],
+    "gold_pages": [],
+    "question_type": "ambiguous",
+    "split": "test",
+    "evidence": "Regulation omitted; requires Clarification Gate before retrieval.",
+    "verified_by_human": false,
+    "checks": {
+      "page_numbering": "1-indexed PDF page (matches ingest.py & citations)",
+      "evidence_on_page": true,
+      "snippet_clean": true,
+      "answers_question": "pass"
+    },
+    "verification_status": "machine_checked"
+  }
+]

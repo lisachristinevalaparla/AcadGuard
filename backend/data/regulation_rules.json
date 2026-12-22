@@ -1,0 +1,55 @@
+{
+  "source": "Extracted from backend/data/raw_pdfs/ (R16-REGULATIONS.pdf, R19 Regulation rules.pdf, R20-REGULATIONS.pdf, R23.pdf)",
+  "regulations": {
+    "R16": {
+      "total_credits": 180,
+      "min_attendance_aggregate_pct": 75,
+      "condonation_min_pct": 65,
+      "internal_marks": 30,
+      "external_marks": 70,
+      "mid_weightage": "80% best + 20% other",
+      "evidence": {
+        "credits": "R16_SEC_2 p.2",
+        "attendance": "R16_SEC_4 p.4, R16_SEC_2 p.4",
+        "evaluation": "R16_SEC_30 p.3"
+      }
+    },
+    "R19": {
+      "total_credits": 160,
+      "min_attendance_aggregate_pct": 75,
+      "min_attendance_subject_pct": 50,
+      "internal_marks": 25,
+      "external_marks": 75,
+      "mid_weightage": "80% better + 20% other",
+      "evidence": {
+        "credits": "R19_SEC_2 p.1",
+        "attendance": "R19_SEC_4 p.3",
+        "evaluation": "R19_REGULATION_RULES_P2 p.2"
+      }
+    },
+    "R20": {
+      "min_attendance_aggregate_pct": 75,
+      "min_attendance_subject_pct": 40,
+      "internal_marks": 30,
+      "external_marks": 70,
+      "min_end_exam_pass_pct": 35,
+      "evidence": {
+        "attendance": "R20_SEC_8 p.5",
+        "evaluation": "R20_SEC_9 p.6",
+        "promotion": "R20_SEC_14 p.9",
+        "supplementary": "R20_SEC_12 p.9"
+      }
+    },
+    "R23": {
+      "total_credits": 160,
+      "min_attendance_aggregate_pct": 75,
+      "min_attendance_subject_pct": 40,
+      "evidence": {
+        "credits": "R23_SEC_1 p.3, R23_SEC_6 p.4",
+        "attendance": "R23_SEC_17 p.15",
+        "promotion": "R23_SEC_18 p.16",
+        "grading": "R23_P17 p.17"
+      }
+    }
+  }
+}

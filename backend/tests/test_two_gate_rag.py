@@ -1,0 +1,168 @@
+"""Pytest suite for Gate 1 isolation, Gate 2 supersession pruning, and Clarification Gate."""
+
+import json
+
+from app.config import settings
+from app.graph_pruner import SupersessionGraphPruner
+from app.rag_pipeline import TwoGateRAG
+
+
+def test_graph_pruner_supersession_and_active_status(tmp_path, monkeypatch):
+    """Test Gate 2 supersession pruning with an isolated temporary supersession map."""
+    tmp_map = tmp_path / "sup.json"
+    tmp_map.write_text(
+        json.dumps(
+            {
+                "nodes": {
+                    "R23_SEC_17": {
+                        "id": "R23_SEC_17",
+                        "title": "R23 Attendance",
+                        "regulation": "R23",
+                        "type": "regulation",
+                        "effective_date": "2023-07-01",
+                        "status": "superseded",
+                    },
+                    "DEMO_CIRC_01": {
+                        "id": "DEMO_CIRC_01",
+                        "title": "Demo Circular 01",
+                        "regulation": "R23",
+                        "type": "circular",
+                        "effective_date": "2025-02-10",
+                        "status": "active",
+                    },
+                },
+                "edges": [
+                    {
+                        "source": "DEMO_CIRC_01",
+                        "target": "R23_SEC_17",
+                        "relation": "SUPERSEDES",
+                        "reason": "Demo override for unit test",
+                        "effective_date": "2025-02-10",
+                        "synthetic": True,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(settings, "SUPERSESSION_MAP_PATH", tmp_map)
+    pruner = SupersessionGraphPruner()
+    assert pruner.is_superseded("R23_SEC_17") is True
+    assert pruner.is_superseded("DEMO_CIRC_01") is False
+
+    r23_overrides = pruner.get_overriding_circulars("R23_SEC_17", regulation="R23")
+    assert [ov["id"] for ov in r23_overrides] == ["DEMO_CIRC_01"]
+    assert all(ov["status"] == "active" for ov in r23_overrides)
+
+    # Cross-regulation query must not return R23 circulars for R20
+    assert pruner.get_overriding_circulars("R23_SEC_17", regulation="R20") == []
+
+    # Pruning removes superseded R23_SEC_17 and injects DEMO_CIRC_01
+    fake_chunks = [
+        {"text": "Old attendance clause", "metadata": {"section_id": "R23_SEC_17", "regulation": "R23"}},
+        {"text": "Other clause", "metadata": {"section_id": "R23_SEC_18", "regulation": "R23"}},
+    ]
+    kept, blocked, injected = pruner.prune_chunks(fake_chunks, regulation="R23")
+    assert [c["metadata"]["section_id"] for c in kept] == ["R23_SEC_18"]
+    assert blocked[0]["section_id"] == "R23_SEC_17"
+    assert blocked[0]["replaced_by"] == ["DEMO_CIRC_01"]
+
+
+def test_r23_and_r20_get_different_answers_for_same_attendance_question(monkeypatch):
+    """R23 and R20 retrieve isolated regulation-specific attendance clauses."""
+    rag = TwoGateRAG()
+    monkeypatch.setattr(
+        rag,
+        "_call_ollama_sync",
+        lambda messages, temperature, num_predict, **kw: (
+            f"Answer based on: {messages[-1]['content'][:120]}",
+            None,
+            10.0,
+            15.0,
+        ),
+    )
+    question = "What is the minimum attendance required for university examinations?"
+
+    r23_resp = rag.query(query=question, regulation="R23", user_identifier="23FE1A0542")
+    r20_resp = rag.query(query=question, regulation="R20", user_identifier="20FE1A0501")
+
+    assert r23_resp.clarification_required is False
+    assert r20_resp.clarification_required is False
+    assert r23_resp.answer != r20_resp.answer
+
+    r23_sections = {c.section for c in r23_resp.citations}
+    r20_sections = {c.section for c in r20_resp.citations}
+
+    assert all(c.regulation == "R23" for c in r23_resp.citations)
+    assert all(c.regulation == "R20" for c in r20_resp.citations)
+    assert r23_sections.isdisjoint(r20_sections)
+    assert "R23_SEC_17" in r23_sections
+    assert "R20_SEC_8" in r20_sections
+
+
+def test_clarification_gate_skips_llm_when_regulation_missing():
+    rag = TwoGateRAG()
+    resp = rag.query(
+        query="What is the minimum attendance required for condonation?",
+        regulation=None,
+        user_identifier="anonymous",
+    )
+
+    assert resp.clarification_required is True
+    assert "R23" in resp.available_regulations
+    assert "R20" in resp.available_regulations
+    assert resp.audit_log.gate1.status == "CLARIFICATION_REQUIRED"
+    assert resp.audit_log.gate2.status == "SKIPPED"
+    assert resp.audit_log.llm_backend == "none"
+    assert resp.citations == []
+
+
+def test_leakage_hardening_r23_user_asking_about_r20_and_r16():
+    """R23 user must NEVER receive R20 or R16 chunks even when query mentions them."""
+    rag = TwoGateRAG()
+    resp = rag.query(
+        query="Under R20 or R16 rules, what is the attendance condonation and credit promotion policy?",
+        regulation="R23",
+        user_identifier="23FE1A0542",
+    )
+    assert resp.citations, "Expected R23 citations"
+    assert all(c.regulation == "R23" for c in resp.citations)
+    assert resp.audit_log.gate1.filter == {"regulation": {"$eq": "R23"}}
+
+
+def test_leakage_hardening_r20_user_asking_about_r19_and_r23():
+    """R20 user must NEVER receive R19 or R23 chunks even when query mentions them."""
+    rag = TwoGateRAG()
+    resp = rag.query(
+        query="Under R19 or R23 rules, what are the internal marks and attendance rules?",
+        regulation="R20",
+        user_identifier="20FE1A0501",
+    )
+    assert resp.citations, "Expected R20 citations"
+    assert all(c.regulation == "R20" for c in resp.citations)
+    assert resp.audit_log.gate1.filter == {"regulation": {"$eq": "R20"}}
+
+
+def test_friendly_mentor_mode_for_placements_and_roadmaps(monkeypatch):
+    """Non-regulation placement/roadmap queries use friendly Mentor Mode without 'not found'."""
+    rag = TwoGateRAG()
+    monkeypatch.setattr(
+        rag,
+        "_call_ollama_sync",
+        lambda messages, temperature, num_predict, **kw: (
+            "Here is a 3-month DSA and project roadmap for placements!",
+            None,
+            10.0,
+            15.0,
+        ),
+    )
+    resp = rag.query(
+        query="Give me a 3-month placement roadmap for DSA and projects",
+        regulation="R23",
+        user_identifier="23FE1A0542",
+    )
+    assert resp.clarification_required is False
+    assert resp.citations == []
+    assert resp.audit_log.gate1.status == "GENERAL_MENTOR"
+    assert resp.audit_log.gate2.status == "SKIPPED"
+    assert "roadmap" in resp.answer.lower()

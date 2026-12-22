@@ -1,0 +1,42 @@
+{
+  "regd_no_regex": "^(\\d{2})FE(1A|5A)([A-Z0-9]{4})$",
+  "entry_codes": {
+    "1A": "regular",
+    "5A": "lateral"
+  },
+  "regular_prefix_to_reg": {
+    "16": "R16",
+    "17": "R16",
+    "18": "R16",
+    "19": "R19",
+    "20": "R20",
+    "21": "R20",
+    "22": "R20",
+    "23": "R23",
+    "24": "R23",
+    "25": "R23",
+    "26": "R26",
+    "27": "R26"
+  },
+  "lateral_prefix_to_reg": {
+    "17": "R16",
+    "18": "R16",
+    "19": "R16",
+    "20": "R19",
+    "21": "R20",
+    "22": "R20",
+    "23": "R20",
+    "24": "R23",
+    "25": "R23",
+    "26": "R23",
+    "27": "R26"
+  },
+  "supported_regulations": ["R16", "R19", "R20", "R23", "R26"],
+  "assumed_mappings": {
+    "regulation": "R16",
+    "regular_prefixes": ["16", "17", "18"],
+    "lateral_prefixes": ["17", "18", "19"],
+    "note": "Assumed by year-offset pattern; not verified from an official R16 prefix circular."
+  },
+  "future_regulations": "Admins can onboard R29+ cohorts at runtime by uploading regulation PDFs via the Exam Branch Admin portal; new regulation codes are appended to supported_regulations and isolated in ChromaDB metadata."
+}

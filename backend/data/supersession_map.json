@@ -1,0 +1,69 @@
+{
+  "nodes": {
+    "R16_SEC_4": {
+      "id": "R16_SEC_4",
+      "title": "R16 Section 4 - Attendance Requirements (p.4)",
+      "regulation": "R16",
+      "type": "regulation",
+      "effective_date": "2016-07-01",
+      "status": "active"
+    },
+    "R19_SEC_4": {
+      "id": "R19_SEC_4",
+      "title": "R19 Section 4 - Attendance Requirements (p.3)",
+      "regulation": "R19",
+      "type": "regulation",
+      "effective_date": "2019-07-01",
+      "status": "active"
+    },
+    "R20_SEC_8": {
+      "id": "R20_SEC_8",
+      "title": "R20 Section 8 - Attendance Requirements (p.5)",
+      "regulation": "R20",
+      "type": "regulation",
+      "effective_date": "2020-07-01",
+      "status": "active"
+    },
+    "R20_SEC_14": {
+      "id": "R20_SEC_14",
+      "title": "R20 Section 14 - Promotion Rules (p.9)",
+      "regulation": "R20",
+      "type": "regulation",
+      "effective_date": "2020-07-01",
+      "status": "active"
+    },
+    "R23_SEC_17": {
+      "id": "R23_SEC_17",
+      "title": "R23 Section 17 - Attendance Requirements (p.15)",
+      "regulation": "R23",
+      "type": "regulation",
+      "effective_date": "2023-07-01",
+      "status": "active"
+    },
+    "R23_SEC_18": {
+      "id": "R23_SEC_18",
+      "title": "R23 Section 18 - Promotion Rules (p.16)",
+      "regulation": "R23",
+      "type": "regulation",
+      "effective_date": "2023-07-01",
+      "status": "active"
+    },
+    "TEST_CIRC_99": {
+      "id": "TEST_CIRC_99",
+      "title": "Test Circular 99",
+      "regulation": "R23",
+      "type": "circular",
+      "effective_date": "2026-12-01",
+      "status": "active"
+    },
+    "R23_SEC_7_1": {
+      "id": "R23_SEC_7_1",
+      "title": "R23_SEC_7_1",
+      "regulation": "R23",
+      "type": "regulation",
+      "effective_date": "",
+      "status": "active"
+    }
+  },
+  "edges": []
+}

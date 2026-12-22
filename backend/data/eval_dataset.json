@@ -1,0 +1,1170 @@
+[
+  {
+    "id": "Q01",
+    "split": "dev",
+    "question": "Under R16 regulations, what are the rules regarding ACADEMIC REGULATIONS, COURSE STRUCTURE AND DETAILED SYLLABUS For B.Tech FOUR YEAR DEGREE?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "ACADEMIC",
+      "REGULATIONS",
+      "COURSE"
+    ],
+    "expected_source_ids": [
+      "R16_REGULATIONS_P1"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R16_REGULATIONS p.1: \"ACADEMIC REGULATIONS, COURSE STRUCTURE AND DETAILED SYLLABUS For B.Tech FOUR YEAR DEGREE COURSE (Applicable for the batches admitted from 2016-17) KAKINADA \u2013 53\""
+  },
+  {
+    "id": "Q02",
+    "split": "test",
+    "question": "Under R16 regulations, what are the rules regarding 1. Award of B. Tech. Degree A student will be declared eligible?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "Award",
+      "Tech",
+      "Degree"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_1"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R16_REGULATIONS p.2: \"1. Award of B. Tech. Degree A student will be declared eligible for the award of B. Tech. Degree if he fulfils the following academic regulations:\""
+  },
+  {
+    "id": "Q03",
+    "split": "dev",
+    "question": "Under R16 regulations, what are the rules regarding 3. Distribution and Weightage of Marks S. No | Branch 01 |?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "Distribution",
+      "Weightage",
+      "Marks"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_3"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R16_REGULATIONS p.2: \"3. Distribution and Weightage of Marks S. No | Branch 01 | Civil Engineering 02 | Electrical and Electronics Engineering 03 | Mechanical Engineering 04 | Electr\""
+  },
+  {
+    "id": "Q04",
+    "split": "test",
+    "question": "Under R16 regulations, what are the rules regarding 30. Internal Marks can be calculated with 80% weightage for best of?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "Internal",
+      "Marks",
+      "calculated"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_30"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R16_REGULATIONS p.3: \"30. Internal Marks can be calculated with 80% weightage for best of the two Mids and 20% weightage for other Mid Exam As the syllabus is framed for 6 units, the\""
+  },
+  {
+    "id": "Q05",
+    "split": "dev",
+    "question": "Under R16 regulations, what are the rules regarding 4. Attendance Requirements 1. A student is eligible to write the University?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "Attendance",
+      "Requirements",
+      "student"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_4"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R16_REGULATIONS p.4: \"4. Attendance Requirements 1. A student is eligible to write the University examinations if he acquires a minimum of 75% of attendance in aggregate of all the s\""
+  },
+  {
+    "id": "Q06",
+    "split": "test",
+    "question": "Under R16 regulations, what are the rules regarding 2. Condonation of shortage of attendance in aggregate up to 10% (65%?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "Condonation",
+      "shortage",
+      "attendance"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_2"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R16_REGULATIONS p.4: \"2. Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) in each semester may be granted by the College Academic Committee\""
+  },
+  {
+    "id": "Q07",
+    "split": "dev",
+    "question": "Under R16 regulations, what are the rules regarding 5. Students whose shortage of attendance is not condoned in any semester?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "Students",
+      "whose",
+      "shortage"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_5"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R16_REGULATIONS p.4: \"5. Students whose shortage of attendance is not condoned in any semester are not eligible to write their end semester examination of that class.\""
+  },
+  {
+    "id": "Q08",
+    "split": "test",
+    "question": "Under R16 regulations, what are the rules regarding 7. A student will be promoted to the next semester if he?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "student",
+      "will",
+      "promoted"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_7"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R16_REGULATIONS p.4: \"7. A student will be promoted to the next semester if he satisfies the (i)attendance requirement of the present semester and (ii) minimum required credits.\""
+  },
+  {
+    "id": "Q09",
+    "split": "dev",
+    "question": "Under R16 regulations, what are the rules regarding 8. If any candidate fulfills the attendance requirement in the present semester,?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "candidate",
+      "fulfills",
+      "attendance"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_8"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R16_REGULATIONS p.4: \"8. If any candidate fulfills the attendance requirement in the present semester, he shall not be eligible for readmission into the same class.\""
+  },
+  {
+    "id": "Q10",
+    "split": "test",
+    "question": "Under R16 regulations, what are the rules regarding 6. Course Pattern 1. The entire course of study is for four?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "Course",
+      "Pattern",
+      "entire"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_6"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R16_REGULATIONS p.5: \"6. Course Pattern 1. The entire course of study is for four academic years, all the years are on semester pattern.\""
+  },
+  {
+    "id": "Q11",
+    "split": "dev",
+    "question": "Under R16 regulations, what are the rules regarding 9. Minimum Instruction Days The minimum instruction days for each semester shall?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "Minimum",
+      "Instruction",
+      "Days"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_9"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R16_REGULATIONS p.6: \"9. Minimum Instruction Days The minimum instruction days for each semester shall be 90 working days.\""
+  },
+  {
+    "id": "Q12",
+    "split": "test",
+    "question": "Under R16 regulations, what are the rules regarding 12. WITHHOLDING OF RESULTS If the student has not paid the dues,?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "WITHHOLDING",
+      "RESULTS",
+      "student"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_12"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R16_REGULATIONS p.6: \"12. WITHHOLDING OF RESULTS If the student has not paid the dues, if any, to the university or if any case of indiscipline is pending against him, the result of \""
+  },
+  {
+    "id": "Q13",
+    "split": "dev",
+    "question": "Under R16 regulations, what are the rules regarding 10. Comes in a drunken condition to the examination hall. Expulsion from?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "Comes",
+      "drunken",
+      "condition"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_10"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R16_REGULATIONS p.10: \"10. Comes in a drunken condition to the examination hall. Expulsion from the examination hall and cancellation of the performance in that subject and all other \""
+  },
+  {
+    "id": "Q14",
+    "split": "test",
+    "question": "Under R16 regulations, what are the rules regarding 11. Copying detected on the basis of internal evidence, such as, during?",
+    "regd_no": "16FE1A0501",
+    "regulation": "R16",
+    "expected_answer_keywords": [
+      "Copying",
+      "detected",
+      "basis"
+    ],
+    "expected_source_ids": [
+      "R16_SEC_11"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R16_REGULATIONS p.10: \"11. Copying detected on the basis of internal evidence, such as, during valuation or during special scrutiny. Cancellation of the performance in that subject an\""
+  },
+  {
+    "id": "Q15",
+    "split": "dev",
+    "question": "Under R19 regulations, what are the rules regarding 1. Award of B.Tech. Degree A student will be declared eligible for?",
+    "regd_no": "19FE1A0501",
+    "regulation": "R19",
+    "expected_answer_keywords": [
+      "Award",
+      "Tech",
+      "Degree"
+    ],
+    "expected_source_ids": [
+      "R19_SEC_1"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R19_REGULATION_RULES p.1: \"1. Award of B.Tech. Degree A student will be declared eligible for the awald of B. Tech. Degmee if he  fulfills the following academic regulations:\""
+  },
+  {
+    "id": "Q16",
+    "split": "test",
+    "question": "Under R19 regulations, what are the rules regarding 2. The candidate shall register for 160 credits and secure all the?",
+    "regd_no": "19FE1A0501",
+    "regulation": "R19",
+    "expected_answer_keywords": [
+      "candidate",
+      "shall",
+      "register"
+    ],
+    "expected_source_ids": [
+      "R19_SEC_2"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R19_REGULATION_RULES p.1: \"2. The candidate shall register for 160 credits and secure all the 160 credits. The medium of instruction for the entire under graduate programme in Engineering\""
+  },
+  {
+    "id": "Q17",
+    "split": "dev",
+    "question": "Under R19 regulations, what are the rules regarding 3. Evaluation \u2013 Distribution and Weightage of marks (i) The performance of?",
+    "regd_no": "19FE1A0501",
+    "regulation": "R19",
+    "expected_answer_keywords": [
+      "Evaluation",
+      "Distribution",
+      "Weightage"
+    ],
+    "expected_source_ids": [
+      "R19_SEC_3"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R19_REGULATION_RULES p.1: \"3. Evaluation \u2013 Distribution and Weightage of marks (i) The performance of a student in each semester shall be evaluated subject \u2014 wise with a maximum of 100 ma\""
+  },
+  {
+    "id": "Q18",
+    "split": "test",
+    "question": "Under R19 regulations, what are the rules regarding (ii) For theory subjects the distribution shall be 25 marks for Internal?",
+    "regd_no": "19FE1A0501",
+    "regulation": "R19",
+    "expected_answer_keywords": [
+      "theory",
+      "subjects",
+      "distribution"
+    ],
+    "expected_source_ids": [
+      "R19_REGULATION_RULES_P2"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R19_REGULATION_RULES p.2: \"(ii) For theory subjects the distribution shall be 25 marks for Internal Evaluation and 75 marks for the End \u2013 Examinations. (iii) For theory subjects, during a\""
+  },
+  {
+    "id": "Q19",
+    "split": "dev",
+    "question": "Under R19 regulations, what are the rules regarding 4. Attendance Requirements: i. A student is eligible to write the University?",
+    "regd_no": "19FE1A0501",
+    "regulation": "R19",
+    "expected_answer_keywords": [
+      "Attendance",
+      "Requirements",
+      "student"
+    ],
+    "expected_source_ids": [
+      "R19_SEC_4"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R19_REGULATION_RULES p.3: \"4. Attendance Requirements: i. A student is eligible to write the University examinations if lie acquires a minimum of 50% in each subject and 75% of attendance\""
+  },
+  {
+    "id": "Q20",
+    "split": "test",
+    "question": "Under R19 regulations, what are the rules regarding 5. Minimum Academic Requirements The following academic requirements have to be satisfied?",
+    "regd_no": "19FE1A0501",
+    "regulation": "R19",
+    "expected_answer_keywords": [
+      "Minimum",
+      "Academic",
+      "Requirements"
+    ],
+    "expected_source_ids": [
+      "R19_SEC_5"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R19_REGULATION_RULES p.3: \"5. Minimum Academic Requirements The  following  academic  requirements  have  to  be  satisfied  in  addition  to  the attendance requirements mentioned in ite\""
+  },
+  {
+    "id": "Q21",
+    "split": "dev",
+    "question": "Under R19 regulations, what are the rules regarding 6. Course Pattern 6.1 The entire course of study is for four?",
+    "regd_no": "19FE1A0501",
+    "regulation": "R19",
+    "expected_answer_keywords": [
+      "Course",
+      "Pattern",
+      "entire"
+    ],
+    "expected_source_ids": [
+      "R19_SEC_6"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R19_REGULATION_RULES p.4: \"6. Course Pattern 6.1 The entire course of study is for four academic years, all the years are on semester pattern.\""
+  },
+  {
+    "id": "Q22",
+    "split": "test",
+    "question": "Under R19 regulations, what are the rules regarding 6.2. A student eligible to appear for the end semester examination in?",
+    "regd_no": "19FE1A0501",
+    "regulation": "R19",
+    "expected_answer_keywords": [
+      "student",
+      "eligible",
+      "appear"
+    ],
+    "expected_source_ids": [
+      "R19_SEC_6_2"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R19_REGULATION_RULES p.4: \"6.2. A student eligible to appear for the end semester examination in a subject, but absent from it or has failed in the end semester examination, may write the\""
+  },
+  {
+    "id": "Q23",
+    "split": "dev",
+    "question": "Under R19 regulations, what are the rules regarding 7. CGPA 8. Computation of SGPA The following procedure is to be?",
+    "regd_no": "19FE1A0501",
+    "regulation": "R19",
+    "expected_answer_keywords": [
+      "CGPA",
+      "Computation",
+      "SGPA"
+    ],
+    "expected_source_ids": [
+      "R19_SEC_7"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "grading",
+    "evidence": "R19_REGULATION_RULES p.4: \"7. CGPA 8. Computation of SGPA The following procedure is to be adopted to compute the Semester Grade Point Average. (SGPA) and Cumulative Grade Point Average (\""
+  },
+  {
+    "id": "Q24",
+    "split": "test",
+    "question": "Under R19 regulations, what are the rules regarding 9. Minimum Instruction Days The minimum instruction days for each semester shall?",
+    "regd_no": "19FE1A0501",
+    "regulation": "R19",
+    "expected_answer_keywords": [
+      "Minimum",
+      "Instruction",
+      "Days"
+    ],
+    "expected_source_ids": [
+      "R19_SEC_9"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R19_REGULATION_RULES p.5: \"9. Minimum Instruction Days The minimum instruction days for each semester shall be 90 working days. There shall be no branch transfers after the completion of \""
+  },
+  {
+    "id": "Q25",
+    "split": "dev",
+    "question": "Under R20 regulations, what are the rules regarding ACADEMIC REGULATIONS (R20) COURSE STRUCTURE & DETAILED SYLLABUS For B. Tech FOUR?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "ACADEMIC",
+      "REGULATIONS",
+      "COURSE"
+    ],
+    "expected_source_ids": [
+      "R20_REGULATIONS_P1"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R20_REGULATIONS p.1: \"ACADEMIC REGULATIONS (R20) COURSE STRUCTURE & DETAILED SYLLABUS For B. Tech FOUR YEAR DEGREE COURSE (Applicable for the batches admitted from 2020-21) KAKINADA \""
+  },
+  {
+    "id": "Q26",
+    "split": "test",
+    "question": "Under R20 regulations, what are the rules regarding 4. Programme Pattern: a) Total duration of the of B. Tech (Regular)?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "Programme",
+      "Pattern",
+      "Total"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_4"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R20_REGULATIONS p.3: \"4. Programme Pattern: a) Total duration of the of B. Tech (Regular) Programme is four academic years b) Each Academic year of study is divided in to two semeste\""
+  },
+  {
+    "id": "Q27",
+    "split": "dev",
+    "question": "Under R20 regulations, what are the rules regarding 5. Subject/Course Classification: All subjects/courses offered for the undergraduate programme in E?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "Subject",
+      "Course",
+      "Classification"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_5"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R20_REGULATIONS p.3: \"5. Subject/Course Classification: All subjects/courses offered for the undergraduate programme in E & T (B. Tech degree programmes) are broadly classified as fo\""
+  },
+  {
+    "id": "Q28",
+    "split": "test",
+    "question": "Under R20 regulations, what are the rules regarding 6. Registration for Courses: i) The college shall invite registration forms from?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "Registration",
+      "Courses",
+      "college"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_6"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R20_REGULATIONS p.4: \"6. Registration for Courses: i) The college shall invite registration forms from the students at the beginning of the semester for the registration for courses \""
+  },
+  {
+    "id": "Q29",
+    "split": "dev",
+    "question": "Under R20 regulations, what are the rules regarding 8. Attendance Requirements a) A student is eligible to write the University?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "Attendance",
+      "Requirements",
+      "student"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_8"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R20_REGULATIONS p.5: \"8. Attendance Requirements a) A student is eligible to write the University examinations if he acquires a minimum of 40% in each subject and 75% of attendance i\""
+  },
+  {
+    "id": "Q30",
+    "split": "test",
+    "question": "Under R20 regulations, what are the rules regarding 9. Evaluation-Distribution and Weightage of marks (i) Paper setting and evaluation of?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "Evaluation",
+      "Distribution",
+      "Weightage"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_9"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R20_REGULATIONS p.6: \"9. Evaluation-Distribution and Weightage of marks (i) Paper setting and evaluation of the answer scripts shall be done as per the procedures laid down by the Un\""
+  },
+  {
+    "id": "Q31",
+    "split": "dev",
+    "question": "Under R20 regulations, what are the rules regarding examination and assignment shall be submitted to the University examination section within?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "examination",
+      "assignment",
+      "shall"
+    ],
+    "expected_source_ids": [
+      "R20_REGULATIONS_P7"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R20_REGULATIONS p.7: \"examination and assignment shall be submitted to the University examination section within one week after completion of first mid examination. (e) The mid marks\""
+  },
+  {
+    "id": "Q32",
+    "split": "test",
+    "question": "Under R20 regulations, what are the rules regarding programme. Students shall pursue this internship during summer vacation just before its?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "programme",
+      "Students",
+      "shall"
+    ],
+    "expected_source_ids": [
+      "R20_REGULATIONS_P8"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R20_REGULATIONS p.8: \"programme. Students shall pursue this internship during summer vacation just before its offering as per course structure. The minimum duration of this course sh\""
+  },
+  {
+    "id": "Q33",
+    "split": "dev",
+    "question": "Under R20 regulations, what are the rules regarding 10. Recounting of Marks in the End Semester Examination: A student can?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "Recounting",
+      "Marks",
+      "Semester"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_10"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R20_REGULATIONS p.9: \"10. Recounting of Marks in the End Semester Examination: A student can request for recounting of his/her answer book on payment of a prescribed fee as per unive\""
+  },
+  {
+    "id": "Q34",
+    "split": "test",
+    "question": "Under R20 regulations, what are the rules regarding 11. Re-evaluation or Revaluation by Challenge of the End Semester Examination: A?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "evaluation",
+      "Revaluation",
+      "Challenge"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_11"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R20_REGULATIONS p.9: \"11. Re-evaluation or Revaluation by Challenge of the End Semester Examination: A student can request for Revaluation or Revaluation by Challenge of his/her answ\""
+  },
+  {
+    "id": "Q35",
+    "split": "dev",
+    "question": "Under R20 regulations, what are the rules regarding 12. Supplementary Examinations: A student who has failed to secure the required?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "Supplementary",
+      "Examinations",
+      "student"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_12"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R20_REGULATIONS p.9: \"12. Supplementary Examinations: A student who has failed to secure the required credits can appear for a supplementary examination, as per the schedule announce\""
+  },
+  {
+    "id": "Q36",
+    "split": "test",
+    "question": "Under R20 regulations, what are the rules regarding 14. Promotion Rules The following academic requirements have to be satisfied in?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "Promotion",
+      "Rules",
+      "following"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_14"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R20_REGULATIONS p.9: \"14. Promotion Rules The following academic requirements have to be satisfied in addition to the attendance requirements mentioned in item no.8 for promotion to \""
+  },
+  {
+    "id": "Q37",
+    "split": "dev",
+    "question": "Under R20 regulations, what are the rules regarding 15. Course Pattern a) The entire course of study is for four?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "Course",
+      "Pattern",
+      "entire"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_15"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "attendance",
+    "evidence": "R20_REGULATIONS p.9: \"15. Course Pattern a) The entire course of study is for four academic years; all years are on semester pattern. b) A student eligible to appear for the end seme\""
+  },
+  {
+    "id": "Q38",
+    "split": "test",
+    "question": "Under R20 regulations, what are the rules regarding 16. Earning of Credit: A student shall be considered to have completed?",
+    "regd_no": "20FE1A0501",
+    "regulation": "R20",
+    "expected_answer_keywords": [
+      "Earning",
+      "Credit",
+      "student"
+    ],
+    "expected_source_ids": [
+      "R20_SEC_16"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R20_REGULATIONS p.9: \"16. Earning of Credit: A student shall be considered to have completed a course successfully and earned the credits if he/she secures an acceptable letter grade\""
+  },
+  {
+    "id": "Q39",
+    "split": "dev",
+    "question": "Under R23 regulations, what are the rules regarding I B.TECH I SEMESTER (R23) UNIVERSITY EXAMINATIONCENTER, KAKINADA I B.TECH I SEMESTER?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "TECH",
+      "SEMESTER",
+      "UNIVERSITY"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.1: \"I B.TECH I SEMESTER (R23) UNIVERSITY EXAMINATIONCENTER, KAKINADA I B.TECH I SEMESTER (R23 REGULATION) I MID & ONLINE QUIZ EXAMINATIONS, OCTOBER - 2024 T I M E  \""
+  },
+  {
+    "id": "Q40",
+    "split": "test",
+    "question": "Under R23 regulations, what are the rules regarding 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) CIVIL ENGINEERING?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P2"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.2: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) CIVIL ENGINEERING (01-CE) Numerical Techniques and Sta\""
+  },
+  {
+    "id": "Q41",
+    "split": "dev",
+    "question": "Under R23 regulations, what are the rules regarding 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P3"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.3: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH I SEMESTER (R23) UNIVERSITY   EXAMINATION   \""
+  },
+  {
+    "id": "Q42",
+    "split": "test",
+    "question": "Under R23 regulations, what are the rules regarding 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P4"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.4: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH I SEMESTER (R23) UNIVERSITY   EXAMINATION   \""
+  },
+  {
+    "id": "Q43",
+    "split": "dev",
+    "question": "Under R23 regulations, what are the rules regarding 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P5"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.5: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH I SEMESTER (R23) UNIVERSITY   EXAMINATION   \""
+  },
+  {
+    "id": "Q44",
+    "split": "test",
+    "question": "Under R23 regulations, what are the rules regarding 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P6"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.6: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH I SEMESTER (R23) UNIVERSITY   EXAMINATION   \""
+  },
+  {
+    "id": "Q45",
+    "split": "dev",
+    "question": "Under R23 regulations, what are the rules regarding 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P7"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.7: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH I SEMESTER (R23) UNIVERSITY   EXAMINATION   \""
+  },
+  {
+    "id": "Q46",
+    "split": "test",
+    "question": "Under R23 regulations, what are the rules regarding 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P8"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.8: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH I SEMESTER (R23) UNIVERSITY   EXAMINATION   \""
+  },
+  {
+    "id": "Q47",
+    "split": "dev",
+    "question": "Under R23 regulations, what are the rules regarding 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P9"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.9: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH I SEMESTER (R23) UNIVERSITY   EXAMINATION   \""
+  },
+  {
+    "id": "Q48",
+    "split": "test",
+    "question": "Under R23 regulations, what are the rules regarding 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P10"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.10: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH I SEMESTER (R23) UNIVERSITY   EXAMINATION   \""
+  },
+  {
+    "id": "Q49",
+    "split": "dev",
+    "question": "Under R23 regulations, what are the rules regarding 04.11.2024 (Monday) 05.11.2024 (Tuesday) 06.11.2024 (Wednesday) 07.11.2024 (Thursday) 08.11.2024 (Friday) 11.11.2024 (Monday)?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P11"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.11: \"04.11.2024 (Monday) 05.11.2024 (Tuesday) 06.11.2024 (Wednesday) 07.11.2024 (Thursday) 08.11.2024 (Friday) 11.11.2024 (Monday) Professional Elective (PE) :- Open\""
+  },
+  {
+    "id": "Q50",
+    "split": "test",
+    "question": "Under R23 regulations, what are the rules regarding 04.11.2024 (Monday) 05.11.2024 (Tuesday) 06.11.2024 (Wednesday) 07.11.2024 (Thursday) 08.11.2024 (Friday) 11.11.2024 (Monday)?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P12"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.12: \"04.11.2024 (Monday) 05.11.2024 (Tuesday) 06.11.2024 (Wednesday) 07.11.2024 (Thursday) 08.11.2024 (Friday) 11.11.2024 (Monday) UNIVERSITY  EXAMINATION  CENTER, K\""
+  },
+  {
+    "id": "Q51",
+    "split": "dev",
+    "question": "Under R23 regulations, what are the rules regarding 04.11.2024 (Monday) 05.11.2024 (Tuesday) 06.11.2024 (Wednesday) 07.11.2024 (Thursday) 08.11.2024 (Friday) 11.11.2024 (Monday)?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P13"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.13: \"04.11.2024 (Monday) 05.11.2024 (Tuesday) 06.11.2024 (Wednesday) 07.11.2024 (Thursday) 08.11.2024 (Friday) 11.11.2024 (Monday) UNIVERSITY  EXAMINATION  CENTER, K\""
+  },
+  {
+    "id": "Q52",
+    "split": "test",
+    "question": "Under R23 regulations, what are the rules regarding 04.11.2024 (Monday) 05.11.2024 (Tuesday) 06.11.2024 (Wednesday) 07.11.2024 (Thursday) 08.11.2024 (Friday) 11.11.2024 (Monday)?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "2024",
+      "Monday",
+      "2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P14"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "credits",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.14: \"04.11.2024 (Monday) 05.11.2024 (Tuesday) 06.11.2024 (Wednesday) 07.11.2024 (Thursday) 08.11.2024 (Friday) 11.11.2024 (Monday) UNIVERSITY  EXAMINATION  CENTER, K\""
+  },
+  {
+    "id": "Q53",
+    "split": "dev",
+    "question": "Under R23 I Mid & Online Quiz examination schedule, what is scheduled for I B.TECH I SEMESTER (R23) UNIVERSITY EXAMINATIONCENTER, KAKINADA I B.TECH?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "TECH",
+      "SEMESTER",
+      "UNIVERSITY"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "supplementary",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.1: \"I B.TECH I SEMESTER (R23) UNIVERSITY EXAMINATIONCENTER, KAKINADA I B.TECH I SEMESTER (R23 REGULATION) I MID & ONLINE QUIZ EXAMINATIONS, OCTOBER - 2024 T I M E  \""
+  },
+  {
+    "id": "Q54",
+    "split": "test",
+    "question": "Under R23 I Mid & Online Quiz examination schedule, what is scheduled for ical Engineering R231106 (Common to EEE, CSE, Chemical, FT, PT,?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "ical",
+      "Engineering",
+      "R231106"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P1"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "supplementary",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.1: \"ical Engineering R231106 (Common to EEE, CSE, Chemical, FT, PT, Ph.E) Basic Electrical & Electronics Engineering R231109 (Common to CE, ME, ECE, IT, AME, Mining\""
+  },
+  {
+    "id": "Q55",
+    "split": "dev",
+    "question": "Under R23 I Mid & Online Quiz examination schedule, what is scheduled for 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday)?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "28-10-2024",
+      "Monday",
+      "29-10-2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P2"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "supplementary",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.2: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) CIVIL ENGINEERING (01-CE) Numerical Techniques and Sta\""
+  },
+  {
+    "id": "Q56",
+    "split": "test",
+    "question": "Under R23 I Mid & Online Quiz examination schedule, what is scheduled for 28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday)?",
+    "regd_no": "23FE1A0542",
+    "regulation": "R23",
+    "expected_answer_keywords": [
+      "28-10-2024",
+      "Monday",
+      "29-10-2024"
+    ],
+    "expected_source_ids": [
+      "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS_P3"
+    ],
+    "should_be_blocked_ids": [],
+    "expects_clarification": false,
+    "category": "supplementary",
+    "evidence": "R23_REGULATION_I_MID_ONLINE_QUIZ_EXAMINATIONS p.3: \"28-10-2024 (Monday) 29-10-2024 (Tuesday) 30-10-2024 (Wednesday) 01-11-2024 (Friday) 02-11-2024 (Saturday) II B.TECH I SEMESTER (R23) UNIVERSITY   EXAMINATION   \""
+  },
+  {
+    "id": "Q57",
+    "split": "dev",
+    "question": "What is the minimum attendance required to write university examinations?",
+    "regd_no": null,
+    "regulation": null,
+    "expected_answer_keywords": [],
+    "expected_source_ids": [],
+    "should_be_blocked_ids": [],
+    "expects_clarification": true,
+    "category": "clarification",
+    "evidence": "Unprofiled user asking a regulation-sensitive question triggers Clarification Gate."
+  },
+  {
+    "id": "Q58",
+    "split": "test",
+    "question": "How many total credits are required for the award of B.Tech degree?",
+    "regd_no": null,
+    "regulation": null,
+    "expected_answer_keywords": [],
+    "expected_source_ids": [],
+    "should_be_blocked_ids": [],
+    "expects_clarification": true,
+    "category": "clarification",
+    "evidence": "Unprofiled user asking a regulation-sensitive question triggers Clarification Gate."
+  },
+  {
+    "id": "Q59",
+    "split": "dev",
+    "question": "What is the condonation attendance percentage limit?",
+    "regd_no": null,
+    "regulation": null,
+    "expected_answer_keywords": [],
+    "expected_source_ids": [],
+    "should_be_blocked_ids": [],
+    "expects_clarification": true,
+    "category": "clarification",
+    "evidence": "Unprofiled user asking a regulation-sensitive question triggers Clarification Gate."
+  },
+  {
+    "id": "Q60",
+    "split": "test",
+    "question": "How are internal and external marks distributed for theory subjects?",
+    "regd_no": null,
+    "regulation": null,
+    "expected_answer_keywords": [],
+    "expected_source_ids": [],
+    "should_be_blocked_ids": [],
+    "expects_clarification": true,
+    "category": "clarification",
+    "evidence": "Unprofiled user asking a regulation-sensitive question triggers Clarification Gate."
+  },
+  {
+    "id": "Q61",
+    "split": "dev",
+    "question": "What are the promotion rules from second year to third year?",
+    "regd_no": null,
+    "regulation": null,
+    "expected_answer_keywords": [],
+    "expected_source_ids": [],
+    "should_be_blocked_ids": [],
+    "expects_clarification": true,
+    "category": "clarification",
+    "evidence": "Unprofiled user asking a regulation-sensitive question triggers Clarification Gate."
+  },
+  {
+    "id": "Q62",
+    "split": "test",
+    "question": "How is SGPA and CGPA calculated?",
+    "regd_no": null,
+    "regulation": null,
+    "expected_answer_keywords": [],
+    "expected_source_ids": [],
+    "should_be_blocked_ids": [],
+    "expects_clarification": true,
+    "category": "clarification",
+    "evidence": "Unprofiled user asking a regulation-sensitive question triggers Clarification Gate."
+  },
+  {
+    "id": "Q63",
+    "split": "dev",
+    "question": "What is the rule for supplementary examinations?",
+    "regd_no": null,
+    "regulation": null,
+    "expected_answer_keywords": [],
+    "expected_source_ids": [],
+    "should_be_blocked_ids": [],
+    "expects_clarification": true,
+    "category": "clarification",
+    "evidence": "Unprofiled user asking a regulation-sensitive question triggers Clarification Gate."
+  },
+  {
+    "id": "Q64",
+    "split": "test",
+    "question": "What is the minimum pass mark in end semester examination?",
+    "regd_no": null,
+    "regulation": null,
+    "expected_answer_keywords": [],
+    "expected_source_ids": [],
+    "should_be_blocked_ids": [],
+    "expects_clarification": true,
+    "category": "clarification",
+    "evidence": "Unprofiled user asking a regulation-sensitive question triggers Clarification Gate."
+  }
+]

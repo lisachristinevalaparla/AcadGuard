@@ -1,0 +1,508 @@
+"""Part 11 Retrieval-Only Evaluation Harness (no LLM calls).
+
+What it does:
+    Evaluates the current TwoGateRAG retrieval + Gate 1 (ChromaDB where-filter) +
+    Gate 2 (NetworkX supersession pruning) pipeline over backend/data/retrieval_gold.json.
+    Computes clause-level R@1, hit@3, hit@5, MRR, nDCG@1, Coverage@5,
+    regulation-leakage rate, and superseded-citation rate with 1000-sample
+    bootstrap 95% confidence intervals, broken down by split and question_type.
+
+Why it exists:
+    Retrieval quality is the primary bottleneck in AcadGuard AI. Measuring a
+    strict baseline before changing chunking, hybrid BM25, HyPE, or reranking
+    ensures zero regressions and zero cross-regulation leakage.
+
+Gate & role rules enforced:
+    - Gate 1: regulation where-filter applied inside ChromaDB query.
+    - Gate 2: superseded clauses pruned via graph_pruner before scoring.
+
+Example:
+    python -m app.retrieval_eval --no-only-verified --split dev
+    python -m app.retrieval_eval --trace "What is the minimum attendance?" --regulation R23
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import json
+import math
+from pathlib import Path
+import random
+import time
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from app.cohort_detector import is_regulation_sensitive, resolve_profile
+from app.config import BASE_DIR, settings
+from app.graph_pruner import graph_pruner
+from app.ingest import get_chroma_collection, get_embedder
+from app.rag_pipeline import TwoGateRAG
+
+GOLD_PATH = (settings.DATA_DIR / "retrieval_gold.json").resolve()
+BASELINE_MD_PATH = (BASE_DIR / "results" / "retrieval_baseline.md").resolve()
+
+
+def _bootstrap_ci(
+    values: Sequence[float], n_boot: int = 1000, seed: int = 42
+) -> Tuple[float, float, float]:
+    """Return (mean, ci_low, ci_high) via percentile bootstrap (95% CI)."""
+    if not values:
+        return 0.0, 0.0, 0.0
+    n = len(values)
+    mean = sum(values) / n
+    if n == 1:
+        return mean, mean, mean
+    rng = random.Random(seed)
+    means: List[float] = []
+    for _ in range(n_boot):
+        sample = [values[rng.randrange(n)] for _ in range(n)]
+        means.append(sum(sample) / n)
+    means.sort()
+    lo = means[int(0.025 * n_boot)]
+    hi = means[int(0.975 * n_boot)]
+    return mean, lo, hi
+
+
+def run_retrieval_trace(
+    question: str,
+    regulation: Optional[str],
+    history: Optional[List[Dict[str, str]]] = None,
+    n_candidates: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Execute retrieval-only Gate 1 + Gate 2 and return a structured diagnostic trace."""
+    t0 = time.perf_counter()
+    resolved = resolve_profile(regulation, question)
+    effective_reg = resolved["regulation"]
+
+    if resolved["needs_clarification"] or (
+        not effective_reg and is_regulation_sensitive(question)
+    ):
+        return {
+            "query": question,
+            "normalized_query": " ".join(question.lower().split()),
+            "regulation": None,
+            "filter": None,
+            "clarification_triggered": True,
+            "top_candidates": [],
+            "pruned_clauses": [],
+            "final_order": [],
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+        }
+
+    reg_upper = (effective_reg or "R23").strip().upper()
+    norm_q = " ".join(question.lower().split())
+    k = n_candidates or settings.TOP_K_RETRIEVAL
+
+    embedder = get_embedder()
+    q_emb = embedder.encode([question], normalize_embeddings=True).tolist()
+    collection = get_chroma_collection()
+    where_filter = {"regulation": {"$eq": reg_upper}}
+    raw = collection.query(
+        query_embeddings=q_emb,
+        n_results=k,
+        where=where_filter,
+        include=["documents", "metadatas", "distances"],
+    )
+    docs = (raw.get("documents") or [[]])[0]
+    metas = (raw.get("metadatas") or [[]])[0]
+    dists = (raw.get("distances") or [[]])[0]
+    ids = (raw.get("ids") or [[]])[0]
+
+    candidates = [
+        {
+            "id": cid,
+            "text": doc_text,
+            "metadata": meta,
+            "score": max(0.0, round(1.0 - float(dist), 4)),
+        }
+        for cid, doc_text, meta, dist in zip(ids, docs, metas, dists)
+    ]
+
+    kept, pruned, injected = graph_pruner.prune_chunks(candidates, reg_upper)
+
+    # Mirror TwoGateRAG section deduplication
+    seen_secs = set()
+    final_order: List[Dict[str, Any]] = []
+    for item in kept:
+        m = item.get("metadata") or {}
+        sec = m.get("section_id") or m.get("clause_id") or "UNKNOWN"
+        if sec in seen_secs:
+            continue
+        seen_secs.add(sec)
+        final_order.append(
+            {
+                "section_id": sec,
+                "doc_id": m.get("doc_id", ""),
+                "page": m.get("page", 0),
+                "regulation": m.get("regulation", ""),
+                "score": item.get("score", 0.0),
+                "text": item.get("text") or "",
+                "snippet": " ".join((item.get("text") or "").split())[:160],
+            }
+        )
+
+    return {
+        "query": question,
+        "normalized_query": norm_q,
+        "regulation": reg_upper,
+        "filter": where_filter,
+        "clarification_triggered": False,
+        "top_candidates": [
+            {
+                "section_id": (c["metadata"] or {}).get("section_id", ""),
+                "doc_id": (c["metadata"] or {}).get("doc_id", ""),
+                "page": (c["metadata"] or {}).get("page", 0),
+                "regulation": (c["metadata"] or {}).get("regulation", ""),
+                "text": c.get("text") or "",
+                "score": c["score"],
+            }
+            for c in candidates
+        ],
+        "pruned_clauses": pruned,
+        "injected_circulars": [ov.get("id") for ov in injected],
+        "final_order": final_order,
+        "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+    }
+
+
+def _chunk_matches_gold(chunk: Dict[str, Any], item: Dict[str, Any]) -> bool:
+    """Match chunk by regulation + doc_id + gold_pages + normalized evidence snippet (survives re-chunking)."""
+    reg = (item.get("regulation") or "").upper()
+    doc_id = item.get("doc_id") or ""
+    gold_pages = {int(p) for p in (item.get("gold_pages") or [])}
+    ev_norm = " ".join((item.get("evidence") or "").split()).lower()
+    txt_norm = " ".join((chunk.get("text") or "").split()).lower()
+
+    if reg and (chunk.get("regulation") or "").upper() != reg:
+        return False
+    if doc_id and (chunk.get("doc_id") or "") != doc_id:
+        return False
+    if gold_pages and int(chunk.get("page") or 0) not in gold_pages:
+        return False
+    if ev_norm:
+        return ev_norm in txt_norm
+    gold_ids = set(item.get("gold_clause_ids") or [])
+    return chunk.get("section_id") in gold_ids
+
+
+def _evaluate_item(item: Dict[str, Any]) -> Dict[str, Any]:
+    """Evaluate one gold item against current pipeline and assign failure_cause if missed."""
+    qtype = item.get("question_type", "specific")
+    reg = item.get("regulation")
+    gold_ids = set(item.get("gold_clause_ids") or [])
+
+    trace = run_retrieval_trace(
+        question=item["question"],
+        regulation=reg,
+        n_candidates=settings.TOP_K_RETRIEVAL,
+    )
+    # Also probe top-10 for RANKING vs RETRIEVAL_MISS diagnosis
+    diag10 = (
+        run_retrieval_trace(question=item["question"], regulation=reg, n_candidates=10)
+        if qtype not in {"ambiguous", "not_in_pdf"}
+        else trace
+    )
+
+    ranked_chunks = trace["final_order"]
+    ranked_ids = [r["section_id"] for r in ranked_chunks]
+    top10_chunks = diag10["top_candidates"]
+
+    leak = any(
+        reg and r.get("regulation") and r["regulation"].upper() != reg.upper()
+        for r in ranked_chunks
+    )
+    sup_cited = any(graph_pruner.is_superseded(sid) for sid in ranked_ids)
+
+    if qtype == "ambiguous":
+        passed = trace["clarification_triggered"]
+        failure_cause = None if passed else "MISSED_CLARIFICATION"
+        return {
+            "id": item.get("id", ""),
+            "question": item["question"],
+            "regulation": reg,
+            "question_type": qtype,
+            "split": item.get("split", "dev"),
+            "verified_by_human": bool(item.get("verified_by_human", False)),
+            "gold_clause_ids": list(gold_ids),
+            "retrieved_ids": ranked_ids[:5],
+            "passed": passed,
+            "failure_cause": failure_cause,
+            "leak": 1.0 if leak else 0.0,
+            "sup_cited": 1.0 if sup_cited else 0.0,
+            "trace": trace,
+        }
+    if qtype == "not_in_pdf":
+        top_score = ranked_chunks[0]["score"] if ranked_chunks else 0.0
+        passed = top_score < 0.55
+        failure_cause = None if passed else "MISSED_ABSTAIN"
+        return {
+            "id": item.get("id", ""),
+            "question": item["question"],
+            "regulation": reg,
+            "question_type": qtype,
+            "split": item.get("split", "dev"),
+            "verified_by_human": bool(item.get("verified_by_human", False)),
+            "gold_clause_ids": [],
+            "retrieved_ids": ranked_ids[:5],
+            "passed": passed,
+            "failure_cause": failure_cause,
+            "leak": 1.0 if leak else 0.0,
+            "sup_cited": 1.0 if sup_cited else 0.0,
+            "trace": trace,
+        }
+
+    r1 = 1.0 if (ranked_chunks[:1] and _chunk_matches_gold(ranked_chunks[0], item)) else 0.0
+    hit3 = 1.0 if any(_chunk_matches_gold(c, item) for c in ranked_chunks[:3]) else 0.0
+    hit5 = 1.0 if any(_chunk_matches_gold(c, item) for c in ranked_chunks[:5]) else 0.0
+    cov5 = hit5
+    ndcg1 = r1
+    rr = 0.0
+    for rank_idx, ch in enumerate(ranked_chunks[:5], start=1):
+        if _chunk_matches_gold(ch, item):
+            rr = 1.0 / rank_idx
+            break
+    mrr = rr
+    passed = hit3 > 0.0
+    if passed:
+        failure_cause = None
+    elif any(_chunk_matches_gold(c, item) for c in top10_chunks):
+        failure_cause = "RANKING"
+    else:
+        failure_cause = "RETRIEVAL_MISS"
+
+    return {
+        "id": item.get("id", ""),
+        "question": item["question"],
+        "regulation": reg,
+        "question_type": qtype,
+        "split": item.get("split", "dev"),
+        "verified_by_human": bool(item.get("verified_by_human", False)),
+        "gold_clause_ids": list(gold_ids),
+        "retrieved_ids": ranked_ids[:5],
+        "r1": r1,
+        "hit3": hit3,
+        "hit5": hit5,
+        "mrr": mrr,
+        "ndcg1": ndcg1,
+        "cov5": cov5,
+        "leak": 1.0 if leak else 0.0,
+        "sup_cited": 1.0 if sup_cited else 0.0,
+        "passed": passed,
+        "failure_cause": failure_cause,
+        "trace": diag10,
+    }
+
+
+def _aggregate(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Compute mean + 95% bootstrap CI for all Part 11 retrieval metrics."""
+    metrics = {}
+    for key in ("r1", "hit3", "hit5", "mrr", "ndcg1", "cov5", "leak", "sup_cited"):
+        m, lo, hi = _bootstrap_ci([r[key] for r in rows])
+        metrics[key] = {
+            "mean": round(m * 100 if key in {"r1", "hit3", "hit5", "cov5", "leak", "sup_cited"} else m, 2 if key in {"mrr", "ndcg1"} else 1),
+            "ci_low": round(lo * 100 if key in {"r1", "hit3", "hit5", "cov5", "leak", "sup_cited"} else lo, 2 if key in {"mrr", "ndcg1"} else 1),
+            "ci_high": round(hi * 100 if key in {"r1", "hit3", "hit5", "cov5", "leak", "sup_cited"} else hi, 2 if key in {"mrr", "ndcg1"} else 1),
+        }
+    return {"n": len(rows), "metrics": metrics}
+
+
+def run_evaluation(
+    config_name: str = "baseline_dense",
+    split: str = "dev",
+    only_verified: bool = True,
+    gold_path: Path = GOLD_PATH,
+    save_md_path: Optional[Path] = BASELINE_MD_PATH,
+) -> Dict[str, Any]:
+    """Run retrieval-only evaluation and optionally write markdown report."""
+    items = json.loads(gold_path.read_text(encoding="utf-8"))
+    rej_path = (settings.DATA_DIR / "retrieval_gold_rejected.json").resolve()
+    rejected_all = json.loads(rej_path.read_text(encoding="utf-8")) if rej_path.exists() else []
+
+    if split in {"dev", "test"}:
+        items = [x for x in items if x.get("split") == split]
+
+    mc_count = sum(1 for x in items if x.get("verification_status") == "machine_checked")
+    nh_count = sum(1 for x in items if x.get("verification_status") == "needs_human")
+    verified_count = sum(1 for x in items if x.get("verified_by_human"))
+
+    if only_verified:
+        items = [
+            x
+            for x in items
+            if x.get("verification_status") == "machine_checked"
+            or x.get("verified_by_human")
+        ]
+
+    all_results = [_evaluate_item(it) for it in items]
+    retrieval_rows = [r for r in all_results if r["question_type"] not in {"not_in_pdf", "ambiguous"}]
+    abstention_rows = [r for r in all_results if r["question_type"] == "not_in_pdf"]
+    clarification_rows = [r for r in all_results if r["question_type"] == "ambiguous"]
+
+    overall = _aggregate(retrieval_rows)
+    abstention_acc = round(100.0 * sum(1 for r in abstention_rows if r["passed"]) / len(abstention_rows), 1) if abstention_rows else None
+    clarification_acc = round(100.0 * sum(1 for r in clarification_rows if r["passed"]) / len(clarification_rows), 1) if clarification_rows else None
+
+    by_type: Dict[str, Any] = {}
+    for qt in sorted({r["question_type"] for r in retrieval_rows}):
+        sub = [r for r in retrieval_rows if r["question_type"] == qt]
+        by_type[qt] = _aggregate(sub)
+
+    causes = Counter(r["failure_cause"] for r in retrieval_rows if r["failure_cause"])
+    worst = sorted(
+        [r for r in retrieval_rows if not r["passed"]],
+        key=lambda x: (x["mrr"], x["hit5"]),
+    )[:5]
+
+    status_label = (
+        "HUMAN_VERIFIED"
+        if verified_count >= 40
+        else "MACHINE_CHECKED"
+        if mc_count > 0 and only_verified
+        else "UNVERIFIED"
+    )
+    reg_status_counts: Dict[str, Dict[str, int]] = {}
+    for x in (json.loads(gold_path.read_text(encoding="utf-8")) + rejected_all):
+        r = x.get("regulation") or "AMBIGUOUS"
+        bucket = reg_status_counts.setdefault(
+            r, {"machine_checked": 0, "needs_human": 0, "rejected": 0, "verified_by_human": 0}
+        )
+        st = x.get("verification_status", "unknown")
+        if st in bucket:
+            bucket[st] += 1
+        if x.get("verified_by_human"):
+            bucket["verified_by_human"] += 1
+
+    report = {
+        "config": config_name,
+        "split": split,
+        "only_verified": only_verified,
+        "machine_checked_count": mc_count,
+        "needs_human_count": nh_count,
+        "rejected_count": len(rejected_all),
+        "verified_count": verified_count,
+        "reg_status_counts": reg_status_counts,
+        "status_label": status_label,
+        "overall": overall,
+        "abstention_accuracy": abstention_acc,
+        "abstention_n": len(abstention_rows),
+        "clarification_accuracy": clarification_acc,
+        "clarification_n": len(clarification_rows),
+        "by_question_type": by_type,
+        "failure_causes": dict(causes),
+        "worst_5": worst,
+    }
+
+    sup_edges = graph_pruner.raw_data.get("edges", [])
+    real_edges = sum(1 for e in sup_edges if not e.get("synthetic"))
+    synth_edges = sum(1 for e in sup_edges if e.get("synthetic"))
+
+    if save_md_path is not None:
+        save_md_path.parent.mkdir(parents=True, exist_ok=True)
+        lines = [
+            f"# Retrieval Baseline Report ({report['status_label']})",
+            "",
+            f"- **Config**: `{config_name}` (`top_k={settings.TOP_K_RETRIEVAL}`, distance=`cosine`)",
+            f"- **Split**: `{split}` (note: the `test` split was viewed once during initial RET-0 setup and is locked until RET-5) | **Retrieval denominator (`not_in_pdf` & `ambiguous` excluded)**: `{overall['n']}` | **`machine_checked` (in split)**: `{mc_count}` | **`needs_human`**: `{nh_count}` | **`rejected` (total)**: `{len(rejected_all)}` | **`verified_by_human`**: `{verified_count}`",
+            f"- **Project Gates (separate from retrieval metrics)**: Abstention Accuracy = `{abstention_acc}%` (`n={len(abstention_rows)}`) | Clarification Accuracy = `{clarification_acc}%` (`n={len(clarification_rows)}`)",
+            f"- **Supersession Edges**: `{real_edges}` real, `{synth_edges}` synthetic (`superseded_citation_rate` is **not yet meaningful** because 0 active circular supersession edges exist).",
+            "",
+            "## Gold-Set Status per Regulation (Full Dataset)",
+            "| Regulation | machine_checked | needs_human | rejected | verified_by_human |",
+            "| :--- | :---: | :---: | :---: | :---: |",
+            *[
+                f"| {r} | {c['machine_checked']} | {c['needs_human']} | {c['rejected']} | {c['verified_by_human']} |"
+                for r, c in sorted(reg_status_counts.items())
+            ],
+            "",
+            f"## Retrieval Metrics on `{split}` (`N = {overall['n']}`, with Bootstrap 95% CI)",
+            "| Metric | Mean | 95% CI |",
+            "| :--- | :---: | :---: |",
+        ]
+        for k, label in (
+            ("r1", "R@1 (%)"),
+            ("hit3", "hit@3 (%)"),
+            ("hit5", "hit@5 (%)"),
+            ("mrr", "MRR"),
+            ("ndcg1", "nDCG@1"),
+            ("cov5", "Coverage@5 (%)"),
+            ("leak", "Regulation Leakage (%)"),
+            ("sup_cited", "Superseded Citation (%)"),
+        ):
+            m = overall["metrics"][k]
+            lines.append(f"| {label} | {m['mean']} | [{m['ci_low']}, {m['ci_high']}] |")
+
+        lines.extend(["", "## By Question Type (Retrieval Items Only)", "| Type | N | R@1 (%) | hit@3 (%) | MRR | Leak (%) |", "| :--- | :-: | :---: | :---: | :---: | :---: |"])
+        for qt, agg in by_type.items():
+            mm = agg["metrics"]
+            lines.append(f"| {qt} | {agg['n']} | {mm['r1']['mean']} | {mm['hit3']['mean']} | {mm['mrr']['mean']} | {mm['leak']['mean']} |")
+
+        lines.extend(["", "## Failure Causes Summary"])
+        if causes:
+            for c, cnt in causes.items():
+                lines.append(f"- **{c}**: {cnt}")
+        else:
+            lines.append("- None")
+
+        lines.extend(["", "## Five Worst Questions & Traces"])
+        for w in worst:
+            lines.append(f"### {w['id']} ({w['regulation']} · {w['question_type']} · {w['failure_cause']})")
+            lines.append(f"- **Question**: {w['question']}")
+            lines.append(f"- **Gold**: `{w['gold_clause_ids']}` | **Retrieved**: `{w['retrieved_ids']}`")
+            top_cands = w["trace"].get("top_candidates", [])[:5]
+            lines.append(f"- **Top-5 Candidates**: `{[(c['section_id'], c['page'], c['score']) for c in top_cands]}`")
+
+        save_md_path.write_text("\n".join(lines), encoding="utf-8")
+
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="AcadGuard AI Part 11 Retrieval Evaluator")
+    parser.add_argument("--config", default="baseline_dense", help="Retrieval config name")
+    parser.add_argument("--split", default="dev", choices=["dev", "test"])
+    parser.add_argument(
+        "--final",
+        action="store_true",
+        help="Required flag to unlock --split test at milestone completion",
+    )
+    parser.add_argument(
+        "--only-verified",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Evaluate only verified_by_human=true items (default: True)",
+    )
+    parser.add_argument("--trace", default=None, help="Print full retrieval trace for one question")
+    parser.add_argument("--regulation", default="R23", help="Regulation for --trace")
+    args = parser.parse_args()
+
+    if args.trace:
+        tr = run_retrieval_trace(args.trace, args.regulation, n_candidates=10)
+        print(json.dumps(tr, indent=2))
+        return
+
+    if args.split == "test" and not args.final:
+        raise SystemExit(
+            "Refusing to run --split test without --final. Tune on --split dev (default)."
+        )
+    if args.split == "test" and args.final:
+        log_path = (BASE_DIR / "results" / "test_split_runs.log").resolve()
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(log_path, "a", encoding="utf-8") as fh:
+            fh.write(f"TEST_SPLIT_RUN config={args.config} ts={time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+
+    rep = run_evaluation(
+        config_name=args.config,
+        split=args.split,
+        only_verified=args.only_verified,
+    )
+    print(f"=== Retrieval Evaluation ({rep['status_label']}) | Split={rep['split']} | N_retrieval={rep['overall']['n']} ===")
+    for k, m in rep["overall"]["metrics"].items():
+        print(f"  {k:10s}: {m['mean']} (95% CI [{m['ci_low']}, {m['ci_high']}])")
+    print(f"  Abstention Acc    : {rep['abstention_accuracy']}% (n={rep['abstention_n']})")
+    print(f"  Clarification Acc : {rep['clarification_accuracy']}% (n={rep['clarification_n']})")
+    print("Failure causes (retrieval only):", rep["failure_causes"])
+    print(f"Saved report -> {BASELINE_MD_PATH}")
+
+
+if __name__ == "__main__":
+    main()

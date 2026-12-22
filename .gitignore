@@ -1,0 +1,26 @@
+# Secrets & environment
+.env
+*.env
+backend/.env
+
+# Persistent databases, vector stores & student uploads
+*.db
+*.sqlite
+*.sqlite3
+backend/data/acadguard.db*
+backend/data/chroma_db/
+backend/data/user_uploads/
+backend/data/generated/
+backend/data/sample_pdfs/
+backend/data/raw_pdfs/
+backend/data/*cache*
+backend/results/*.log
+backups/
+
+# Python & Node artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
