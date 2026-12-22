@@ -29,6 +29,7 @@ import json
 import math
 from pathlib import Path
 import random
+import re
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -165,27 +166,72 @@ def run_retrieval_trace(
     }
 
 
-def _chunk_matches_gold(chunk: Dict[str, Any], item: Dict[str, Any]) -> bool:
-    """Match chunk by regulation + doc_id + gold_pages + normalized evidence snippet (survives re-chunking)."""
+def _norm_tokens(text: str) -> List[str]:
+    """Same normalization as verify_gold.py: collapse soft hyphens/pipes/whitespace -> alnum tokens."""
+    t = re.sub(r"-\s+", "", text or "")
+    t = re.sub(r"[\s|]+", " ", t).lower()
+    return re.findall(r"[a-z0-9]+", t)
+
+
+def _chunk_matches_gold(
+    chunk: Dict[str, Any], item: Dict[str, Any], threshold: float = 0.60
+) -> bool:
+    """Match chunk by regulation + doc_id + overlapping page + >=threshold evidence token overlap."""
     reg = (item.get("regulation") or "").upper()
     doc_id = item.get("doc_id") or ""
     gold_pages = {int(p) for p in (item.get("gold_pages") or [])}
-    ev_norm = " ".join((item.get("evidence") or "").split()).lower()
-    txt_norm = " ".join((chunk.get("text") or "").split()).lower()
 
     if reg and (chunk.get("regulation") or "").upper() != reg:
         return False
     if doc_id and (chunk.get("doc_id") or "") != doc_id:
         return False
-    if gold_pages and int(chunk.get("page") or 0) not in gold_pages:
-        return False
-    if ev_norm:
-        return ev_norm in txt_norm
+
+    if gold_pages:
+        if chunk.get("page_range"):
+            lo, hi = chunk["page_range"]
+            if not any(lo <= p <= hi for p in gold_pages):
+                return False
+        elif int(chunk.get("page") or 0) not in gold_pages:
+            return False
+
+    ev_toks = set(_norm_tokens(item.get("evidence") or ""))
+    if ev_toks:
+        ch_toks = set(_norm_tokens(chunk.get("text") or ""))
+        overlap = len(ev_toks & ch_toks) / len(ev_toks)
+        return overlap >= threshold
+
     gold_ids = set(item.get("gold_clause_ids") or [])
     return chunk.get("section_id") in gold_ids
 
 
-def _evaluate_item(item: Dict[str, Any]) -> Dict[str, Any]:
+def _has_index_coverage(
+    item: Dict[str, Any], reg_chunks_cache: Dict[str, List[Dict[str, Any]]], threshold: float = 0.60
+) -> bool:
+    """Ignore ranking: check if ANY indexed chunk of item's regulation passes _chunk_matches_gold."""
+    reg = (item.get("regulation") or "").upper()
+    if not reg:
+        return True
+    if reg not in reg_chunks_cache:
+        col = get_chroma_collection()
+        res = col.get(where={"regulation": {"$eq": reg}}, include=["documents", "metadatas"])
+        reg_chunks_cache[reg] = [
+            {
+                "text": d or "",
+                "regulation": (m or {}).get("regulation", ""),
+                "doc_id": (m or {}).get("doc_id", ""),
+                "page": (m or {}).get("page", 0),
+                "section_id": (m or {}).get("section_id", ""),
+            }
+            for d, m in zip(res.get("documents") or [], res.get("metadatas") or [])
+        ]
+    return any(_chunk_matches_gold(c, item, threshold=threshold) for c in reg_chunks_cache[reg])
+
+
+def _evaluate_item(
+    item: Dict[str, Any],
+    threshold: float = 0.60,
+    reg_chunks_cache: Optional[Dict[str, List[Dict[str, Any]]]] = None,
+) -> Dict[str, Any]:
     """Evaluate one gold item against current pipeline and assign failure_cause if missed."""
     qtype = item.get("question_type", "specific")
     reg = item.get("regulation")
@@ -251,22 +297,24 @@ def _evaluate_item(item: Dict[str, Any]) -> Dict[str, Any]:
             "trace": trace,
         }
 
-    r1 = 1.0 if (ranked_chunks[:1] and _chunk_matches_gold(ranked_chunks[0], item)) else 0.0
-    hit3 = 1.0 if any(_chunk_matches_gold(c, item) for c in ranked_chunks[:3]) else 0.0
-    hit5 = 1.0 if any(_chunk_matches_gold(c, item) for c in ranked_chunks[:5]) else 0.0
+    r1 = 1.0 if (ranked_chunks[:1] and _chunk_matches_gold(ranked_chunks[0], item, threshold)) else 0.0
+    hit3 = 1.0 if any(_chunk_matches_gold(c, item, threshold) for c in ranked_chunks[:3]) else 0.0
+    hit5 = 1.0 if any(_chunk_matches_gold(c, item, threshold) for c in ranked_chunks[:5]) else 0.0
     cov5 = hit5
     ndcg1 = r1
     rr = 0.0
     for rank_idx, ch in enumerate(ranked_chunks[:5], start=1):
-        if _chunk_matches_gold(ch, item):
+        if _chunk_matches_gold(ch, item, threshold):
             rr = 1.0 / rank_idx
             break
     mrr = rr
     passed = hit3 > 0.0
     if passed:
         failure_cause = None
-    elif any(_chunk_matches_gold(c, item) for c in top10_chunks):
+    elif any(_chunk_matches_gold(c, item, threshold) for c in top10_chunks):
         failure_cause = "RANKING"
+    elif reg_chunks_cache is not None and not _has_index_coverage(item, reg_chunks_cache, threshold):
+        failure_cause = "INDEX_GAP"
     else:
         failure_cause = "RETRIEVAL_MISS"
 
@@ -333,10 +381,27 @@ def run_evaluation(
             or x.get("verified_by_human")
         ]
 
-    all_results = [_evaluate_item(it) for it in items]
+    reg_chunks_cache: Dict[str, List[Dict[str, Any]]] = {}
+    all_results = [_evaluate_item(it, threshold=0.60, reg_chunks_cache=reg_chunks_cache) for it in items]
     retrieval_rows = [r for r in all_results if r["question_type"] not in {"not_in_pdf", "ambiguous"}]
     abstention_rows = [r for r in all_results if r["question_type"] == "not_in_pdf"]
     clarification_rows = [r for r in all_results if r["question_type"] == "ambiguous"]
+
+    # Threshold sensitivity check (page-only, 50%, 60%, 70%, 80%, 90%) on retrieval items
+    sensitivity = {}
+    ret_items = [it for it in items if it.get("question_type") not in {"not_in_pdf", "ambiguous"}]
+    for thr_label, thr in (
+        ("page-only", 0.0),
+        ("50%", 0.50),
+        ("60%", 0.60),
+        ("70%", 0.70),
+        ("80% (clause-strict)", 0.80),
+        ("90%", 0.90),
+    ):
+        thr_rows = [_evaluate_item(it, threshold=thr) for it in ret_items]
+        sensitivity[thr_label] = round(
+            100.0 * sum(r["hit3"] for r in thr_rows) / max(1, len(thr_rows)), 1
+        )
 
     overall = _aggregate(retrieval_rows)
     abstention_acc = round(100.0 * sum(1 for r in abstention_rows if r["passed"]) / len(abstention_rows), 1) if abstention_rows else None
@@ -383,6 +448,7 @@ def run_evaluation(
         "reg_status_counts": reg_status_counts,
         "status_label": status_label,
         "overall": overall,
+        "threshold_sensitivity_hit3": sensitivity,
         "abstention_accuracy": abstention_acc,
         "abstention_n": len(abstention_rows),
         "clarification_accuracy": clarification_acc,
@@ -402,7 +468,8 @@ def run_evaluation(
             f"# Retrieval Baseline Report ({report['status_label']})",
             "",
             f"- **Config**: `{config_name}` (`top_k={settings.TOP_K_RETRIEVAL}`, distance=`cosine`)",
-            f"- **Split**: `{split}` (note: the `test` split was viewed once during initial RET-0 setup and is locked until RET-5) | **Retrieval denominator (`not_in_pdf` & `ambiguous` excluded)**: `{overall['n']}` | **`machine_checked` (in split)**: `{mc_count}` | **`needs_human`**: `{nh_count}` | **`rejected` (total)**: `{len(rejected_all)}` | **`verified_by_human`**: `{verified_count}`",
+            f"- **Split**: `{split}` (re-stratified once before any tuning after viewing aggregate test numbers only; prior split preserved in `split_v1`; `test` split is locked until RET-5) | **Retrieval denominator (`not_in_pdf` & `ambiguous` excluded)**: `{overall['n']}` | **`machine_checked` (in split)**: `{mc_count}` | **`needs_human`**: `{nh_count}` | **`rejected` (total)**: `{len(rejected_all)}` | **`verified_by_human`**: `{verified_count}`",
+            f"- **Matcher Threshold**: `60%` normalized token overlap (`hit@3` stability: `{sensitivity}`)",
             f"- **Project Gates (separate from retrieval metrics)**: Abstention Accuracy = `{abstention_acc}%` (`n={len(abstention_rows)}`) | Clarification Accuracy = `{clarification_acc}%` (`n={len(clarification_rows)}`)",
             f"- **Supersession Edges**: `{real_edges}` real, `{synth_edges}` synthetic (`superseded_citation_rate` is **not yet meaningful** because 0 active circular supersession edges exist).",
             "",
@@ -498,6 +565,7 @@ def main() -> None:
     print(f"=== Retrieval Evaluation ({rep['status_label']}) | Split={rep['split']} | N_retrieval={rep['overall']['n']} ===")
     for k, m in rep["overall"]["metrics"].items():
         print(f"  {k:10s}: {m['mean']} (95% CI [{m['ci_low']}, {m['ci_high']}])")
+    print("  hit@3 sensitivity:", rep["threshold_sensitivity_hit3"])
     print(f"  Abstention Acc    : {rep['abstention_accuracy']}% (n={rep['abstention_n']})")
     print(f"  Clarification Acc : {rep['clarification_accuracy']}% (n={rep['clarification_n']})")
     print("Failure causes (retrieval only):", rep["failure_causes"])

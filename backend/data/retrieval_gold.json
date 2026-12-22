@@ -29,7 +29,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G002",
@@ -61,7 +62,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G003",
@@ -92,7 +94,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G004",
@@ -128,7 +131,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G005",
@@ -161,7 +165,8 @@
       }
     },
     "verification_status": "needs_human",
-    "needs_human_reason": "answers_question=weak (overlap=0.4)"
+    "needs_human_reason": "answers_question=weak (overlap=0.4)",
+    "split_v1": "dev"
   },
   {
     "id": "G006",
@@ -195,7 +200,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G007",
@@ -209,7 +215,7 @@
       4
     ],
     "question_type": "specific",
-    "split": "test",
+    "split": "dev",
     "evidence": "5. Minimum Academic Requirements The following academic requirements have to be satisfied in addition to the attendance",
     "verified_by_human": false,
     "checks": {
@@ -231,7 +237,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G008",
@@ -245,7 +252,7 @@
       5
     ],
     "question_type": "specific",
-    "split": "dev",
+    "split": "test",
     "evidence": "7. CGPA Marks Range Theory (Max \u2013 100) Marks Range Lab (Max \u2013 75) Letter Grade Level Grade Point \u2265 90 \u2265 67 >90",
     "verified_by_human": false,
     "checks": {
@@ -264,7 +271,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G009",
@@ -297,7 +305,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G010",
@@ -331,7 +340,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G011",
@@ -363,7 +373,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G012",
@@ -396,7 +407,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G013",
@@ -428,7 +440,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G014",
@@ -438,7 +451,7 @@
     "gold_clause_ids": [],
     "gold_pages": [],
     "question_type": "not_in_pdf",
-    "split": "test",
+    "split": "dev",
     "evidence": "Full-text search across all R16 PDFs for ['mess fee', 'mess refund'] returned 0 hits.",
     "not_in_pdf_proof": {
       "mess fee": 0,
@@ -481,7 +494,8 @@
       }
     },
     "verification_status": "needs_human",
-    "needs_human_reason": "scanned PDF not searchable"
+    "needs_human_reason": "scanned PDF not searchable",
+    "split_v1": "test"
   },
   {
     "id": "G015",
@@ -531,7 +545,8 @@
       }
     },
     "verification_status": "needs_human",
-    "needs_human_reason": "scanned PDF not searchable"
+    "needs_human_reason": "scanned PDF not searchable",
+    "split_v1": "test"
   },
   {
     "id": "G016",
@@ -563,7 +578,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G017",
@@ -595,7 +611,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G018",
@@ -626,7 +643,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G019",
@@ -662,7 +680,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G020",
@@ -695,7 +714,8 @@
       }
     },
     "verification_status": "needs_human",
-    "needs_human_reason": "answers_question=weak (overlap=0.4)"
+    "needs_human_reason": "answers_question=weak (overlap=0.4)",
+    "split_v1": "dev"
   },
   {
     "id": "G021",
@@ -709,7 +729,7 @@
       2
     ],
     "question_type": "specific",
-    "split": "dev",
+    "split": "test",
     "evidence": "are evaluated for 25 marks. (iv) Internal Marks can be calculated with 80% weightage for better of the two Mids",
     "verified_by_human": false,
     "checks": {
@@ -730,7 +750,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G022",
@@ -744,7 +765,7 @@
       4
     ],
     "question_type": "specific",
-    "split": "dev",
+    "split": "test",
     "evidence": "7. CGPA 8. Computation of SGPA The following procedure is to be adopted to compute the Semester Grade Point Average.",
     "verified_by_human": false,
     "checks": {
@@ -763,7 +784,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G023",
@@ -797,7 +819,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G024",
@@ -811,7 +834,7 @@
       3
     ],
     "question_type": "follow-up",
-    "split": "dev",
+    "split": "test",
     "evidence": "4. Attendance Requirements: i. A student is eligible to write the University examinations if lie acquires a minimum",
     "verified_by_human": false,
     "checks": {
@@ -830,7 +853,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G025",
@@ -844,7 +868,7 @@
       3
     ],
     "question_type": "follow-up",
-    "split": "dev",
+    "split": "test",
     "evidence": "v. Students whose shortage of attendance is not condoned in any semester are not eligible to write their end semester",
     "verified_by_human": false,
     "checks": {
@@ -862,7 +886,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G026",
@@ -872,7 +897,7 @@
     "gold_clause_ids": [],
     "gold_pages": [],
     "question_type": "not_in_pdf",
-    "split": "test",
+    "split": "dev",
     "evidence": "Full-text search across all R19 PDFs for ['mess fee', 'mess refund'] returned 0 hits.",
     "not_in_pdf_proof": {
       "mess fee": 0,
@@ -904,7 +929,8 @@
         "scanned_pdfs": []
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G027",
@@ -944,7 +970,8 @@
         "scanned_pdfs": []
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G028",
@@ -976,7 +1003,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G029",
@@ -1008,7 +1036,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G030",
@@ -1040,7 +1069,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G031",
@@ -1076,7 +1106,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G032",
@@ -1109,7 +1140,8 @@
       }
     },
     "verification_status": "needs_human",
-    "needs_human_reason": "answers_question=weak (overlap=0.4)"
+    "needs_human_reason": "answers_question=weak (overlap=0.4)",
+    "split_v1": "dev"
   },
   {
     "id": "G033",
@@ -1143,7 +1175,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G034",
@@ -1157,7 +1190,7 @@
       6
     ],
     "question_type": "specific",
-    "split": "test",
+    "split": "dev",
     "evidence": "the minimum academic requirements if he has earned the credits allotted to each theory/practical design/drawing",
     "verified_by_human": false,
     "checks": {
@@ -1179,7 +1212,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G035",
@@ -1193,7 +1227,7 @@
       10
     ],
     "question_type": "specific",
-    "split": "dev",
+    "split": "test",
     "evidence": "registered by student over all the semesters of a Programme i.e., in all eight semesters Where Si is SGPA of the ith",
     "verified_by_human": false,
     "checks": {
@@ -1212,7 +1246,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G036",
@@ -1245,7 +1280,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G037",
@@ -1280,7 +1316,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G038",
@@ -1314,7 +1351,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G039",
@@ -1347,7 +1385,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G040",
@@ -1379,7 +1418,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G041",
@@ -1389,7 +1429,7 @@
     "gold_clause_ids": [],
     "gold_pages": [],
     "question_type": "not_in_pdf",
-    "split": "test",
+    "split": "dev",
     "evidence": "Full-text search across all R20 PDFs for ['mess fee', 'mess refund'] returned 0 hits.",
     "not_in_pdf_proof": {
       "mess fee": 0,
@@ -1421,7 +1461,8 @@
         "scanned_pdfs": []
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G042",
@@ -1461,7 +1502,8 @@
         "scanned_pdfs": []
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G043",
@@ -1493,7 +1535,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G044",
@@ -1525,7 +1568,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G045",
@@ -1557,7 +1601,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G046",
@@ -1591,7 +1636,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G047",
@@ -1624,7 +1670,8 @@
       }
     },
     "verification_status": "needs_human",
-    "needs_human_reason": "answers_question=weak (overlap=0.4)"
+    "needs_human_reason": "answers_question=weak (overlap=0.4)",
+    "split_v1": "dev"
   },
   {
     "id": "G048",
@@ -1659,7 +1706,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G049",
@@ -1673,7 +1721,7 @@
       20
     ],
     "question_type": "specific",
-    "split": "test",
+    "split": "dev",
     "evidence": "3. Minimum Academic Requirements The following academic requirements have to be satisfied in addition to the requirements",
     "verified_by_human": false,
     "checks": {
@@ -1695,7 +1743,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G050",
@@ -1709,7 +1758,7 @@
       17
     ],
     "question_type": "specific",
-    "split": "dev",
+    "split": "test",
     "evidence": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations i) A student obtaining Grade \u2018F\u2019 or Grade \u2018Ab\u2019 in",
     "verified_by_human": false,
     "checks": {
@@ -1728,7 +1777,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G051",
@@ -1761,7 +1811,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G052",
@@ -1796,7 +1847,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G053",
@@ -1820,7 +1872,8 @@
       "evidence_match_method": "fuzzy_token_ratio=0.8387"
     },
     "verification_status": "needs_human",
-    "needs_human_reason": "evidence_on_page failed (fuzzy_token_ratio=0.8387) for R23 p.[9]"
+    "needs_human_reason": "evidence_on_page failed (fuzzy_token_ratio=0.8387) for R23 p.[9]",
+    "split_v1": "test"
   },
   {
     "id": "G054",
@@ -1834,7 +1887,7 @@
       15
     ],
     "question_type": "follow-up",
-    "split": "dev",
+    "split": "test",
     "evidence": "17. Attendance Requirements: i) A student shall be eligible to appear for the University external examinations",
     "verified_by_human": false,
     "checks": {
@@ -1853,7 +1906,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G055",
@@ -1867,7 +1921,7 @@
       15
     ],
     "question_type": "follow-up",
-    "split": "dev",
+    "split": "test",
     "evidence": "17. Attendance Requirements: i) A student shall be eligible to appear for the University external examinations",
     "verified_by_human": false,
     "checks": {
@@ -1885,7 +1939,8 @@
         ]
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G056",
@@ -1895,7 +1950,7 @@
     "gold_clause_ids": [],
     "gold_pages": [],
     "question_type": "not_in_pdf",
-    "split": "test",
+    "split": "dev",
     "evidence": "Full-text search across all R23 PDFs for ['mess fee', 'mess refund'] returned 0 hits.",
     "not_in_pdf_proof": {
       "mess fee": 0,
@@ -1944,7 +1999,8 @@
       }
     },
     "verification_status": "needs_human",
-    "needs_human_reason": "not_in_pdf variant search had 5 hits (check if false positive, e.g., dining etiquette)"
+    "needs_human_reason": "not_in_pdf variant search had 5 hits (check if false positive, e.g., dining etiquette)",
+    "split_v1": "test"
   },
   {
     "id": "G057",
@@ -1998,7 +2054,8 @@
         "scanned_pdfs": []
       }
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G058",
@@ -2017,7 +2074,8 @@
       "snippet_clean": true,
       "answers_question": "pass"
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G059",
@@ -2036,7 +2094,8 @@
       "snippet_clean": true,
       "answers_question": "pass"
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "dev"
   },
   {
     "id": "G060",
@@ -2055,7 +2114,8 @@
       "snippet_clean": true,
       "answers_question": "pass"
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   },
   {
     "id": "G061",
@@ -2074,6 +2134,7 @@
       "snippet_clean": true,
       "answers_question": "pass"
     },
-    "verification_status": "machine_checked"
+    "verification_status": "machine_checked",
+    "split_v1": "test"
   }
 ]

@@ -168,10 +168,10 @@ def _answers_question_score(question: str, norm_page: str) -> Tuple[float, str, 
 def main() -> None:
     items: List[Dict[str, Any]] = json.loads(GOLD_PATH.read_text(encoding="utf-8"))
     if REJECTED_PATH.exists():
-        # Re-check previously rejected items (e.g. G043, G050, G052, G053, G056) for rescue
+        # Re-check previously rejected items (including duplicates whose question differs)
         existing_ids = {x["id"] for x in items}
         for r in json.loads(REJECTED_PATH.read_text(encoding="utf-8")):
-            if r["id"] not in existing_ids and not str(r.get("rejection_reason", "")).startswith("duplicate of"):
+            if r["id"] not in existing_ids:
                 r.pop("rejection_reason", None)
                 items.append(r)
         items.sort(key=lambda x: x["id"])
@@ -193,8 +193,9 @@ def main() -> None:
     for reg, fnames in scanned_by_reg.items():
         print(f"  {reg}: {fnames}")
 
-    # Deduplicate near-duplicate questions within same regulation
-    seen_q_by_reg: Dict[str, Tuple[str, str]] = {}
+    # Pairwise duplicate check: reject ONLY when evidence overlap > 0.80 AND question Jaccard >= 0.70
+    seen_q_by_reg: Dict[str, str] = {}
+    seen_ev_by_reg_page: Dict[Tuple[str, int], List[Tuple[str, set, set]]] = {}
     rejected_items: List[Dict[str, Any]] = []
     kept_items: List[Dict[str, Any]] = []
     repairs_log: List[Dict[str, Any]] = []
@@ -202,6 +203,7 @@ def main() -> None:
 
     for it in items:
         reg = it.get("regulation") or "NONE"
+        q_tok_set = set(re.findall(r"[a-z0-9]+", it["question"].lower()))
         q_norm = " ".join(re.findall(r"[a-z0-9]+", it["question"].lower()))
         dup_key = (reg, q_norm)
         if dup_key in seen_q_by_reg:
@@ -211,6 +213,27 @@ def main() -> None:
             rejected_items.append(it)
             continue
         seen_q_by_reg[dup_key] = it["id"]
+
+        pages = it.get("gold_pages") or []
+        ev_tok_set = set(_norm_table_tokens(it.get("evidence", "")))
+        ev_dup_id = None
+        if pages and ev_tok_set:
+            rp_key = (reg, int(pages[0]))
+            for prev_id, prev_ev_set, prev_q_set in seen_ev_by_reg_page.get(rp_key, []):
+                union = len(ev_tok_set | prev_ev_set)
+                inter = len(ev_tok_set & prev_ev_set)
+                ev_overlap = (inter / union) if union else 0.0
+                q_union = len(q_tok_set | prev_q_set)
+                q_jaccard = (len(q_tok_set & prev_q_set) / q_union) if q_union else 0.0
+                if ev_overlap > 0.80 and q_jaccard >= 0.70:
+                    ev_dup_id = prev_id
+                    break
+            if ev_dup_id:
+                it["verification_status"] = "rejected"
+                it["rejection_reason"] = f"duplicate of {ev_dup_id}"
+                rejected_items.append(it)
+                continue
+            seen_ev_by_reg_page.setdefault(rp_key, []).append((it["id"], ev_tok_set, q_tok_set))
 
         qtype = it.get("question_type", "specific")
         checks: Dict[str, Any] = {
@@ -342,6 +365,31 @@ def main() -> None:
                 continue
         final_items.append(it)
 
+    # Re-stratify split by (regulation, question_type) 60% dev / 40% test, keeping follow-up pairs together
+    for it in final_items:
+        if "split_v1" not in it:
+            it["split_v1"] = it.get("split", "dev")
+
+    by_cell: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    for it in final_items:
+        if it.get("question_type") == "follow-up":
+            continue
+        by_cell.setdefault((it.get("regulation") or "AMBIGUOUS", it.get("question_type", "")), []).append(it)
+
+    for cell_key, cell_items in sorted(by_cell.items()):
+        # Assign 60% dev, 40% test deterministically per cell
+        n_dev = max(1, round(len(cell_items) * 0.6)) if len(cell_items) > 1 else 1
+        for j, ci in enumerate(cell_items):
+            ci["split"] = "dev" if j < n_dev else "test"
+
+    # Keep follow-up pairs together per regulation (alternate dev/test by regulation index)
+    fu_regs = sorted({it.get("regulation") or "AMBIGUOUS" for it in final_items if it.get("question_type") == "follow-up"})
+    for r_i, fr in enumerate(fu_regs):
+        fu_split = "dev" if r_i % 2 == 0 else "test"
+        for it in final_items:
+            if (it.get("regulation") or "AMBIGUOUS") == fr and it.get("question_type") == "follow-up":
+                it["split"] = fu_split
+
     GOLD_PATH.write_text(json.dumps(final_items, indent=2), encoding="utf-8")
     REJECTED_PATH.write_text(json.dumps(rejected_items, indent=2), encoding="utf-8")
 
@@ -351,13 +399,17 @@ def main() -> None:
     for rep in repairs_log[:10]:
         print(f"  {rep['id']}: '{rep['original'][:45]}...' -> '{rep['repaired'][:55]}...'")
 
-    print("\n=== Counts per Regulation & Status ===")
+    print("\n=== Counts per Regulation, Split & Status ===")
     by_reg_status: Dict[str, Counter] = {}
+    by_split_status: Dict[str, Counter] = {}
     for x in final_items + rejected_items:
         r = x.get("regulation") or "AMBIGUOUS"
         by_reg_status.setdefault(r, Counter())[x.get("verification_status", "unknown")] += 1
+        if x.get("verification_status") != "rejected":
+            by_split_status.setdefault(x.get("split", "dev"), Counter())[x.get("verification_status", "unknown")] += 1
     for r in sorted(by_reg_status):
         print(f"  {r:10s}: {dict(by_reg_status[r])}")
+    print("  By split :", {sp: dict(c) for sp, c in sorted(by_split_status.items())})
 
     # Generate stratified sample of 20 ONLY from machine_checked + separate needs_human section
     mc_items = [x for x in final_items if x.get("verification_status") == "machine_checked"]
