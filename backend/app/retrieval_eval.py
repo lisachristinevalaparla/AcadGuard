@@ -37,6 +37,11 @@ from app.cohort_detector import is_regulation_sensitive, resolve_profile
 from app.config import BASE_DIR, settings
 from app.graph_pruner import graph_pruner
 from app.ingest import get_chroma_collection, get_embedder
+from app.rag_pipeline import (
+    build_gate1_where_filter,
+    is_schedule_query,
+    retrieve_candidates_for_regulation,
+)
 from app.rag_pipeline import TwoGateRAG
 
 GOLD_PATH = (settings.DATA_DIR / "retrieval_gold.json").resolve()
@@ -69,6 +74,13 @@ def run_retrieval_trace(
     regulation: Optional[str],
     history: Optional[List[Dict[str, str]]] = None,
     n_candidates: Optional[int] = None,
+    collection_name: Optional[str] = None,
+    exclude_timetable: bool = True,
+    mode: Optional[str] = None,
+    use_synonyms: bool = True,
+    use_followup: bool = True,
+    use_applies_to: bool = True,
+    exclude_grace_marks: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Execute retrieval-only Gate 1 + Gate 2 and return a structured diagnostic trace."""
     t0 = time.perf_counter()
@@ -94,30 +106,21 @@ def run_retrieval_trace(
     norm_q = " ".join(question.lower().split())
     k = n_candidates or settings.TOP_K_RETRIEVAL
 
-    embedder = get_embedder()
-    q_emb = embedder.encode([question], normalize_embeddings=True).tolist()
-    collection = get_chroma_collection()
-    where_filter = {"regulation": {"$eq": reg_upper}}
-    raw = collection.query(
-        query_embeddings=q_emb,
+    ret_res = retrieve_candidates_for_regulation(
+        query=question,
+        reg_upper=reg_upper,
         n_results=k,
-        where=where_filter,
-        include=["documents", "metadatas", "distances"],
+        mode=mode,
+        use_synonyms=use_synonyms,
+        use_followup=use_followup,
+        use_applies_to=use_applies_to,
+        history=history,
+        collection_name=collection_name,
+        exclude_timetable=exclude_timetable,
+        exclude_grace_marks=exclude_grace_marks,
     )
-    docs = (raw.get("documents") or [[]])[0]
-    metas = (raw.get("metadatas") or [[]])[0]
-    dists = (raw.get("distances") or [[]])[0]
-    ids = (raw.get("ids") or [[]])[0]
-
-    candidates = [
-        {
-            "id": cid,
-            "text": doc_text,
-            "metadata": meta,
-            "score": max(0.0, round(1.0 - float(dist), 4)),
-        }
-        for cid, doc_text, meta, dist in zip(ids, docs, metas, dists)
-    ]
+    where_filter = ret_res["where_filter"]
+    candidates = ret_res["candidates"]
 
     kept, pruned, injected = graph_pruner.prune_chunks(candidates, reg_upper)
 
@@ -136,6 +139,8 @@ def run_retrieval_trace(
                 "doc_id": m.get("doc_id", ""),
                 "page": m.get("page", 0),
                 "regulation": m.get("regulation", ""),
+                "doc_type": m.get("doc_type", "regulation"),
+                "ocr": bool(m.get("ocr", False)),
                 "score": item.get("score", 0.0),
                 "text": item.get("text") or "",
                 "snippet": " ".join((item.get("text") or "").split())[:160],
@@ -144,7 +149,9 @@ def run_retrieval_trace(
 
     return {
         "query": question,
-        "normalized_query": norm_q,
+        "normalized_query": ret_res["expanded_query"],
+        "followup_applied": ret_res["followup_applied"],
+        "expansions_fired": ret_res["expansions_fired"],
         "regulation": reg_upper,
         "filter": where_filter,
         "clarification_triggered": False,
@@ -154,6 +161,8 @@ def run_retrieval_trace(
                 "doc_id": (c["metadata"] or {}).get("doc_id", ""),
                 "page": (c["metadata"] or {}).get("page", 0),
                 "regulation": (c["metadata"] or {}).get("regulation", ""),
+                "doc_type": (c["metadata"] or {}).get("doc_type", "regulation"),
+                "ocr": bool((c["metadata"] or {}).get("ocr", False)),
                 "text": c.get("text") or "",
                 "score": c["score"],
             }
@@ -185,6 +194,8 @@ def _chunk_matches_gold(
         return False
     if doc_id and (chunk.get("doc_id") or "") != doc_id:
         return False
+    if chunk.get("ocr") and not item.get("ocr_page", False):
+        return False
 
     if gold_pages:
         if chunk.get("page_range"):
@@ -205,14 +216,17 @@ def _chunk_matches_gold(
 
 
 def _has_index_coverage(
-    item: Dict[str, Any], reg_chunks_cache: Dict[str, List[Dict[str, Any]]], threshold: float = 0.60
+    item: Dict[str, Any],
+    reg_chunks_cache: Dict[str, List[Dict[str, Any]]],
+    threshold: float = 0.60,
+    collection_name: Optional[str] = None,
 ) -> bool:
     """Ignore ranking: check if ANY indexed chunk of item's regulation passes _chunk_matches_gold."""
     reg = (item.get("regulation") or "").upper()
     if not reg:
         return True
     if reg not in reg_chunks_cache:
-        col = get_chroma_collection()
+        col = get_chroma_collection(collection_name=collection_name)
         res = col.get(where={"regulation": {"$eq": reg}}, include=["documents", "metadatas"])
         reg_chunks_cache[reg] = [
             {
@@ -221,6 +235,7 @@ def _has_index_coverage(
                 "doc_id": (m or {}).get("doc_id", ""),
                 "page": (m or {}).get("page", 0),
                 "section_id": (m or {}).get("section_id", ""),
+                "ocr": bool((m or {}).get("ocr", False)),
             }
             for d, m in zip(res.get("documents") or [], res.get("metadatas") or [])
         ]
@@ -231,6 +246,14 @@ def _evaluate_item(
     item: Dict[str, Any],
     threshold: float = 0.60,
     reg_chunks_cache: Optional[Dict[str, List[Dict[str, Any]]]] = None,
+    collection_name: Optional[str] = None,
+    exclude_timetable: bool = True,
+    mode: Optional[str] = None,
+    use_synonyms: bool = True,
+    use_followup: bool = True,
+    use_applies_to: bool = True,
+    exclude_grace_marks: Optional[bool] = None,
+    history: Optional[List[Dict[str, str]]] = None,
 ) -> Dict[str, Any]:
     """Evaluate one gold item against current pipeline and assign failure_cause if missed."""
     qtype = item.get("question_type", "specific")
@@ -240,11 +263,31 @@ def _evaluate_item(
     trace = run_retrieval_trace(
         question=item["question"],
         regulation=reg,
+        history=history,
         n_candidates=settings.TOP_K_RETRIEVAL,
+        collection_name=collection_name,
+        exclude_timetable=exclude_timetable,
+        mode=mode,
+        use_synonyms=use_synonyms,
+        use_followup=use_followup,
+        use_applies_to=use_applies_to,
+        exclude_grace_marks=exclude_grace_marks,
     )
     # Also probe top-10 for RANKING vs RETRIEVAL_MISS diagnosis
     diag10 = (
-        run_retrieval_trace(question=item["question"], regulation=reg, n_candidates=10)
+        run_retrieval_trace(
+            question=item["question"],
+            regulation=reg,
+            history=history,
+            n_candidates=10,
+            collection_name=collection_name,
+            exclude_timetable=exclude_timetable,
+            mode=mode,
+            use_synonyms=use_synonyms,
+            use_followup=use_followup,
+            use_applies_to=use_applies_to,
+            exclude_grace_marks=exclude_grace_marks,
+        )
         if qtype not in {"ambiguous", "not_in_pdf"}
         else trace
     )
@@ -313,7 +356,9 @@ def _evaluate_item(
         failure_cause = None
     elif any(_chunk_matches_gold(c, item, threshold) for c in top10_chunks):
         failure_cause = "RANKING"
-    elif reg_chunks_cache is not None and not _has_index_coverage(item, reg_chunks_cache, threshold):
+    elif reg_chunks_cache is not None and not _has_index_coverage(
+        item, reg_chunks_cache, threshold, collection_name=collection_name
+    ):
         failure_cause = "INDEX_GAP"
     else:
         failure_cause = "RETRIEVAL_MISS"
@@ -360,6 +405,13 @@ def run_evaluation(
     only_verified: bool = True,
     gold_path: Path = GOLD_PATH,
     save_md_path: Optional[Path] = BASELINE_MD_PATH,
+    collection_name: Optional[str] = None,
+    exclude_timetable: bool = True,
+    mode: Optional[str] = None,
+    use_synonyms: bool = True,
+    use_followup: bool = True,
+    use_applies_to: bool = True,
+    exclude_grace_marks: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Run retrieval-only evaluation and optionally write markdown report."""
     items = json.loads(gold_path.read_text(encoding="utf-8"))
@@ -382,7 +434,28 @@ def run_evaluation(
         ]
 
     reg_chunks_cache: Dict[str, List[Dict[str, Any]]] = {}
-    all_results = [_evaluate_item(it, threshold=0.60, reg_chunks_cache=reg_chunks_cache) for it in items]
+
+    def _hist_for(idx: int) -> Optional[List[Dict[str, str]]]:
+        if idx > 0 and items[idx].get("question_type") == "follow-up":
+            return [{"role": "user", "content": items[idx - 1]["question"]}]
+        return None
+
+    all_results = [
+        _evaluate_item(
+            it,
+            threshold=0.60,
+            reg_chunks_cache=reg_chunks_cache,
+            collection_name=collection_name,
+            exclude_timetable=exclude_timetable,
+            mode=mode,
+            use_synonyms=use_synonyms,
+            use_followup=use_followup,
+            use_applies_to=use_applies_to,
+            exclude_grace_marks=exclude_grace_marks,
+            history=_hist_for(idx),
+        )
+        for idx, it in enumerate(items)
+    ]
     retrieval_rows = [r for r in all_results if r["question_type"] not in {"not_in_pdf", "ambiguous"}]
     abstention_rows = [r for r in all_results if r["question_type"] == "not_in_pdf"]
     clarification_rows = [r for r in all_results if r["question_type"] == "ambiguous"]
@@ -398,7 +471,21 @@ def run_evaluation(
         ("80% (clause-strict)", 0.80),
         ("90%", 0.90),
     ):
-        thr_rows = [_evaluate_item(it, threshold=thr) for it in ret_items]
+        thr_rows = [
+            _evaluate_item(
+                it,
+                threshold=thr,
+                collection_name=collection_name,
+                exclude_timetable=exclude_timetable,
+                mode=mode,
+                use_synonyms=use_synonyms,
+                use_followup=use_followup,
+                use_applies_to=use_applies_to,
+                exclude_grace_marks=exclude_grace_marks,
+                history=_hist_for(items.index(it)),
+            )
+            for it in ret_items
+        ]
         sensitivity[thr_label] = round(
             100.0 * sum(r["hit3"] for r in thr_rows) / max(1, len(thr_rows)), 1
         )
@@ -540,10 +627,23 @@ def main() -> None:
     )
     parser.add_argument("--trace", default=None, help="Print full retrieval trace for one question")
     parser.add_argument("--regulation", default="R23", help="Regulation for --trace")
+    parser.add_argument("--collection", default=None, help="ChromaDB collection name override")
+    parser.add_argument(
+        "--exclude-timetable",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Exclude timetable doc_type for non-schedule queries (default: True)",
+    )
     args = parser.parse_args()
 
     if args.trace:
-        tr = run_retrieval_trace(args.trace, args.regulation, n_candidates=10)
+        tr = run_retrieval_trace(
+            args.trace,
+            args.regulation,
+            n_candidates=10,
+            collection_name=args.collection,
+            exclude_timetable=args.exclude_timetable,
+        )
         print(json.dumps(tr, indent=2))
         return
 
@@ -561,6 +661,8 @@ def main() -> None:
         config_name=args.config,
         split=args.split,
         only_verified=args.only_verified,
+        collection_name=args.collection,
+        exclude_timetable=args.exclude_timetable,
     )
     print(f"=== Retrieval Evaluation ({rep['status_label']}) | Split={rep['split']} | N_retrieval={rep['overall']['n']} ===")
     for k, m in rep["overall"]["metrics"].items():

@@ -1,0 +1,200 @@
+{
+  "ingest_stats": {
+    "legacy_ocr": {
+      "collection": "acadguard_ret1_legacy_ocr",
+      "chunks": 1195,
+      "ingest_s": 480.66
+    },
+    "clause_600": {
+      "collection": "acadguard_ret1_clause_600",
+      "chunks": 1249,
+      "ingest_s": 499.75
+    },
+    "clause_1000": {
+      "collection": "acadguard_ret1_clause_1000",
+      "chunks": 781,
+      "ingest_s": null,
+      "incomplete": true
+    }
+  },
+  "eval_reports": {
+    "legacy_ocr": {
+      "overall": {
+        "n": 26,
+        "metrics": {
+          "r1": {
+            "mean": 53.8,
+            "ci_low": 34.6,
+            "ci_high": 73.1
+          },
+          "hit3": {
+            "mean": 76.9,
+            "ci_low": 61.5,
+            "ci_high": 92.3
+          },
+          "hit5": {
+            "mean": 76.9,
+            "ci_low": 61.5,
+            "ci_high": 92.3
+          },
+          "mrr": {
+            "mean": 0.63,
+            "ci_low": 0.47,
+            "ci_high": 0.79
+          },
+          "ndcg1": {
+            "mean": 0.54,
+            "ci_low": 0.35,
+            "ci_high": 0.73
+          },
+          "cov5": {
+            "mean": 76.9,
+            "ci_low": 61.5,
+            "ci_high": 92.3
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "sensitivity": {
+        "page-only": 88.5,
+        "50%": 76.9,
+        "60%": 76.9,
+        "70%": 76.9,
+        "80% (clause-strict)": 69.2,
+        "90%": 65.4
+      },
+      "failure_causes": {
+        "RANKING": 6
+      }
+    },
+    "clause_600": {
+      "overall": {
+        "n": 26,
+        "metrics": {
+          "r1": {
+            "mean": 50.0,
+            "ci_low": 30.8,
+            "ci_high": 69.2
+          },
+          "hit3": {
+            "mean": 65.4,
+            "ci_low": 46.2,
+            "ci_high": 84.6
+          },
+          "hit5": {
+            "mean": 65.4,
+            "ci_low": 46.2,
+            "ci_high": 84.6
+          },
+          "mrr": {
+            "mean": 0.58,
+            "ci_low": 0.4,
+            "ci_high": 0.75
+          },
+          "ndcg1": {
+            "mean": 0.5,
+            "ci_low": 0.31,
+            "ci_high": 0.69
+          },
+          "cov5": {
+            "mean": 65.4,
+            "ci_low": 46.2,
+            "ci_high": 84.6
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "sensitivity": {
+        "page-only": 92.3,
+        "50%": 73.1,
+        "60%": 65.4,
+        "70%": 61.5,
+        "80% (clause-strict)": 57.7,
+        "90%": 53.8
+      },
+      "failure_causes": {
+        "RANKING": 6,
+        "RETRIEVAL_MISS": 3
+      }
+    },
+    "clause_1000": {
+      "overall": {
+        "n": 26,
+        "metrics": {
+          "r1": {
+            "mean": 57.7,
+            "ci_low": 38.5,
+            "ci_high": 76.9
+          },
+          "hit3": {
+            "mean": 69.2,
+            "ci_low": 50.0,
+            "ci_high": 88.5
+          },
+          "hit5": {
+            "mean": 69.2,
+            "ci_low": 50.0,
+            "ci_high": 88.5
+          },
+          "mrr": {
+            "mean": 0.63,
+            "ci_low": 0.46,
+            "ci_high": 0.81
+          },
+          "ndcg1": {
+            "mean": 0.58,
+            "ci_low": 0.38,
+            "ci_high": 0.77
+          },
+          "cov5": {
+            "mean": 69.2,
+            "ci_low": 50.0,
+            "ci_high": 88.5
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "sensitivity": {
+        "page-only": 92.3,
+        "50%": 76.9,
+        "60%": 69.2,
+        "70%": 61.5,
+        "80% (clause-strict)": 53.8,
+        "90%": 50.0
+      },
+      "failure_causes": {
+        "RANKING": 6,
+        "RETRIEVAL_MISS": 2
+      },
+      "incomplete": true,
+      "note": "Interrupted by laptop sleep; do not use."
+    }
+  }
+}

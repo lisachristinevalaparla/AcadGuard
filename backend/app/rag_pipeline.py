@@ -7,6 +7,7 @@ import time
 from typing import Any, Deque, Dict, Generator, List, Optional, Set, Tuple
 
 import httpx
+from rank_bm25 import BM25Okapi
 from sqlalchemy.orm import Session
 
 from app.cohort_detector import (
@@ -179,6 +180,379 @@ def _record_perf(
     )
 
 
+SCHEDULE_KEYWORDS = (
+    "timetable",
+    "time table",
+    "exam date",
+    "exam dates",
+    "mid exam",
+    "mid-1",
+    "mid 1",
+    "i mid",
+    "quiz exam",
+    "online quiz",
+    "exam schedule",
+    "schedule of",
+    "when is the exam",
+    "date of exam",
+)
+
+
+def is_schedule_query(query: str) -> bool:
+    """Return True when the user asks about exam dates or timetables."""
+    q = " ".join((query or "").lower().split())
+    return any(kw in q for kw in SCHEDULE_KEYWORDS)
+
+
+GRACE_MARKS_KEYWORDS = (
+    "grace",
+    "grace marks",
+    "0.15%",
+    "adjustment of marks",
+    "marks adjustment",
+)
+
+
+def is_grace_marks_query(query: str) -> bool:
+    """Return True when the user explicitly asks about grace marks or 0.15% adjustment."""
+    q = " ".join((query or "").lower().split())
+    return any(kw in q for kw in GRACE_MARKS_KEYWORDS)
+
+
+def build_gate1_where_filter(
+    regulation: str,
+    include_timetable: bool = False,
+    exclude_grace_marks: bool = False,
+) -> Dict[str, Any]:
+    """Build Gate 1 ChromaDB where-filter, excluding timetables and quarantined chunks."""
+    reg_upper = regulation.strip().upper()
+    clauses: List[Dict[str, Any]] = [
+        {"regulation": {"$eq": reg_upper}},
+        {"quarantined": {"$ne": True}},
+    ]
+    if not include_timetable:
+        # WHY: Exclude doc_type="timetable" from default regulation retrieval; apply this same filter to BM25 and HyPE in RET-2.
+        clauses.append({"doc_type": {"$ne": "timetable"}})
+    if exclude_grace_marks:
+        clauses.append({"doc_type": {"$ne": "grace_marks"}})
+    return {"$and": clauses}
+
+
+_SYNONYMS_CACHE: Optional[List[Dict[str, Any]]] = None
+
+
+def _load_synonyms() -> List[Dict[str, Any]]:
+    global _SYNONYMS_CACHE
+    if _SYNONYMS_CACHE is None:
+        if settings.SYNONYMS_PATH.exists():
+            data = json.loads(settings.SYNONYMS_PATH.read_text(encoding="utf-8"))
+            _SYNONYMS_CACHE = data.get("groups", [])
+        else:
+            _SYNONYMS_CACHE = []
+    return _SYNONYMS_CACHE
+
+
+def expand_query_synonyms(query: str) -> Tuple[str, List[Dict[str, Any]]]:
+    """Rule-based synonym expansion from backend/data/synonyms.json (no LLM call)."""
+    q_low = " ".join((query or "").lower().split())
+    existing_tokens = set(re.findall(r"[a-z0-9]+", q_low))
+    added_terms: List[str] = []
+    expansions_fired: List[Dict[str, Any]] = []
+    for grp in _load_synonyms():
+        matched_trigger = None
+        for trig in grp.get("triggers", []):
+            if re.search(r"\b" + re.escape(trig.lower()) + r"\b", q_low):
+                matched_trigger = trig
+                break
+        if matched_trigger:
+            grp_added = []
+            for exp in grp.get("expansions", []):
+                exp_toks = set(re.findall(r"[a-z0-9]+", exp.lower()))
+                if not exp_toks.issubset(existing_tokens):
+                    added_terms.append(exp)
+                    grp_added.append(exp)
+                    existing_tokens.update(exp_toks)
+            if grp_added:
+                expansions_fired.append({"trigger": matched_trigger, "added": grp_added})
+    if not added_terms:
+        return query, []
+    return f"{query} {' '.join(added_terms)}".strip(), expansions_fired
+
+
+_FOLLOWUP_START_RE = re.compile(
+    r"^(?:and\b|what about\b|how about\b|also\b|what of\b|same for\b|for lateral\b|what is the\b)",
+    re.IGNORECASE,
+)
+
+
+def resolve_follow_up_query(
+    query: str, history: Optional[List[Dict[str, str]]] = None
+) -> Tuple[str, bool]:
+    """Complete short follow-up queries using the last 3-4 messages via rules (no LLM)."""
+    if not history:
+        return query, False
+    q_clean = " ".join((query or "").split())
+    words = q_clean.split()
+    is_short = len(words) <= 6
+    has_pronoun_or_prefix = bool(_FOLLOWUP_START_RE.match(q_clean)) or any(
+        w.lower().strip("?.,") in {"it", "that", "those", "this", "same", "marks", "credits"}
+        for w in words
+    )
+    if not (is_short and has_pronoun_or_prefix):
+        return query, False
+    prev_users = [m["content"] for m in history[-4:] if m.get("role") == "user" and m.get("content")]
+    if not prev_users:
+        return query, False
+    anchor = " ".join(prev_users[-1].split())
+    if anchor.lower() == q_clean.lower():
+        return query, False
+    return f"{anchor} {q_clean}", True
+
+
+_SUBJECT_HINT_RE = re.compile(
+    r"(?:\b[A-Z]{2,4}\d{3,4}\b|\b(?:mathematics|physics|chemistry|english|programming|data structures|dbms|os|cn|workshop|drawing|graphics)\b)",
+    re.IGNORECASE,
+)
+
+
+def is_generic_query(query: str) -> bool:
+    """Return True for generic regulation questions (e.g. 'exam pattern') without a named subject."""
+    return not bool(_SUBJECT_HINT_RE.search(query or ""))
+
+
+def _bm25_tokens(text: str) -> List[str]:
+    return re.findall(r"[a-z0-9]+", (text or "").lower())
+
+
+class PerRegulationBM25:
+    """Maintains strictly isolated per-regulation BM25 indexes (never cross-regulation)."""
+
+    def __init__(self) -> None:
+        self._indexes: Dict[Tuple[str, str], Dict[str, Any]] = {}
+
+    def invalidate(self) -> None:
+        self._indexes.clear()
+
+    def _get_reg_index(self, reg_upper: str, collection_name: Optional[str] = None) -> Dict[str, Any]:
+        col_key = collection_name or settings.CHROMA_COLLECTION_NAME
+        key = (col_key, reg_upper)
+        if key not in self._indexes:
+            col = get_chroma_collection(collection_name=collection_name)
+            # Gate 1 isolation: only fetch chunks belonging to reg_upper
+            res = col.get(
+                where={"regulation": {"$eq": reg_upper}},
+                include=["documents", "metadatas"],
+            )
+            ids = res.get("ids") or []
+            docs = res.get("documents") or []
+            metas = res.get("metadatas") or []
+            tokenized = [_bm25_tokens(d or "") for d in docs]
+            bm25 = BM25Okapi(tokenized) if tokenized else None
+            self._indexes[key] = {"ids": ids, "docs": docs, "metas": metas, "bm25": bm25}
+        return self._indexes[key]
+
+    def query(
+        self,
+        query: str,
+        reg_upper: str,
+        n_results: int = 10,
+        collection_name: Optional[str] = None,
+        include_timetable: bool = False,
+        exclude_grace_marks: bool = False,
+    ) -> List[Dict[str, Any]]:
+        idx = self._get_reg_index(reg_upper, collection_name=collection_name)
+        bm25 = idx["bm25"]
+        if bm25 is None:
+            return []
+        q_toks = _bm25_tokens(query)
+        if not q_toks:
+            return []
+        scores = bm25.get_scores(q_toks)
+        ranked = sorted(range(len(scores)), key=lambda i: float(scores[i]), reverse=True)
+        out: List[Dict[str, Any]] = []
+        for i in ranked:
+            sc = float(scores[i])
+            if sc <= 0.0:
+                break
+            meta = idx["metas"][i] or {}
+            # Enforce exact same Gate 1 filters as Chroma dense query
+            if meta.get("regulation", "").upper() != reg_upper:
+                continue
+            if meta.get("quarantined") is True:
+                continue
+            if (not include_timetable) and meta.get("doc_type") == "timetable":
+                continue
+            if exclude_grace_marks and meta.get("doc_type") == "grace_marks":
+                continue
+            out.append(
+                {
+                    "id": idx["ids"][i],
+                    "text": idx["docs"][i] or "",
+                    "metadata": meta,
+                    "score": round(sc, 4),
+                }
+            )
+            if len(out) >= n_results:
+                break
+        return out
+
+
+_BM25_MANAGER = PerRegulationBM25()
+
+
+def reciprocal_rank_fusion(
+    dense_list: List[Dict[str, Any]],
+    bm25_list: List[Dict[str, Any]],
+    k: int = 60,
+    n_results: int = 10,
+    applies_to_prefer_general: bool = False,
+    is_generic: bool = False,
+) -> List[Dict[str, Any]]:
+    """Fuse dense and per-regulation BM25 rankings using Reciprocal Rank Fusion (RRF)."""
+    fused: Dict[str, Dict[str, Any]] = {}
+    for rank, item in enumerate(dense_list, start=1):
+        cid = item["id"]
+        entry = fused.setdefault(cid, {**item, "rrf": 0.0, "dense_score": item.get("score", 0.0)})
+        entry["rrf"] += 1.0 / (k + rank)
+    for rank, item in enumerate(bm25_list, start=1):
+        cid = item["id"]
+        entry = fused.setdefault(cid, {**item, "rrf": 0.0, "dense_score": 0.0})
+        entry["rrf"] += 1.0 / (k + rank)
+
+    if applies_to_prefer_general and is_generic:
+        for entry in fused.values():
+            applies_to = (entry.get("metadata") or {}).get("applies_to", "general")
+            if applies_to == "general":
+                entry["rrf"] *= 1.15
+            elif applies_to == "subject-specific":
+                entry["rrf"] *= 0.85
+
+    ordered = sorted(fused.values(), key=lambda x: x["rrf"], reverse=True)
+    for entry in ordered:
+        entry["score"] = round(float(entry.get("dense_score") or entry["rrf"]), 4)
+    return ordered[:n_results]
+
+
+def retrieve_candidates_for_regulation(
+    query: str,
+    reg_upper: str,
+    n_results: int = 10,
+    mode: Optional[str] = None,
+    use_synonyms: bool = True,
+    use_followup: bool = True,
+    use_applies_to: bool = True,
+    history: Optional[List[Dict[str, str]]] = None,
+    collection_name: Optional[str] = None,
+    exclude_timetable: bool = True,
+    exclude_grace_marks: Optional[bool] = None,
+) -> Dict[str, Any]:
+    """Unified Gate 1 retrieval supporting dense, bm25, and hybrid (RRF) with trace metadata."""
+    ret_mode = (mode or settings.RETRIEVAL_MODE).lower()
+    t0 = time.perf_counter()
+
+    resolved_q, followup_applied = (
+        resolve_follow_up_query(query, history) if use_followup else (query, False)
+    )
+    expanded_q, expansions_fired = (
+        expand_query_synonyms(resolved_q) if use_synonyms else (resolved_q, [])
+    )
+    include_tt = (not exclude_timetable) or is_schedule_query(resolved_q)
+    excl_gm = (not is_grace_marks_query(resolved_q)) if exclude_grace_marks is None else exclude_grace_marks
+    where_filter = build_gate1_where_filter(
+        reg_upper,
+        include_timetable=include_tt,
+        exclude_grace_marks=excl_gm,
+    )
+
+    t_emb0 = time.perf_counter()
+    dense_list: List[Dict[str, Any]] = []
+    embed_ms = 0.0
+    chroma_ms = 0.0
+    if ret_mode in {"dense", "hybrid"}:
+        norm_q = " ".join(expanded_q.lower().split())
+        q_emb = _EMBED_CACHE.get((norm_q,))
+        if q_emb is None:
+            embedder = get_embedder()
+            q_emb = embedder.encode([expanded_q], normalize_embeddings=True).tolist()
+            _EMBED_CACHE.set((norm_q,), q_emb)
+        embed_ms = round((time.perf_counter() - t_emb0) * 1000, 2)
+
+        t_chr0 = time.perf_counter()
+        collection = get_chroma_collection(collection_name=collection_name)
+        fetch_k = max(n_results, 10) if ret_mode == "hybrid" else n_results
+        raw = collection.query(
+            query_embeddings=q_emb,
+            n_results=fetch_k,
+            where=where_filter,
+            include=["documents", "metadatas", "distances"],
+        )
+        docs = (raw.get("documents") or [[]])[0]
+        metas = (raw.get("metadatas") or [[]])[0]
+        dists = (raw.get("distances") or [[]])[0]
+        ids = (raw.get("ids") or [[]])[0]
+        dense_list = [
+            {
+                "id": cid,
+                "text": doc_text,
+                "metadata": meta,
+                "score": max(0.0, round(1.0 - float(dist), 4)),
+            }
+            for cid, doc_text, meta, dist in zip(ids, docs, metas, dists)
+        ]
+        chroma_ms = round((time.perf_counter() - t_chr0) * 1000, 2)
+
+    bm25_list: List[Dict[str, Any]] = []
+    if ret_mode in {"bm25", "hybrid"}:
+        fetch_k = max(n_results, 10) if ret_mode == "hybrid" else n_results
+        bm25_list = _BM25_MANAGER.query(
+            expanded_q,
+            reg_upper=reg_upper,
+            n_results=fetch_k,
+            collection_name=collection_name,
+            include_timetable=include_tt,
+            exclude_grace_marks=excl_gm,
+        )
+
+    generic_flag = is_generic_query(resolved_q)
+    if ret_mode == "dense":
+        candidates = dense_list[:n_results]
+        if use_applies_to and generic_flag:
+            candidates = sorted(
+                candidates,
+                key=lambda x: x["score"] * (1.10 if (x.get("metadata") or {}).get("applies_to", "general") == "general" else 0.90),
+                reverse=True,
+            )
+    elif ret_mode == "bm25":
+        candidates = bm25_list[:n_results]
+        if use_applies_to and generic_flag:
+            candidates = sorted(
+                candidates,
+                key=lambda x: x["score"] * (1.10 if (x.get("metadata") or {}).get("applies_to", "general") == "general" else 0.90),
+                reverse=True,
+            )
+    else:
+        candidates = reciprocal_rank_fusion(
+            dense_list,
+            bm25_list,
+            k=settings.RRF_K,
+            n_results=n_results,
+            applies_to_prefer_general=use_applies_to,
+            is_generic=generic_flag,
+        )
+
+    return {
+        "candidates": candidates,
+        "where_filter": where_filter,
+        "resolved_query": resolved_q,
+        "expanded_query": expanded_q,
+        "followup_applied": followup_applied,
+        "expansions_fired": expansions_fired,
+        "embed_ms": embed_ms,
+        "chroma_ms": chroma_ms,
+        "total_ms": round((time.perf_counter() - t0) * 1000, 2),
+    }
+
+
 class TwoGateRAG:
     """Implements Gate 1 metadata lock, Gate 2 supersession pruning, and Ollama synthesis."""
 
@@ -221,46 +595,38 @@ class TwoGateRAG:
         )
 
     def _embed_and_retrieve(
-        self, query: str, reg_upper: str
+        self, query: str, reg_upper: str, history: Optional[List[Dict[str, str]]] = None
     ) -> Tuple[List[Dict[str, Any]], float, float]:
         """Embed query and retrieve top-k chunks for reg_upper with cohort-safe caching."""
         norm_q = " ".join(query.lower().split())
-        t_emb0 = time.perf_counter()
-        query_embedding = _EMBED_CACHE.get((norm_q,))
-        if query_embedding is None:
-            embedder = get_embedder()
-            query_embedding = embedder.encode(
-                [query], normalize_embeddings=True
-            ).tolist()
-            _EMBED_CACHE.set((norm_q,), query_embedding)
-        embed_ms = round((time.perf_counter() - t_emb0) * 1000, 2)
+        include_tt = is_schedule_query(query)
+        cache_key = (
+            norm_q,
+            reg_upper,
+            self.pruner.version,
+            "sched" if include_tt else "reg",
+            settings.CHROMA_COLLECTION_NAME,
+            settings.RETRIEVAL_MODE,
+        )
+        if not history:
+            cached = _RETRIEVAL_CACHE.get(cache_key)
+            if cached is not None:
+                return cached, 0.0, 0.0
 
-        t_chr0 = time.perf_counter()
-        cache_key = (norm_q, reg_upper, self.pruner.version)
-        candidates = _RETRIEVAL_CACHE.get(cache_key)
-        if candidates is None:
-            collection = get_chroma_collection()
-            raw_results = collection.query(
-                query_embeddings=query_embedding,
-                n_results=settings.TOP_K_RETRIEVAL,
-                where={"regulation": {"$eq": reg_upper}},
-            )
-            docs = (raw_results.get("documents") or [[]])[0]
-            metas = (raw_results.get("metadatas") or [[]])[0]
-            distances = (raw_results.get("distances") or [[]])[0]
-            ids = (raw_results.get("ids") or [[]])[0]
-            candidates = [
-                {
-                    "id": cid,
-                    "text": doc_text,
-                    "metadata": meta,
-                    "score": max(0.0, round(1.0 - float(dist), 4)),
-                }
-                for cid, doc_text, meta, dist in zip(ids, docs, metas, distances)
-            ]
+        res = retrieve_candidates_for_regulation(
+            query=query,
+            reg_upper=reg_upper,
+            n_results=settings.TOP_K_RETRIEVAL,
+            mode=settings.RETRIEVAL_MODE,
+            use_synonyms=True,
+            use_followup=bool(history),
+            use_applies_to=settings.USE_APPLIES_TO_PREFERENCE,
+            history=history,
+        )
+        candidates = res["candidates"]
+        if not history:
             _RETRIEVAL_CACHE.set(cache_key, candidates)
-        chroma_ms = round((time.perf_counter() - t_chr0) * 1000, 2)
-        return candidates, embed_ms, chroma_ms
+        return candidates, res["embed_ms"], res["chroma_ms"]
 
     @staticmethod
     def _build_context_and_citations(
@@ -878,7 +1244,11 @@ class TwoGateRAG:
             return response
 
         reg_upper = effective_reg.strip().upper()
-        where_filter = {"regulation": {"$eq": reg_upper}}
+        where_filter = build_gate1_where_filter(
+            reg_upper,
+            include_timetable=is_schedule_query(query),
+            exclude_grace_marks=not is_grace_marks_query(query),
+        )
         candidates, embed_ms, chroma_ms = self._embed_and_retrieve(query, reg_upper)
 
         t_g2 = time.perf_counter()
@@ -1236,7 +1606,11 @@ class TwoGateRAG:
             return
 
         reg_upper = effective_reg.strip().upper()
-        where_filter = {"regulation": {"$eq": reg_upper}}
+        where_filter = build_gate1_where_filter(
+            reg_upper,
+            include_timetable=is_schedule_query(query),
+            exclude_grace_marks=not is_grace_marks_query(query),
+        )
         candidates, embed_ms, chroma_ms = self._embed_and_retrieve(query, reg_upper)
 
         yield {"type": "status", "message": "Applying circulars..."}

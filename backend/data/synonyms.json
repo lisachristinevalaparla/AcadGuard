@@ -1,0 +1,60 @@
+{
+  "_note": "Grounded in backend/data/raw_pdfs/ term scan. Expands query abbreviations/variants to exact PDF terminology without an LLM call.",
+  "groups": [
+    {
+      "triggers": ["od", "on-duty", "on duty", "co-curricular", "extra-curricular", "hackathons", "hackathon"],
+      "expansions": ["on duty", "NSS", "NCC", "attendance"],
+      "source_note": "raw_pdfs use 'on duty' (6), 'nss' (9), 'ncc' (9); 'od'/'co-curricular' absent"
+    },
+    {
+      "triggers": ["cie", "internal marks", "sessional", "midterm", "mid-term"],
+      "expansions": ["internal", "mid", "distribution of marks"],
+      "source_note": "raw_pdfs use 'internal' (80), 'mid' (77); 'cie' absent"
+    },
+    {
+      "triggers": ["see", "external marks", "semester end", "end exam"],
+      "expansions": ["external", "end semester"],
+      "source_note": "raw_pdfs use 'external' (38), 'end semester' (23); 'see' absent"
+    },
+    {
+      "triggers": ["backlog", "backlogs", "arrear", "arrears", "supply"],
+      "expansions": ["supplementary"],
+      "source_note": "raw_pdfs use 'supplementary' (28) vs 'backlog' (1)"
+    },
+    {
+      "triggers": ["detention", "shortage of attendance", "attendance shortage"],
+      "expansions": ["detained", "condonation", "attendance"],
+      "source_note": "raw_pdfs use 'detained' (18), 'condonation' (10)"
+    },
+    {
+      "triggers": ["condonation"],
+      "expansions": ["detained", "medical", "attendance"],
+      "source_note": "condonation clauses co-occur with detained/medical/attendance"
+    },
+    {
+      "triggers": ["revaluation", "re-evaluation", "recounting", "rechecking"],
+      "expansions": ["revaluation", "recounting"],
+      "source_note": "R20 uses 'revaluation' (3), 'recounting' (2)"
+    },
+    {
+      "triggers": ["cgpa", "sgpa", "gpa", "grade point"],
+      "expansions": ["CGPA", "SGPA", "grade"],
+      "source_note": "raw_pdfs use 'cgpa' (51), 'sgpa' (38)"
+    },
+    {
+      "triggers": ["honours"],
+      "expansions": ["honors"],
+      "source_note": "raw_pdfs use 'honors' (43) vs 'honours' (0)"
+    },
+    {
+      "triggers": ["lab", "practical"],
+      "expansions": ["laboratory"],
+      "source_note": "raw_pdfs use 'lab' (56), 'laboratory' (29)"
+    },
+    {
+      "triggers": ["exam pattern", "examination pattern"],
+      "expansions": ["distribution of marks", "internal", "end semester", "evaluation"],
+      "source_note": "generic 'exam pattern' maps to evaluation/marks distribution clauses"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Retrieval Baseline Report (MACHINE_CHECKED)
 
-- **Config**: `baseline_dense` (`top_k=3`, distance=`cosine`)
+- **Config**: `baseline` (`top_k=3`, distance=`cosine`)
 - **Split**: `dev` (re-stratified once before any tuning after viewing aggregate test numbers only; prior split preserved in `split_v1`; `test` split is locked until RET-5) | **Retrieval denominator (`not_in_pdf` & `ambiguous` excluded)**: `26` | **`machine_checked` (in split)**: `30` | **`needs_human`**: `6` | **`rejected` (total)**: `0` | **`verified_by_human`**: `0`
 - **Matcher Threshold**: `60%` normalized token overlap (`hit@3` stability: `{'page-only': 88.5, '50%': 76.9, '60%': 76.9, '70%': 76.9, '80% (clause-strict)': 69.2, '90%': 69.2}`)
 - **Project Gates (separate from retrieval metrics)**: Abstention Accuracy = `0.0%` (`n=2`) | Clarification Accuracy = `100.0%` (`n=2`)

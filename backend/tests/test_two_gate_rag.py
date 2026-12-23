@@ -127,7 +127,9 @@ def test_leakage_hardening_r23_user_asking_about_r20_and_r16():
     )
     assert resp.citations, "Expected R23 citations"
     assert all(c.regulation == "R23" for c in resp.citations)
-    assert resp.audit_log.gate1.filter == {"regulation": {"$eq": "R23"}}
+    from app.rag_pipeline import build_gate1_where_filter
+
+    assert resp.audit_log.gate1.filter == build_gate1_where_filter("R23", exclude_grace_marks=True)
 
 
 def test_leakage_hardening_r20_user_asking_about_r19_and_r23():
@@ -140,7 +142,9 @@ def test_leakage_hardening_r20_user_asking_about_r19_and_r23():
     )
     assert resp.citations, "Expected R20 citations"
     assert all(c.regulation == "R20" for c in resp.citations)
-    assert resp.audit_log.gate1.filter == {"regulation": {"$eq": "R20"}}
+    from app.rag_pipeline import build_gate1_where_filter
+
+    assert resp.audit_log.gate1.filter == build_gate1_where_filter("R20", exclude_grace_marks=True)
 
 
 def test_friendly_mentor_mode_for_placements_and_roadmaps(monkeypatch):
@@ -166,3 +170,45 @@ def test_friendly_mentor_mode_for_placements_and_roadmaps(monkeypatch):
     assert resp.audit_log.gate1.status == "GENERAL_MENTOR"
     assert resp.audit_log.gate2.status == "SKIPPED"
     assert "roadmap" in resp.answer.lower()
+
+
+def test_bm25_per_regulation_zero_leakage():
+    """Per-regulation BM25 must NEVER return chunks from another regulation even when named."""
+    from app.rag_pipeline import _BM25_MANAGER
+
+    r23_hits = _BM25_MANAGER.query(
+        "Under R20 or R16 rules, what is the attendance condonation and credit promotion policy?",
+        reg_upper="R23",
+        n_results=10,
+    )
+    assert r23_hits, "Expected R23 BM25 results"
+    assert all((h["metadata"] or {}).get("regulation") == "R23" for h in r23_hits)
+
+    r20_hits = _BM25_MANAGER.query(
+        "Under R19 or R23 rules, what is the minimum attendance and supplementary policy?",
+        reg_upper="R20",
+        n_results=10,
+    )
+    assert r20_hits, "Expected R20 BM25 results"
+    assert all((h["metadata"] or {}).get("regulation") == "R20" for h in r20_hits)
+
+
+def test_bm25_excludes_timetable_for_non_schedule_queries():
+    """BM25 applies the same Gate 1 doc_type filter: timetable excluded unless schedule query."""
+    from app.rag_pipeline import _BM25_MANAGER
+
+    reg_hits = _BM25_MANAGER.query(
+        "mid online quiz examination attendance",
+        reg_upper="R23",
+        n_results=10,
+        include_timetable=False,
+    )
+    assert all((h["metadata"] or {}).get("doc_type") != "timetable" for h in reg_hits)
+
+    sched_hits = _BM25_MANAGER.query(
+        "mid exam dates",
+        reg_upper="R23",
+        n_results=5,
+        include_timetable=True,
+    )
+    assert any((h["metadata"] or {}).get("doc_type") == "timetable" for h in sched_hits)

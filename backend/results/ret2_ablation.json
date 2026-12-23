@@ -1,0 +1,1933 @@
+{
+  "dense_plain": {
+    "overall": {
+      "n": 26,
+      "metrics": {
+        "r1": {
+          "mean": 53.8,
+          "ci_low": 34.6,
+          "ci_high": 73.1
+        },
+        "hit3": {
+          "mean": 76.9,
+          "ci_low": 61.5,
+          "ci_high": 92.3
+        },
+        "hit5": {
+          "mean": 76.9,
+          "ci_low": 61.5,
+          "ci_high": 92.3
+        },
+        "mrr": {
+          "mean": 0.63,
+          "ci_low": 0.47,
+          "ci_high": 0.79
+        },
+        "ndcg1": {
+          "mean": 0.54,
+          "ci_low": 0.35,
+          "ci_high": 0.73
+        },
+        "cov5": {
+          "mean": 76.9,
+          "ci_low": 61.5,
+          "ci_high": 92.3
+        },
+        "leak": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "sup_cited": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "sensitivity": {
+      "page-only": 88.5,
+      "50%": 76.9,
+      "60%": 76.9,
+      "70%": 76.9,
+      "80% (clause-strict)": 69.2,
+      "90%": 65.4
+    },
+    "by_question_type": {
+      "follow-up": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 50.0,
+            "ci_low": 0.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.71,
+            "ci_low": 0.42,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.5,
+            "ci_low": 0.0,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "generic": {
+        "n": 8,
+        "metrics": {
+          "r1": {
+            "mean": 12.5,
+            "ci_low": 0.0,
+            "ci_high": 37.5
+          },
+          "hit3": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "hit5": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "mrr": {
+            "mean": 0.27,
+            "ci_low": 0.06,
+            "ci_high": 0.54
+          },
+          "ndcg1": {
+            "mean": 0.12,
+            "ci_low": 0.0,
+            "ci_high": 0.38
+          },
+          "cov5": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "specific": {
+        "n": 10,
+        "metrics": {
+          "r1": {
+            "mean": 80.0,
+            "ci_low": 50.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 90.0,
+            "ci_low": 70.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 90.0,
+            "ci_low": 70.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.85,
+            "ci_low": 0.6,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 90.0,
+            "ci_low": 70.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "synonym": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.75,
+            "ci_low": 0.25,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.75,
+            "ci_low": 0.25,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      }
+    },
+    "failure_causes": {
+      "RANKING": 6
+    },
+    "mean_query_ms": 33.18
+  },
+  "dense_full": {
+    "overall": {
+      "n": 26,
+      "metrics": {
+        "r1": {
+          "mean": 65.4,
+          "ci_low": 46.2,
+          "ci_high": 84.6
+        },
+        "hit3": {
+          "mean": 84.6,
+          "ci_low": 69.2,
+          "ci_high": 96.2
+        },
+        "hit5": {
+          "mean": 84.6,
+          "ci_low": 69.2,
+          "ci_high": 96.2
+        },
+        "mrr": {
+          "mean": 0.72,
+          "ci_low": 0.56,
+          "ci_high": 0.87
+        },
+        "ndcg1": {
+          "mean": 0.65,
+          "ci_low": 0.46,
+          "ci_high": 0.85
+        },
+        "cov5": {
+          "mean": 84.6,
+          "ci_low": 69.2,
+          "ci_high": 96.2
+        },
+        "leak": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "sup_cited": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "sensitivity": {
+      "page-only": 96.2,
+      "50%": 84.6,
+      "60%": 84.6,
+      "70%": 84.6,
+      "80% (clause-strict)": 76.9,
+      "90%": 73.1
+    },
+    "by_question_type": {
+      "follow-up": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 50.0,
+            "ci_low": 0.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.71,
+            "ci_low": 0.42,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.5,
+            "ci_low": 0.0,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "generic": {
+        "n": 8,
+        "metrics": {
+          "r1": {
+            "mean": 37.5,
+            "ci_low": 12.5,
+            "ci_high": 75.0
+          },
+          "hit3": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.5,
+            "ci_low": 0.25,
+            "ci_high": 0.79
+          },
+          "ndcg1": {
+            "mean": 0.38,
+            "ci_low": 0.12,
+            "ci_high": 0.75
+          },
+          "cov5": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "specific": {
+        "n": 10,
+        "metrics": {
+          "r1": {
+            "mean": 90.0,
+            "ci_low": 70.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 90.0,
+            "ci_low": 70.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 90.0,
+            "ci_low": 70.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.9,
+            "ci_low": 0.7,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.9,
+            "ci_low": 0.7,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 90.0,
+            "ci_low": 70.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "synonym": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.75,
+            "ci_low": 0.25,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.75,
+            "ci_low": 0.25,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      }
+    },
+    "failure_causes": {
+      "RANKING": 4
+    },
+    "mean_query_ms": 35.03
+  },
+  "bm25_plain": {
+    "overall": {
+      "n": 26,
+      "metrics": {
+        "r1": {
+          "mean": 42.3,
+          "ci_low": 26.9,
+          "ci_high": 61.5
+        },
+        "hit3": {
+          "mean": 73.1,
+          "ci_low": 57.7,
+          "ci_high": 88.5
+        },
+        "hit5": {
+          "mean": 73.1,
+          "ci_low": 57.7,
+          "ci_high": 88.5
+        },
+        "mrr": {
+          "mean": 0.56,
+          "ci_low": 0.4,
+          "ci_high": 0.72
+        },
+        "ndcg1": {
+          "mean": 0.42,
+          "ci_low": 0.27,
+          "ci_high": 0.62
+        },
+        "cov5": {
+          "mean": 73.1,
+          "ci_low": 57.7,
+          "ci_high": 88.5
+        },
+        "leak": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "sup_cited": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "sensitivity": {
+      "page-only": 80.8,
+      "50%": 73.1,
+      "60%": 73.1,
+      "70%": 73.1,
+      "80% (clause-strict)": 61.5,
+      "90%": 57.7
+    },
+    "by_question_type": {
+      "follow-up": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 25.0,
+            "ci_low": 0.0,
+            "ci_high": 75.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.54,
+            "ci_low": 0.33,
+            "ci_high": 0.83
+          },
+          "ndcg1": {
+            "mean": 0.25,
+            "ci_low": 0.0,
+            "ci_high": 0.75
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "generic": {
+        "n": 8,
+        "metrics": {
+          "r1": {
+            "mean": 12.5,
+            "ci_low": 0.0,
+            "ci_high": 37.5
+          },
+          "hit3": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "hit5": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "mrr": {
+            "mean": 0.29,
+            "ci_low": 0.06,
+            "ci_high": 0.54
+          },
+          "ndcg1": {
+            "mean": 0.12,
+            "ci_low": 0.0,
+            "ci_high": 0.38
+          },
+          "cov5": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "specific": {
+        "n": 10,
+        "metrics": {
+          "r1": {
+            "mean": 70.0,
+            "ci_low": 40.0,
+            "ci_high": 90.0
+          },
+          "hit3": {
+            "mean": 80.0,
+            "ci_low": 50.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 80.0,
+            "ci_low": 50.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.75,
+            "ci_low": 0.5,
+            "ci_high": 0.95
+          },
+          "ndcg1": {
+            "mean": 0.7,
+            "ci_low": 0.4,
+            "ci_high": 0.9
+          },
+          "cov5": {
+            "mean": 80.0,
+            "ci_low": 50.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "synonym": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 50.0,
+            "ci_low": 0.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.62,
+            "ci_low": 0.25,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.5,
+            "ci_low": 0.0,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      }
+    },
+    "failure_causes": {
+      "RANKING": 4,
+      "RETRIEVAL_MISS": 3
+    },
+    "mean_query_ms": 2.48
+  },
+  "bm25_full": {
+    "overall": {
+      "n": 26,
+      "metrics": {
+        "r1": {
+          "mean": 50.0,
+          "ci_low": 30.8,
+          "ci_high": 69.2
+        },
+        "hit3": {
+          "mean": 76.9,
+          "ci_low": 57.7,
+          "ci_high": 92.3
+        },
+        "hit5": {
+          "mean": 76.9,
+          "ci_low": 57.7,
+          "ci_high": 92.3
+        },
+        "mrr": {
+          "mean": 0.62,
+          "ci_low": 0.45,
+          "ci_high": 0.78
+        },
+        "ndcg1": {
+          "mean": 0.5,
+          "ci_low": 0.31,
+          "ci_high": 0.69
+        },
+        "cov5": {
+          "mean": 76.9,
+          "ci_low": 57.7,
+          "ci_high": 92.3
+        },
+        "leak": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "sup_cited": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "sensitivity": {
+      "page-only": 88.5,
+      "50%": 76.9,
+      "60%": 76.9,
+      "70%": 76.9,
+      "80% (clause-strict)": 65.4,
+      "90%": 65.4
+    },
+    "by_question_type": {
+      "follow-up": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 25.0,
+            "ci_low": 0.0,
+            "ci_high": 75.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.54,
+            "ci_low": 0.33,
+            "ci_high": 0.83
+          },
+          "ndcg1": {
+            "mean": 0.25,
+            "ci_low": 0.0,
+            "ci_high": 0.75
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "generic": {
+        "n": 8,
+        "metrics": {
+          "r1": {
+            "mean": 37.5,
+            "ci_low": 12.5,
+            "ci_high": 75.0
+          },
+          "hit3": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.56,
+            "ci_low": 0.31,
+            "ci_high": 0.81
+          },
+          "ndcg1": {
+            "mean": 0.38,
+            "ci_low": 0.12,
+            "ci_high": 0.75
+          },
+          "cov5": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "specific": {
+        "n": 10,
+        "metrics": {
+          "r1": {
+            "mean": 50.0,
+            "ci_low": 20.0,
+            "ci_high": 80.0
+          },
+          "hit3": {
+            "mean": 60.0,
+            "ci_low": 30.0,
+            "ci_high": 90.0
+          },
+          "hit5": {
+            "mean": 60.0,
+            "ci_low": 30.0,
+            "ci_high": 90.0
+          },
+          "mrr": {
+            "mean": 0.55,
+            "ci_low": 0.25,
+            "ci_high": 0.8
+          },
+          "ndcg1": {
+            "mean": 0.5,
+            "ci_low": 0.2,
+            "ci_high": 0.8
+          },
+          "cov5": {
+            "mean": 60.0,
+            "ci_low": 30.0,
+            "ci_high": 90.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "synonym": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      }
+    },
+    "failure_causes": {
+      "RANKING": 6
+    },
+    "mean_query_ms": 4.02
+  },
+  "hybrid_plain": {
+    "overall": {
+      "n": 26,
+      "metrics": {
+        "r1": {
+          "mean": 50.0,
+          "ci_low": 30.8,
+          "ci_high": 69.2
+        },
+        "hit3": {
+          "mean": 80.8,
+          "ci_low": 65.4,
+          "ci_high": 96.2
+        },
+        "hit5": {
+          "mean": 80.8,
+          "ci_low": 65.4,
+          "ci_high": 96.2
+        },
+        "mrr": {
+          "mean": 0.63,
+          "ci_low": 0.48,
+          "ci_high": 0.79
+        },
+        "ndcg1": {
+          "mean": 0.5,
+          "ci_low": 0.31,
+          "ci_high": 0.69
+        },
+        "cov5": {
+          "mean": 80.8,
+          "ci_low": 65.4,
+          "ci_high": 96.2
+        },
+        "leak": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "sup_cited": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "sensitivity": {
+      "page-only": 92.3,
+      "50%": 80.8,
+      "60%": 80.8,
+      "70%": 80.8,
+      "80% (clause-strict)": 69.2,
+      "90%": 65.4
+    },
+    "by_question_type": {
+      "follow-up": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 25.0,
+            "ci_low": 0.0,
+            "ci_high": 75.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.58,
+            "ci_low": 0.38,
+            "ci_high": 0.88
+          },
+          "ndcg1": {
+            "mean": 0.25,
+            "ci_low": 0.0,
+            "ci_high": 0.75
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "generic": {
+        "n": 8,
+        "metrics": {
+          "r1": {
+            "mean": 12.5,
+            "ci_low": 0.0,
+            "ci_high": 37.5
+          },
+          "hit3": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "hit5": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "mrr": {
+            "mean": 0.29,
+            "ci_low": 0.06,
+            "ci_high": 0.54
+          },
+          "ndcg1": {
+            "mean": 0.12,
+            "ci_low": 0.0,
+            "ci_high": 0.38
+          },
+          "cov5": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "specific": {
+        "n": 10,
+        "metrics": {
+          "r1": {
+            "mean": 80.0,
+            "ci_low": 50.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.88,
+            "ci_low": 0.73,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "synonym": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.75,
+            "ci_low": 0.25,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.75,
+            "ci_low": 0.25,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      }
+    },
+    "failure_causes": {
+      "RANKING": 3,
+      "RETRIEVAL_MISS": 2
+    },
+    "mean_query_ms": 36.4
+  },
+  "hybrid_syn": {
+    "overall": {
+      "n": 26,
+      "metrics": {
+        "r1": {
+          "mean": 65.4,
+          "ci_low": 46.2,
+          "ci_high": 84.6
+        },
+        "hit3": {
+          "mean": 92.3,
+          "ci_low": 80.8,
+          "ci_high": 100.0
+        },
+        "hit5": {
+          "mean": 92.3,
+          "ci_low": 80.8,
+          "ci_high": 100.0
+        },
+        "mrr": {
+          "mean": 0.77,
+          "ci_low": 0.64,
+          "ci_high": 0.9
+        },
+        "ndcg1": {
+          "mean": 0.65,
+          "ci_low": 0.46,
+          "ci_high": 0.85
+        },
+        "cov5": {
+          "mean": 92.3,
+          "ci_low": 80.8,
+          "ci_high": 100.0
+        },
+        "leak": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "sup_cited": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "sensitivity": {
+      "page-only": 100.0,
+      "50%": 92.3,
+      "60%": 92.3,
+      "70%": 92.3,
+      "80% (clause-strict)": 80.8,
+      "90%": 76.9
+    },
+    "by_question_type": {
+      "follow-up": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 25.0,
+            "ci_low": 0.0,
+            "ci_high": 75.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.58,
+            "ci_low": 0.38,
+            "ci_high": 0.88
+          },
+          "ndcg1": {
+            "mean": 0.25,
+            "ci_low": 0.0,
+            "ci_high": 0.75
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "generic": {
+        "n": 8,
+        "metrics": {
+          "r1": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "hit3": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.6,
+            "ci_low": 0.31,
+            "ci_high": 0.88
+          },
+          "ndcg1": {
+            "mean": 0.5,
+            "ci_low": 0.12,
+            "ci_high": 0.88
+          },
+          "cov5": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "specific": {
+        "n": 10,
+        "metrics": {
+          "r1": {
+            "mean": 80.0,
+            "ci_low": 50.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.88,
+            "ci_low": 0.73,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "synonym": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      }
+    },
+    "failure_causes": {
+      "RANKING": 2
+    },
+    "mean_query_ms": 41.88
+  },
+  "hybrid_syn_fu": {
+    "overall": {
+      "n": 26,
+      "metrics": {
+        "r1": {
+          "mean": 65.4,
+          "ci_low": 46.2,
+          "ci_high": 84.6
+        },
+        "hit3": {
+          "mean": 92.3,
+          "ci_low": 80.8,
+          "ci_high": 100.0
+        },
+        "hit5": {
+          "mean": 92.3,
+          "ci_low": 80.8,
+          "ci_high": 100.0
+        },
+        "mrr": {
+          "mean": 0.77,
+          "ci_low": 0.64,
+          "ci_high": 0.9
+        },
+        "ndcg1": {
+          "mean": 0.65,
+          "ci_low": 0.46,
+          "ci_high": 0.85
+        },
+        "cov5": {
+          "mean": 92.3,
+          "ci_low": 80.8,
+          "ci_high": 100.0
+        },
+        "leak": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "sup_cited": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "sensitivity": {
+      "page-only": 100.0,
+      "50%": 92.3,
+      "60%": 92.3,
+      "70%": 92.3,
+      "80% (clause-strict)": 80.8,
+      "90%": 76.9
+    },
+    "by_question_type": {
+      "follow-up": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 25.0,
+            "ci_low": 0.0,
+            "ci_high": 75.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.58,
+            "ci_low": 0.38,
+            "ci_high": 0.88
+          },
+          "ndcg1": {
+            "mean": 0.25,
+            "ci_low": 0.0,
+            "ci_high": 0.75
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "generic": {
+        "n": 8,
+        "metrics": {
+          "r1": {
+            "mean": 50.0,
+            "ci_low": 12.5,
+            "ci_high": 87.5
+          },
+          "hit3": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.6,
+            "ci_low": 0.31,
+            "ci_high": 0.88
+          },
+          "ndcg1": {
+            "mean": 0.5,
+            "ci_low": 0.12,
+            "ci_high": 0.88
+          },
+          "cov5": {
+            "mean": 75.0,
+            "ci_low": 37.5,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "specific": {
+        "n": 10,
+        "metrics": {
+          "r1": {
+            "mean": 80.0,
+            "ci_low": 50.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.88,
+            "ci_low": 0.73,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "synonym": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      }
+    },
+    "failure_causes": {
+      "RANKING": 2
+    },
+    "mean_query_ms": 38.25
+  },
+  "hybrid_full": {
+    "overall": {
+      "n": 26,
+      "metrics": {
+        "r1": {
+          "mean": 57.7,
+          "ci_low": 38.5,
+          "ci_high": 76.9
+        },
+        "hit3": {
+          "mean": 84.6,
+          "ci_low": 69.2,
+          "ci_high": 96.2
+        },
+        "hit5": {
+          "mean": 84.6,
+          "ci_low": 69.2,
+          "ci_high": 96.2
+        },
+        "mrr": {
+          "mean": 0.69,
+          "ci_low": 0.54,
+          "ci_high": 0.83
+        },
+        "ndcg1": {
+          "mean": 0.58,
+          "ci_low": 0.38,
+          "ci_high": 0.77
+        },
+        "cov5": {
+          "mean": 84.6,
+          "ci_low": 69.2,
+          "ci_high": 96.2
+        },
+        "leak": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "sup_cited": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "sensitivity": {
+      "page-only": 96.2,
+      "50%": 84.6,
+      "60%": 84.6,
+      "70%": 84.6,
+      "80% (clause-strict)": 73.1,
+      "90%": 69.2
+    },
+    "by_question_type": {
+      "follow-up": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 25.0,
+            "ci_low": 0.0,
+            "ci_high": 75.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.58,
+            "ci_low": 0.38,
+            "ci_high": 0.88
+          },
+          "ndcg1": {
+            "mean": 0.25,
+            "ci_low": 0.0,
+            "ci_high": 0.75
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "generic": {
+        "n": 8,
+        "metrics": {
+          "r1": {
+            "mean": 37.5,
+            "ci_low": 12.5,
+            "ci_high": 75.0
+          },
+          "hit3": {
+            "mean": 62.5,
+            "ci_low": 25.0,
+            "ci_high": 87.5
+          },
+          "hit5": {
+            "mean": 62.5,
+            "ci_low": 25.0,
+            "ci_high": 87.5
+          },
+          "mrr": {
+            "mean": 0.48,
+            "ci_low": 0.19,
+            "ci_high": 0.79
+          },
+          "ndcg1": {
+            "mean": 0.38,
+            "ci_low": 0.12,
+            "ci_high": 0.75
+          },
+          "cov5": {
+            "mean": 62.5,
+            "ci_low": 25.0,
+            "ci_high": 87.5
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "specific": {
+        "n": 10,
+        "metrics": {
+          "r1": {
+            "mean": 80.0,
+            "ci_low": 50.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.88,
+            "ci_low": 0.73,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 100.0,
+            "ci_low": 100.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "synonym": {
+        "n": 4,
+        "metrics": {
+          "r1": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "hit3": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "hit5": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "mrr": {
+            "mean": 0.75,
+            "ci_low": 0.25,
+            "ci_high": 1.0
+          },
+          "ndcg1": {
+            "mean": 0.75,
+            "ci_low": 0.25,
+            "ci_high": 1.0
+          },
+          "cov5": {
+            "mean": 75.0,
+            "ci_low": 25.0,
+            "ci_high": 100.0
+          },
+          "leak": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "sup_cited": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      }
+    },
+    "failure_causes": {
+      "RANKING": 4
+    },
+    "mean_query_ms": 302.7
+  },
+  "_applies_to_note": "Disabled (USE_APPLIES_TO_PREFERENCE=False): under legacy chunking, regulation pages containing course-code mentions were tagged subject-specific and penalized, dropping dev hit@3 from 92.3% (hybrid_syn_fu) to 84.6% (hybrid_full). Revisit in RET-5."
+}
