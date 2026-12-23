@@ -245,5 +245,6 @@
         "combined_score": 0.2001
       }
     ]
-  }
+  },
+  "_ret3_decision": "Keep RERANKER_MODEL=none. MS MARCO rerankers (cross-encoder/ms-marco-MiniLM-L-6-v2) did not help on regulation clauses in this data, and BAAI/bge-reranker-base exceeded the 1000 ms latency budget (4756.9 ms median). RET-5 will include none and MiniLM in the ablation."
 }

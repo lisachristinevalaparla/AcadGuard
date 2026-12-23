@@ -1,6 +1,7 @@
 """Two-Gate RAG Pipeline: Gate 1 (Cohort Lock), Gate 2 (Supersession Pruning), and Mentor Mode."""
 
 from collections import deque
+import hashlib
 import json
 import re
 import time
@@ -407,17 +408,23 @@ def reciprocal_rank_fusion(
     n_results: int = 10,
     applies_to_prefer_general: bool = False,
     is_generic: bool = False,
+    extra_lists: Optional[List[List[Dict[str, Any]]]] = None,
 ) -> List[Dict[str, Any]]:
-    """Fuse dense and per-regulation BM25 rankings using Reciprocal Rank Fusion (RRF)."""
+    """Fuse dense, per-regulation BM25, and optional HyPE rankings using RRF."""
     fused: Dict[str, Dict[str, Any]] = {}
-    for rank, item in enumerate(dense_list, start=1):
-        cid = item["id"]
-        entry = fused.setdefault(cid, {**item, "rrf": 0.0, "dense_score": item.get("score", 0.0)})
-        entry["rrf"] += 1.0 / (k + rank)
-    for rank, item in enumerate(bm25_list, start=1):
-        cid = item["id"]
-        entry = fused.setdefault(cid, {**item, "rrf": 0.0, "dense_score": 0.0})
-        entry["rrf"] += 1.0 / (k + rank)
+    all_lists = [dense_list, bm25_list] + (extra_lists or [])
+    for list_idx, lst in enumerate(all_lists):
+        for rank, item in enumerate(lst, start=1):
+            cid = item["id"]
+            entry = fused.setdefault(
+                cid,
+                {
+                    **item,
+                    "rrf": 0.0,
+                    "dense_score": item.get("score", 0.0) if list_idx == 0 else 0.0,
+                },
+            )
+            entry["rrf"] += 1.0 / (k + rank)
 
     if applies_to_prefer_general and is_generic:
         for entry in fused.values():
@@ -431,6 +438,65 @@ def reciprocal_rank_fusion(
     for entry in ordered:
         entry["score"] = round(float(entry.get("dense_score") or entry["rrf"]), 4)
     return ordered[:n_results]
+
+
+def retrieve_hype_parents(
+    query_embedding: List[List[float]],
+    where_filter: Dict[str, Any],
+    reg_upper: str,
+    n_results: int = 10,
+    collection_name: Optional[str] = None,
+    hype_collection_name: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    """Query HyPE question vectors under Gate 1 filter, map to parent chunks, and deduplicate."""
+    from app.hype import get_hype_collection
+
+    hype_col = get_hype_collection(collection_name=hype_collection_name)
+    if hype_col.count() == 0:
+        return []
+    raw = hype_col.query(
+        query_embeddings=query_embedding,
+        n_results=max(n_results * 3, 20),
+        where=where_filter,
+        include=["metadatas", "distances"],
+    )
+    metas = (raw.get("metadatas") or [[]])[0]
+    dists = (raw.get("distances") or [[]])[0]
+
+    best_by_parent: Dict[str, float] = {}
+    for meta, dist in zip(metas, dists):
+        m = meta or {}
+        if m.get("regulation", "").upper() != reg_upper or m.get("quarantined") is True:
+            continue
+        pid = m.get("parent_id")
+        if not pid:
+            continue
+        sc = max(0.0, round(1.0 - float(dist), 4))
+        if pid not in best_by_parent or sc > best_by_parent[pid]:
+            best_by_parent[pid] = sc
+
+    if not best_by_parent:
+        return []
+
+    ordered_pids = sorted(best_by_parent.keys(), key=lambda p: best_by_parent[p], reverse=True)[:n_results]
+    parent_col = get_chroma_collection(collection_name=collection_name)
+    p_res = parent_col.get(ids=ordered_pids, include=["documents", "metadatas"])
+    p_map = {
+        pid: (doc, meta)
+        for pid, doc, meta in zip(
+            p_res.get("ids") or [], p_res.get("documents") or [], p_res.get("metadatas") or []
+        )
+    }
+    out: List[Dict[str, Any]] = []
+    for pid in ordered_pids:
+        if pid not in p_map:
+            continue
+        doc_text, p_meta = p_map[pid]
+        pm = p_meta or {}
+        if pm.get("regulation", "").upper() != reg_upper or pm.get("quarantined") is True:
+            continue
+        out.append({"id": pid, "text": doc_text or "", "metadata": pm, "score": best_by_parent[pid]})
+    return out
 
 
 def retrieve_candidates_for_regulation(
@@ -464,11 +530,31 @@ def retrieve_candidates_for_regulation(
         exclude_grace_marks=excl_gm,
     )
 
+    norm_q_cache = " ".join(expanded_q.lower().split())
+    cfg_raw = f"{ret_mode}|{n_results}|{use_synonyms}|{use_applies_to}|{include_tt}|{excl_gm}|{collection_name or settings.CHROMA_COLLECTION_NAME}"
+    cfg_hash = hashlib.sha1(cfg_raw.encode("utf-8")).hexdigest()[:10]
+    cache_key = (norm_q_cache, reg_upper, graph_pruner.version, cfg_hash)
+    if not history:
+        cached_cands = _RETRIEVAL_CACHE.get(cache_key)
+        if cached_cands is not None:
+            return {
+                "candidates": cached_cands,
+                "where_filter": where_filter,
+                "resolved_query": resolved_q,
+                "expanded_query": expanded_q,
+                "followup_applied": followup_applied,
+                "expansions_fired": expansions_fired,
+                "embed_ms": 0.0,
+                "chroma_ms": 0.0,
+                "total_ms": round((time.perf_counter() - t0) * 1000, 2),
+            }
+
     t_emb0 = time.perf_counter()
+    q_emb = None
     dense_list: List[Dict[str, Any]] = []
     embed_ms = 0.0
     chroma_ms = 0.0
-    if ret_mode in {"dense", "hybrid"}:
+    if ret_mode in {"dense", "hybrid", "hype", "hybrid+hype"}:
         norm_q = " ".join(expanded_q.lower().split())
         q_emb = _EMBED_CACHE.get((norm_q,))
         if q_emb is None:
@@ -477,9 +563,10 @@ def retrieve_candidates_for_regulation(
             _EMBED_CACHE.set((norm_q,), q_emb)
         embed_ms = round((time.perf_counter() - t_emb0) * 1000, 2)
 
+    if ret_mode in {"dense", "hybrid", "hybrid+hype"}:
         t_chr0 = time.perf_counter()
         collection = get_chroma_collection(collection_name=collection_name)
-        fetch_k = max(n_results, 10) if ret_mode == "hybrid" else n_results
+        fetch_k = max(n_results, 10) if "hybrid" in ret_mode else n_results
         raw = collection.query(
             query_embeddings=q_emb,
             n_results=fetch_k,
@@ -502,8 +589,8 @@ def retrieve_candidates_for_regulation(
         chroma_ms = round((time.perf_counter() - t_chr0) * 1000, 2)
 
     bm25_list: List[Dict[str, Any]] = []
-    if ret_mode in {"bm25", "hybrid"}:
-        fetch_k = max(n_results, 10) if ret_mode == "hybrid" else n_results
+    if ret_mode in {"bm25", "hybrid", "hybrid+hype"}:
+        fetch_k = max(n_results, 10) if "hybrid" in ret_mode else n_results
         bm25_list = _BM25_MANAGER.query(
             expanded_q,
             reg_upper=reg_upper,
@@ -511,6 +598,16 @@ def retrieve_candidates_for_regulation(
             collection_name=collection_name,
             include_timetable=include_tt,
             exclude_grace_marks=excl_gm,
+        )
+
+    hype_list: List[Dict[str, Any]] = []
+    if ret_mode in {"hype", "hybrid+hype"} and q_emb is not None:
+        hype_list = retrieve_hype_parents(
+            query_embedding=q_emb,
+            where_filter=where_filter,
+            reg_upper=reg_upper,
+            n_results=max(n_results, 10),
+            collection_name=collection_name,
         )
 
     generic_flag = is_generic_query(resolved_q)
@@ -530,6 +627,8 @@ def retrieve_candidates_for_regulation(
                 key=lambda x: x["score"] * (1.10 if (x.get("metadata") or {}).get("applies_to", "general") == "general" else 0.90),
                 reverse=True,
             )
+    elif ret_mode == "hype":
+        candidates = hype_list[:n_results]
     else:
         candidates = reciprocal_rank_fusion(
             dense_list,
@@ -538,7 +637,11 @@ def retrieve_candidates_for_regulation(
             n_results=n_results,
             applies_to_prefer_general=use_applies_to,
             is_generic=generic_flag,
+            extra_lists=[hype_list] if hype_list else None,
         )
+
+    if not history:
+        _RETRIEVAL_CACHE.set(cache_key, candidates)
 
     return {
         "candidates": candidates,

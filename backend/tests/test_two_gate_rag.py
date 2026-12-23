@@ -239,3 +239,42 @@ def test_reranker_never_reintroduces_pruned_or_other_regulation_chunks(monkeypat
     pruned_ids = {p.get("clause_id") for p in res["pruned_records"]}
     final_ids = {(c["metadata"] or {}).get("section_id") for c in res["final_chunks"]}
     assert not (pruned_ids & final_ids)
+
+
+def test_hype_vectors_zero_cross_regulation_leakage():
+    """HyPE vectors never return another regulation's chunks even when query names another reg."""
+    from app.rag_pipeline import build_gate1_where_filter, retrieve_hype_parents
+    from app.ingest import get_embedder
+
+    emb = get_embedder().encode(["Under R20 or R16 rules, what is the minimum attendance and credits?"], normalize_embeddings=True).tolist()
+    wf = build_gate1_where_filter("R23")
+    hits = retrieve_hype_parents(emb, wf, reg_upper="R23", n_results=10)
+    assert all((h["metadata"] or {}).get("regulation") == "R23" for h in hits)
+
+
+def test_hype_vectors_exclude_quarantined_and_delete_on_doc_removal():
+    """Quarantined HyPE vectors never appear, and deleting a doc removes its HyPE vectors."""
+    from app.hype import delete_hype_for_doc, get_hype_collection
+    from app.rag_pipeline import build_gate1_where_filter, retrieve_hype_parents
+    from app.ingest import get_embedder
+
+    test_col = "acadguard_hype_unit_test"
+    hcol = get_hype_collection(test_col)
+    emb = get_embedder().encode(["dummy test question for R23"], normalize_embeddings=True).tolist()
+    hcol.upsert(
+        ids=["HYPE_TEST_DOC_Q1", "HYPE_TEST_DOC_Q2"],
+        documents=["dummy test question for R23", "quarantined test question for R23"],
+        embeddings=emb + emb,
+        metadatas=[
+            {"regulation": "R23", "doc_type": "regulation", "doc_id": "TEST_HYPE_DOC", "section_id": "S1", "page": 1, "status": "active", "quarantined": False, "parent_id": "P1", "machine_generated": True},
+            {"regulation": "R23", "doc_type": "regulation", "doc_id": "TEST_HYPE_DOC", "section_id": "S2", "page": 2, "status": "active", "quarantined": True, "parent_id": "P2", "machine_generated": True},
+        ],
+    )
+    wf = build_gate1_where_filter("R23")
+    raw = hcol.query(query_embeddings=emb, n_results=5, where=wf, include=["metadatas"])
+    metas = (raw.get("metadatas") or [[]])[0]
+    assert all(m.get("quarantined") is False for m in metas)
+
+    removed = delete_hype_for_doc("TEST_HYPE_DOC", collection_name=test_col)
+    assert removed == 2
+    assert hcol.count() == 0

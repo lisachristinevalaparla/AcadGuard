@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     # Data paths (all absolute, derived from backend/)
     DATA_DIR: Path = DATA_DIR
     SYNONYMS_PATH: Path = (DATA_DIR / "synonyms.json").resolve()
+    HYPE_CACHE_PATH: Path = (DATA_DIR / "hype_cache.json").resolve()
     PDFS_DIR: Path = (DATA_DIR / "raw_pdfs").resolve()
     USER_UPLOADS_DIR: Path = (DATA_DIR / "user_uploads").resolve()
     GENERATED_DIR: Path = (DATA_DIR / "generated").resolve()
@@ -50,6 +51,7 @@ class Settings(BaseSettings):
     # Embeddings & Vector Store
     EMBEDDING_MODEL_NAME: str = "BAAI/bge-small-en-v1.5"
     CHROMA_COLLECTION_NAME: str = "acadguard_clauses"
+    HYPE_COLLECTION_NAME: str = "acadguard_hype"
     CHROMA_DISTANCE_METRIC: str = "cosine"
     CHUNKING_STRATEGY: str = "legacy"
     # Provisional working config (hybrid_syn_fu: RRF + synonyms + follow-up, applies_to=False) until RET-5

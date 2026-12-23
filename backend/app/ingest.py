@@ -516,6 +516,13 @@ def ingest_pdf(
         ).tolist()
         collection = get_chroma_collection(collection_name=collection_name)
         collection.delete(where={"doc_id": {"$eq": doc_id}})
+        if collection_name is None:
+            try:
+                from app.hype import delete_hype_for_doc
+
+                delete_hype_for_doc(doc_id)
+            except Exception:
+                pass
         collection.upsert(
             ids=ids,
             documents=documents,
@@ -559,6 +566,12 @@ def delete_document(doc_id: str) -> int:
     ids_to_delete = existing.get("ids") or []
     if ids_to_delete:
         collection.delete(ids=ids_to_delete)
+    try:
+        from app.hype import delete_hype_for_doc
+
+        delete_hype_for_doc(doc_id)
+    except Exception:
+        pass
     return len(ids_to_delete)
 
 
