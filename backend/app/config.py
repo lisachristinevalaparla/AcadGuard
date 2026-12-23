@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     HYPE_COLLECTION_NAME: str = "acadguard_hype"
     CHROMA_DISTANCE_METRIC: str = "cosine"
     CHUNKING_STRATEGY: str = "legacy"
-    # Provisional working config (hybrid_syn_fu: RRF + synonyms + follow-up, applies_to=False) until RET-5
+    # Locked RET-5 production config: hybrid (dense + per-reg BM25 + RRF, synonyms, follow-up, no reranker)
     RETRIEVAL_MODE: str = "hybrid"
     USE_APPLIES_TO_PREFERENCE: bool = False
     RRF_K: int = 60

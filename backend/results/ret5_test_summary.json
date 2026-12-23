@@ -1,0 +1,215 @@
+{
+  "dev": {
+    "n": 26,
+    "metrics": {
+      "r1": {
+        "mean": 65.4,
+        "ci_low": 46.2,
+        "ci_high": 84.6
+      },
+      "hit3": {
+        "mean": 92.3,
+        "ci_low": 80.8,
+        "ci_high": 100.0
+      },
+      "hit4": {
+        "mean": 92.3,
+        "ci_low": 80.8,
+        "ci_high": 100.0
+      },
+      "hit5": {
+        "mean": 92.3,
+        "ci_low": 80.8,
+        "ci_high": 100.0
+      },
+      "mrr": {
+        "mean": 0.77,
+        "ci_low": 0.64,
+        "ci_high": 0.9
+      },
+      "ndcg1": {
+        "mean": 0.65,
+        "ci_low": 0.46,
+        "ci_high": 0.85
+      },
+      "cov5": {
+        "mean": 92.3,
+        "ci_low": 80.8,
+        "ci_high": 100.0
+      },
+      "leak": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "sup_cited": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "dev_sens": {
+    "page-only": 100.0,
+    "50%": 92.3,
+    "60%": 92.3,
+    "70%": 92.3,
+    "80% (clause-strict)": 80.8,
+    "90%": 76.9
+  },
+  "test": {
+    "n": 18,
+    "metrics": {
+      "r1": {
+        "mean": 50.0,
+        "ci_low": 27.8,
+        "ci_high": 72.2
+      },
+      "hit3": {
+        "mean": 72.2,
+        "ci_low": 50.0,
+        "ci_high": 94.4
+      },
+      "hit4": {
+        "mean": 72.2,
+        "ci_low": 50.0,
+        "ci_high": 94.4
+      },
+      "hit5": {
+        "mean": 72.2,
+        "ci_low": 50.0,
+        "ci_high": 94.4
+      },
+      "mrr": {
+        "mean": 0.59,
+        "ci_low": 0.39,
+        "ci_high": 0.8
+      },
+      "ndcg1": {
+        "mean": 0.5,
+        "ci_low": 0.28,
+        "ci_high": 0.72
+      },
+      "cov5": {
+        "mean": 72.2,
+        "ci_low": 50.0,
+        "ci_high": 94.4
+      },
+      "leak": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "sup_cited": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "test_sens": {
+    "page-only": 83.3,
+    "50%": 72.2,
+    "60%": 72.2,
+    "70%": 61.1,
+    "80% (clause-strict)": 61.1,
+    "90%": 50.0
+  },
+  "test_causes": {
+    "RANKING": 3,
+    "RETRIEVAL_MISS": 2
+  },
+  "test_generic_syn": {
+    "n": 18,
+    "metrics": {
+      "r1": {
+        "mean": 50.0,
+        "ci_low": 27.8,
+        "ci_high": 72.2
+      },
+      "hit3": {
+        "mean": 72.2,
+        "ci_low": 50.0,
+        "ci_high": 94.4
+      },
+      "hit4": {
+        "mean": 72.2,
+        "ci_low": 50.0,
+        "ci_high": 94.4
+      },
+      "hit5": {
+        "mean": 72.2,
+        "ci_low": 50.0,
+        "ci_high": 94.4
+      },
+      "mrr": {
+        "mean": 0.59,
+        "ci_low": 0.39,
+        "ci_high": 0.8
+      },
+      "ndcg1": {
+        "mean": 0.5,
+        "ci_low": 0.28,
+        "ci_high": 0.72
+      },
+      "cov5": {
+        "mean": 72.2,
+        "ci_low": 50.0,
+        "ci_high": 94.4
+      },
+      "leak": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "sup_cited": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "test_generic_syn_sens": {
+    "page-only": 83.3,
+    "50%": 72.2,
+    "60%": 72.2,
+    "70%": 61.1,
+    "80% (clause-strict)": 61.1,
+    "90%": 50.0
+  },
+  "test_abstention_baseline": {
+    "acc": 0.0,
+    "n": 3
+  },
+  "test_clarification": {
+    "acc": 100.0,
+    "n": 2
+  },
+  "abstention_validation": {
+    "false_abstains": [
+      [
+        "G011",
+        0.3333
+      ]
+    ],
+    "true_abstains": 3,
+    "nip_total": 3,
+    "nip_covs": [
+      [
+        "G027",
+        "In R19, what is the campus bus pass renewal deadline?",
+        0.0
+      ],
+      [
+        "G042",
+        "In R20, what is the campus bus pass renewal deadline?",
+        0.0
+      ],
+      [
+        "G057",
+        "In R23, what is the campus bus pass renewal deadline?",
+        0.2
+      ]
+    ]
+  }
+}
