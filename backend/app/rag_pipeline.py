@@ -553,6 +553,171 @@ def retrieve_candidates_for_regulation(
     }
 
 
+_RERANKER_CACHE: Dict[str, Any] = {}
+_ABSTAIN_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "are", "was", "were",
+    "what", "when", "where", "which", "who", "whom", "how", "why", "can", "could",
+    "would", "should", "will", "shall", "does", "did", "have", "has", "had",
+    "under", "about", "into", "rules", "rule", "regulation", "regulations",
+    "r16", "r19", "r20", "r23", "r26", "btech", "tech", "jntuk",
+}
+
+
+def get_reranker(model_name: Optional[str] = None) -> Any:
+    """Lazy-load singleton CrossEncoder on CPU when reranking is enabled."""
+    name = (model_name or settings.RERANKER_MODEL or "none").strip()
+    if not name or name.lower() == "none":
+        return None
+    if name not in _RERANKER_CACHE:
+        from sentence_transformers import CrossEncoder
+
+        _RERANKER_CACHE[name] = CrossEncoder(name, device="cpu", max_length=512)
+    return _RERANKER_CACHE[name]
+
+
+def rerank_chunks(
+    query: str,
+    surviving_chunks: List[Dict[str, Any]],
+    model_name: Optional[str] = None,
+    top_k: int = 4,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], float]:
+    """Rerank ONLY chunks that survived Gate 1 & Gate 2 (never reintroducing pruned chunks)."""
+    name = (model_name or settings.RERANKER_MODEL or "none").strip()
+    pool = list(surviving_chunks[: settings.RERANKER_TOP_K_IN])
+    if not pool or not name or name.lower() == "none":
+        return pool[:top_k], [], 0.0
+
+    reranker = get_reranker(name)
+    if reranker is None:
+        return pool[:top_k], [], 0.0
+
+    t0 = time.perf_counter()
+    pairs = [(query, ch.get("text") or "") for ch in pool]
+    scores = reranker.predict(pairs)
+    rerank_ms = round((time.perf_counter() - t0) * 1000, 2)
+
+    scored = []
+    for ch, sc in zip(pool, scores):
+        item = dict(ch)
+        item["rerank_score"] = round(float(sc), 4)
+        scored.append(item)
+    scored.sort(key=lambda x: x["rerank_score"], reverse=True)
+
+    reranked_order = [
+        {
+            "section_id": (c.get("metadata") or {}).get("section_id", ""),
+            "doc_id": (c.get("metadata") or {}).get("doc_id", ""),
+            "page": (c.get("metadata") or {}).get("page", 0),
+            "rerank_score": c["rerank_score"],
+        }
+        for c in scored[:top_k]
+    ]
+    return scored[:top_k], reranked_order, rerank_ms
+
+
+def compute_abstention_signals(
+    expanded_query: str,
+    chunks: List[Dict[str, Any]],
+) -> Dict[str, float]:
+    """Compute dev-only abstention signals: rerank score, key-term coverage, and combined."""
+    import math
+
+    q_terms = {
+        tok
+        for tok in re.findall(r"[a-z0-9]+", (expanded_query or "").lower())
+        if len(tok) >= 3 and tok not in _ABSTAIN_STOPWORDS
+    }
+    top_text = " ".join((c.get("text") or "") for c in chunks[:3]).lower()
+    chunk_terms = set(re.findall(r"[a-z0-9]+", top_text))
+    term_coverage = round(len(q_terms & chunk_terms) / len(q_terms), 4) if q_terms else 1.0
+
+    top_rerank = float(chunks[0].get("rerank_score", 0.0)) if chunks else 0.0
+    rerank_prob = 1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, top_rerank)))) if (chunks and "rerank_score" in chunks[0]) else 0.5
+    combined = round(0.5 * rerank_prob + 0.5 * term_coverage, 4)
+    return {
+        "top_rerank_score": round(top_rerank, 4),
+        "rerank_prob": round(rerank_prob, 4),
+        "key_term_coverage": term_coverage,
+        "combined_score": combined,
+    }
+
+
+def run_retrieval_pipeline_for_regulation(
+    query: str,
+    reg_upper: str,
+    pruner: Optional[SupersessionGraphPruner] = None,
+    n_out: Optional[int] = None,
+    mode: Optional[str] = None,
+    reranker_model: Optional[str] = None,
+    use_synonyms: bool = True,
+    use_followup: bool = True,
+    use_applies_to: Optional[bool] = None,
+    history: Optional[List[Dict[str, str]]] = None,
+    collection_name: Optional[str] = None,
+    exclude_timetable: bool = True,
+    exclude_grace_marks: Optional[bool] = None,
+) -> Dict[str, Any]:
+    """Unified Gate 1 -> Gate 2 -> Cross-Encoder Rerank -> Abstention-Signal pipeline."""
+    active_pruner = pruner or graph_pruner
+    r_model = (reranker_model if reranker_model is not None else settings.RERANKER_MODEL) or "none"
+    out_k = n_out or settings.TOP_K_RETRIEVAL
+    fetch_k = settings.RERANKER_TOP_K_IN if (r_model.lower() != "none" or out_k > 3) else out_k
+    applies_flag = settings.USE_APPLIES_TO_PREFERENCE if use_applies_to is None else use_applies_to
+
+    g1 = retrieve_candidates_for_regulation(
+        query=query,
+        reg_upper=reg_upper,
+        n_results=fetch_k,
+        mode=mode,
+        use_synonyms=use_synonyms,
+        use_followup=use_followup,
+        use_applies_to=applies_flag,
+        history=history,
+        collection_name=collection_name,
+        exclude_timetable=exclude_timetable,
+        exclude_grace_marks=exclude_grace_marks,
+    )
+
+    t_g2 = time.perf_counter()
+    kept_chunks, pruned_records, injected_circulars = active_pruner.prune_chunks(
+        chunks=g1["candidates"],
+        regulation=reg_upper,
+        collection=get_chroma_collection(collection_name=collection_name),
+    )
+    gate2_ms = round((time.perf_counter() - t_g2) * 1000, 2)
+    surviving = injected_circulars + kept_chunks
+
+    final_chunks, reranked_order, rerank_ms = rerank_chunks(
+        query=g1["resolved_query"],
+        surviving_chunks=surviving,
+        model_name=r_model,
+        top_k=out_k,
+    )
+    signals = compute_abstention_signals(g1["expanded_query"], final_chunks)
+    abstained = False
+    if settings.ABSTENTION_ENABLED and final_chunks:
+        if (
+            r_model.lower() != "none"
+            and signals["top_rerank_score"] < settings.ABSTENTION_RERANK_THRESHOLD
+            and signals["key_term_coverage"] < settings.ABSTENTION_TERM_COVERAGE_THRESHOLD
+        ):
+            abstained = True
+
+    return {
+        **g1,
+        "kept_chunks": kept_chunks,
+        "pruned_records": pruned_records,
+        "injected_circulars": injected_circulars,
+        "gate2_ms": gate2_ms,
+        "reranker_model": r_model,
+        "reranked_order": reranked_order,
+        "rerank_ms": rerank_ms,
+        "final_chunks": final_chunks,
+        "abstention_signals": signals,
+        "abstained": abstained,
+    }
+
+
 class TwoGateRAG:
     """Implements Gate 1 metadata lock, Gate 2 supersession pruning, and Ollama synthesis."""
 
@@ -1244,25 +1409,25 @@ class TwoGateRAG:
             return response
 
         reg_upper = effective_reg.strip().upper()
-        where_filter = build_gate1_where_filter(
-            reg_upper,
-            include_timetable=is_schedule_query(query),
-            exclude_grace_marks=not is_grace_marks_query(query),
+        pipe = run_retrieval_pipeline_for_regulation(
+            query=query,
+            reg_upper=reg_upper,
+            pruner=self.pruner,
+            n_out=settings.TOP_K_RETRIEVAL,
         )
-        candidates, embed_ms, chroma_ms = self._embed_and_retrieve(query, reg_upper)
+        where_filter = pipe["where_filter"]
+        candidates = pipe["candidates"]
+        embed_ms = pipe["embed_ms"]
+        chroma_ms = pipe["chroma_ms"]
+        gate2_ms = pipe["gate2_ms"]
+        rerank_ms = pipe["rerank_ms"]
+        gate2_payload = build_audit_log(pipe["pruned_records"], pipe["injected_circulars"])
+        final_chunks = pipe["final_chunks"]
 
-        t_g2 = time.perf_counter()
-        kept_chunks, pruned_records, injected_circulars = self.pruner.prune_chunks(
-            chunks=candidates, regulation=reg_upper, collection=get_chroma_collection()
-        )
-        gate2_ms = round((time.perf_counter() - t_g2) * 1000, 2)
-        gate2_payload = build_audit_log(pruned_records, injected_circulars)
-        final_chunks = injected_circulars + kept_chunks
-
-        if not final_chunks:
+        if not final_chunks or pipe["abstained"]:
             total_ms = round((time.perf_counter() - start_time) * 1000, 2)
             bd = LatencyBreakdown(
-                embed_query=embed_ms, chroma_search=chroma_ms, gate2_prune=gate2_ms
+                embed_query=embed_ms, chroma_search=chroma_ms, gate2_prune=gate2_ms, rerank=rerank_ms
             )
             _record_perf("regulation", reg_upper, bd, total_ms)
             response = ChatQueryResponse(
@@ -1281,6 +1446,9 @@ class TwoGateRAG:
                         chunks_retrieved=len(candidates),
                     ),
                     gate2=Gate2Audit(**gate2_payload),
+                    reranker_model=pipe["reranker_model"],
+                    reranked_order=pipe["reranked_order"],
+                    abstained=pipe["abstained"],
                     llm_backend="none",
                     latency_ms=total_ms,
                     latency_breakdown_ms=bd,
@@ -1305,6 +1473,7 @@ class TwoGateRAG:
             embed_query=embed_ms,
             chroma_search=chroma_ms,
             gate2_prune=gate2_ms,
+            rerank=rerank_ms,
             prompt_build=prompt_ms,
             llm_first_token=llm_ms,
             llm_total=llm_ms,
@@ -1325,6 +1494,9 @@ class TwoGateRAG:
                     chunks_retrieved=len(candidates),
                 ),
                 gate2=Gate2Audit(**gate2_payload),
+                reranker_model=pipe["reranker_model"],
+                reranked_order=pipe["reranked_order"],
+                abstained=pipe["abstained"],
                 llm_backend=llm_backend,
                 ollama_error=ollama_error,
                 latency_ms=total_ms,
@@ -1606,30 +1778,30 @@ class TwoGateRAG:
             return
 
         reg_upper = effective_reg.strip().upper()
-        where_filter = build_gate1_where_filter(
-            reg_upper,
-            include_timetable=is_schedule_query(query),
-            exclude_grace_marks=not is_grace_marks_query(query),
-        )
-        candidates, embed_ms, chroma_ms = self._embed_and_retrieve(query, reg_upper)
-
         yield {"type": "status", "message": "Applying circulars..."}
-        t_g2 = time.perf_counter()
-        kept_chunks, pruned_records, injected_circulars = self.pruner.prune_chunks(
-            chunks=candidates, regulation=reg_upper, collection=get_chroma_collection()
+        pipe = run_retrieval_pipeline_for_regulation(
+            query=query,
+            reg_upper=reg_upper,
+            pruner=self.pruner,
+            n_out=settings.TOP_K_RETRIEVAL,
         )
-        gate2_ms = round((time.perf_counter() - t_g2) * 1000, 2)
-        gate2_payload = build_audit_log(pruned_records, injected_circulars)
-        final_chunks = injected_circulars + kept_chunks
+        where_filter = pipe["where_filter"]
+        candidates = pipe["candidates"]
+        embed_ms = pipe["embed_ms"]
+        chroma_ms = pipe["chroma_ms"]
+        gate2_ms = pipe["gate2_ms"]
+        rerank_ms = pipe["rerank_ms"]
+        gate2_payload = build_audit_log(pipe["pruned_records"], pipe["injected_circulars"])
+        final_chunks = pipe["final_chunks"]
 
-        if not final_chunks:
+        if not final_chunks or pipe["abstained"]:
             nf_text = (
                 f"not found in {reg_upper} regulations or active circulars. "
                 "Please contact the Exam Branch for official clarification."
             )
             total_ms = round((time.perf_counter() - start_time) * 1000, 2)
             bd = LatencyBreakdown(
-                embed_query=embed_ms, chroma_search=chroma_ms, gate2_prune=gate2_ms
+                embed_query=embed_ms, chroma_search=chroma_ms, gate2_prune=gate2_ms, rerank=rerank_ms
             )
             _record_perf("regulation", reg_upper, bd, total_ms)
             response = ChatQueryResponse(
@@ -1694,6 +1866,7 @@ class TwoGateRAG:
             embed_query=embed_ms,
             chroma_search=chroma_ms,
             gate2_prune=gate2_ms,
+            rerank=rerank_ms,
             prompt_build=prompt_ms,
             llm_first_token=meta_info.get("llm_first_token", 0.0),
             llm_total=meta_info.get("llm_total", 0.0),
@@ -1715,6 +1888,9 @@ class TwoGateRAG:
                     chunks_retrieved=len(candidates),
                 ),
                 gate2=Gate2Audit(**gate2_payload),
+                reranker_model=pipe["reranker_model"],
+                reranked_order=pipe["reranked_order"],
+                abstained=pipe["abstained"],
                 llm_backend=meta_info.get("llm_backend", "none"),
                 ollama_error=meta_info.get("ollama_error"),
                 latency_ms=total_ms,

@@ -103,6 +103,24 @@ export default function AuditDrawer({ auditLog }) {
             </div>
           </div>
 
+          {auditLog.reranker_model && auditLog.reranker_model !== "none" && (
+            <div className="rounded bg-surface-subtle px-2 py-1.5 text-[11px]">
+              <p>
+                <strong>Reranker:</strong> {auditLog.reranker_model} (
+                {auditLog.latency_breakdown_ms?.rerank ?? 0} ms)
+              </p>
+              {Array.isArray(auditLog.reranked_order) &&
+                auditLog.reranked_order.length > 0 && (
+                  <p className="mt-0.5 font-mono text-[10px] text-ink-muted">
+                    Order:{" "}
+                    {auditLog.reranked_order
+                      .map((r) => `${r.section_id}(${r.rerank_score})`)
+                      .join(" -> ")}
+                  </p>
+                )}
+            </div>
+          )}
+
           <div className="flex items-center gap-2">
             <Cpu className="h-3.5 w-3.5 text-ink-muted" />
             <span>

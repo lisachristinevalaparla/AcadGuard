@@ -212,3 +212,30 @@ def test_bm25_excludes_timetable_for_non_schedule_queries():
         include_timetable=True,
     )
     assert any((h["metadata"] or {}).get("doc_type") == "timetable" for h in sched_hits)
+
+
+def test_reranker_never_reintroduces_pruned_or_other_regulation_chunks(monkeypatch):
+    """Reranking runs strictly AFTER Gate 1 & Gate 2 and can never reintroduce pruned or other-reg chunks."""
+    import app.rag_pipeline as rp
+
+    class _MockReranker:
+        def predict(self, pairs):
+            # Return descending scores; any pruned/other-reg chunk would have been filtered before here
+            return [float(len(pairs) - i) for i in range(len(pairs))]
+
+    monkeypatch.setattr(rp, "get_reranker", lambda name=None: _MockReranker())
+
+    pruner = SupersessionGraphPruner()
+    # Force one R23 chunk to be superseded if retrieved
+    res = rp.run_retrieval_pipeline_for_regulation(
+        query="Under R20 or R16 rules, what is the attendance rule?",
+        reg_upper="R23",
+        pruner=pruner,
+        n_out=4,
+        reranker_model="mock-reranker",
+    )
+    assert res["final_chunks"], "Expected surviving R23 chunks"
+    assert all((c["metadata"] or {}).get("regulation") == "R23" for c in res["final_chunks"])
+    pruned_ids = {p.get("clause_id") for p in res["pruned_records"]}
+    final_ids = {(c["metadata"] or {}).get("section_id") for c in res["final_chunks"]}
+    assert not (pruned_ids & final_ids)

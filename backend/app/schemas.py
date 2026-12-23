@@ -103,6 +103,7 @@ class LatencyBreakdown(BaseModel):
     embed_query: float = 0.0
     chroma_search: float = 0.0
     gate2_prune: float = 0.0
+    rerank: float = 0.0
     prompt_build: float = 0.0
     llm_first_token: float = 0.0
     llm_total: float = 0.0
@@ -113,6 +114,9 @@ class TwoGateAuditLog(BaseModel):
 
     gate1: Gate1Audit
     gate2: Gate2Audit
+    reranker_model: str = "none"
+    reranked_order: List[Dict[str, Any]] = Field(default_factory=list)
+    abstained: bool = False
     llm_backend: str
     ollama_error: Optional[str] = None
     latency_ms: float = 0.0

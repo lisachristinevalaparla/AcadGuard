@@ -56,6 +56,11 @@ class Settings(BaseSettings):
     RETRIEVAL_MODE: str = "hybrid"
     USE_APPLIES_TO_PREFERENCE: bool = False
     RRF_K: int = 60
+    RERANKER_MODEL: str = "none"
+    RERANKER_TOP_K_IN: int = 10
+    ABSTENTION_ENABLED: bool = False
+    ABSTENTION_RERANK_THRESHOLD: float = 0.0
+    ABSTENTION_TERM_COVERAGE_THRESHOLD: float = 0.25
     USER_DOCS_COLLECTION_NAME: str = "user_docs"
     USER_UPLOAD_MAX_BYTES: int = 10 * 1024 * 1024
     USER_UPLOAD_MAX_FILES_PER_SESSION: int = 5

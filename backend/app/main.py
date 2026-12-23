@@ -69,7 +69,7 @@ from app.ingest import (
     get_embedder,
     ingest_pdf,
 )
-from app.rag_pipeline import PERF_HISTORY, two_gate_rag
+from app.rag_pipeline import PERF_HISTORY, get_reranker, two_gate_rag
 from app.schemas import (
     ChatQueryResponse,
     CircularSupersessionInput,
@@ -193,6 +193,7 @@ async def lifespan(_app: FastAPI):
 
     reload_graph()
     get_embedder()
+    get_reranker(settings.RERANKER_MODEL)
     get_chroma_collection()
     get_user_docs_collection()
 

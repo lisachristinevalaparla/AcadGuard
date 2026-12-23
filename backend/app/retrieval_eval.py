@@ -40,7 +40,7 @@ from app.ingest import get_chroma_collection, get_embedder
 from app.rag_pipeline import (
     build_gate1_where_filter,
     is_schedule_query,
-    retrieve_candidates_for_regulation,
+    run_retrieval_pipeline_for_regulation,
 )
 from app.rag_pipeline import TwoGateRAG
 
@@ -77,6 +77,7 @@ def run_retrieval_trace(
     collection_name: Optional[str] = None,
     exclude_timetable: bool = True,
     mode: Optional[str] = None,
+    reranker_model: Optional[str] = None,
     use_synonyms: bool = True,
     use_followup: bool = True,
     use_applies_to: bool = True,
@@ -103,14 +104,15 @@ def run_retrieval_trace(
         }
 
     reg_upper = (effective_reg or "R23").strip().upper()
-    norm_q = " ".join(question.lower().split())
     k = n_candidates or settings.TOP_K_RETRIEVAL
 
-    ret_res = retrieve_candidates_for_regulation(
+    ret_res = run_retrieval_pipeline_for_regulation(
         query=question,
         reg_upper=reg_upper,
-        n_results=k,
+        pruner=graph_pruner,
+        n_out=k,
         mode=mode,
+        reranker_model=reranker_model,
         use_synonyms=use_synonyms,
         use_followup=use_followup,
         use_applies_to=use_applies_to,
@@ -121,8 +123,9 @@ def run_retrieval_trace(
     )
     where_filter = ret_res["where_filter"]
     candidates = ret_res["candidates"]
-
-    kept, pruned, injected = graph_pruner.prune_chunks(candidates, reg_upper)
+    kept = ret_res["final_chunks"]
+    pruned = ret_res["pruned_records"]
+    injected = ret_res["injected_circulars"]
 
     # Mirror TwoGateRAG section deduplication
     seen_secs = set()
@@ -170,6 +173,11 @@ def run_retrieval_trace(
         ],
         "pruned_clauses": pruned,
         "injected_circulars": [ov.get("id") for ov in injected],
+        "reranker_model": ret_res["reranker_model"],
+        "reranked_order": ret_res["reranked_order"],
+        "rerank_ms": ret_res["rerank_ms"],
+        "abstention_signals": ret_res["abstention_signals"],
+        "abstained": ret_res["abstained"],
         "final_order": final_order,
         "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
     }
@@ -249,6 +257,7 @@ def _evaluate_item(
     collection_name: Optional[str] = None,
     exclude_timetable: bool = True,
     mode: Optional[str] = None,
+    reranker_model: Optional[str] = None,
     use_synonyms: bool = True,
     use_followup: bool = True,
     use_applies_to: bool = True,
@@ -264,10 +273,11 @@ def _evaluate_item(
         question=item["question"],
         regulation=reg,
         history=history,
-        n_candidates=settings.TOP_K_RETRIEVAL,
+        n_candidates=max(4, settings.TOP_K_RETRIEVAL),
         collection_name=collection_name,
         exclude_timetable=exclude_timetable,
         mode=mode,
+        reranker_model=reranker_model,
         use_synonyms=use_synonyms,
         use_followup=use_followup,
         use_applies_to=use_applies_to,
@@ -283,6 +293,7 @@ def _evaluate_item(
             collection_name=collection_name,
             exclude_timetable=exclude_timetable,
             mode=mode,
+            reranker_model=reranker_model,
             use_synonyms=use_synonyms,
             use_followup=use_followup,
             use_applies_to=use_applies_to,
@@ -342,6 +353,7 @@ def _evaluate_item(
 
     r1 = 1.0 if (ranked_chunks[:1] and _chunk_matches_gold(ranked_chunks[0], item, threshold)) else 0.0
     hit3 = 1.0 if any(_chunk_matches_gold(c, item, threshold) for c in ranked_chunks[:3]) else 0.0
+    hit4 = 1.0 if any(_chunk_matches_gold(c, item, threshold) for c in ranked_chunks[:4]) else 0.0
     hit5 = 1.0 if any(_chunk_matches_gold(c, item, threshold) for c in ranked_chunks[:5]) else 0.0
     cov5 = hit5
     ndcg1 = r1
@@ -374,6 +386,7 @@ def _evaluate_item(
         "retrieved_ids": ranked_ids[:5],
         "r1": r1,
         "hit3": hit3,
+        "hit4": hit4,
         "hit5": hit5,
         "mrr": mrr,
         "ndcg1": ndcg1,
@@ -389,12 +402,12 @@ def _evaluate_item(
 def _aggregate(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Compute mean + 95% bootstrap CI for all Part 11 retrieval metrics."""
     metrics = {}
-    for key in ("r1", "hit3", "hit5", "mrr", "ndcg1", "cov5", "leak", "sup_cited"):
+    for key in ("r1", "hit3", "hit4", "hit5", "mrr", "ndcg1", "cov5", "leak", "sup_cited"):
         m, lo, hi = _bootstrap_ci([r[key] for r in rows])
         metrics[key] = {
-            "mean": round(m * 100 if key in {"r1", "hit3", "hit5", "cov5", "leak", "sup_cited"} else m, 2 if key in {"mrr", "ndcg1"} else 1),
-            "ci_low": round(lo * 100 if key in {"r1", "hit3", "hit5", "cov5", "leak", "sup_cited"} else lo, 2 if key in {"mrr", "ndcg1"} else 1),
-            "ci_high": round(hi * 100 if key in {"r1", "hit3", "hit5", "cov5", "leak", "sup_cited"} else hi, 2 if key in {"mrr", "ndcg1"} else 1),
+            "mean": round(m * 100 if key in {"r1", "hit3", "hit4", "hit5", "cov5", "leak", "sup_cited"} else m, 2 if key in {"mrr", "ndcg1"} else 1),
+            "ci_low": round(lo * 100 if key in {"r1", "hit3", "hit4", "hit5", "cov5", "leak", "sup_cited"} else lo, 2 if key in {"mrr", "ndcg1"} else 1),
+            "ci_high": round(hi * 100 if key in {"r1", "hit3", "hit4", "hit5", "cov5", "leak", "sup_cited"} else hi, 2 if key in {"mrr", "ndcg1"} else 1),
         }
     return {"n": len(rows), "metrics": metrics}
 
@@ -408,6 +421,7 @@ def run_evaluation(
     collection_name: Optional[str] = None,
     exclude_timetable: bool = True,
     mode: Optional[str] = None,
+    reranker_model: Optional[str] = None,
     use_synonyms: bool = True,
     use_followup: bool = True,
     use_applies_to: bool = True,
@@ -448,6 +462,7 @@ def run_evaluation(
             collection_name=collection_name,
             exclude_timetable=exclude_timetable,
             mode=mode,
+            reranker_model=reranker_model,
             use_synonyms=use_synonyms,
             use_followup=use_followup,
             use_applies_to=use_applies_to,
@@ -478,6 +493,7 @@ def run_evaluation(
                 collection_name=collection_name,
                 exclude_timetable=exclude_timetable,
                 mode=mode,
+                reranker_model=reranker_model,
                 use_synonyms=use_synonyms,
                 use_followup=use_followup,
                 use_applies_to=use_applies_to,
