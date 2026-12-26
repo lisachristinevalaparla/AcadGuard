@@ -77,6 +77,7 @@ class CitationItem(BaseModel):
     regulation: str = ""
     doc_type: str = "regulation"
     score: float = 0.0
+    display_label: str = ""
 
 
 class Gate1Audit(BaseModel):
@@ -98,15 +99,22 @@ class Gate2Audit(BaseModel):
 
 
 class LatencyBreakdown(BaseModel):
-    """Per-stage timing breakdown in milliseconds."""
+    """Per-stage timing breakdown in milliseconds and token/call counts."""
 
+    routing: float = 0.0
+    rewrite: float = 0.0
     embed_query: float = 0.0
     chroma_search: float = 0.0
+    bm25: float = 0.0
     gate2_prune: float = 0.0
     rerank: float = 0.0
     prompt_build: float = 0.0
+    prompt_tokens: int = 0
+    llm_load: float = 0.0
     llm_first_token: float = 0.0
     llm_total: float = 0.0
+    output_tokens: int = 0
+    llm_calls: int = 0
 
 
 class TwoGateAuditLog(BaseModel):
@@ -131,7 +139,10 @@ class ChatQueryResponse(BaseModel):
     available_regulations: List[str] = Field(default_factory=list)
     citations: List[CitationItem] = Field(default_factory=list)
     actions: List[Dict[str, Any]] = Field(default_factory=list)
-    audit_log: TwoGateAuditLog
+    follow_ups: List[str] = Field(default_factory=list)
+    faq_badge: Optional[str] = None
+    faq_id: Optional[str] = None
+    audit_log: Optional[TwoGateAuditLog] = None
 
 
 class DocumentUploadMeta(BaseModel):
@@ -258,3 +269,46 @@ class StaffQueryResponse(BaseModel):
     single_response: Optional[ChatQueryResponse] = None
     compare_results: List[CompareItem] = Field(default_factory=list)
     resolved_student: Optional[dict] = None
+
+
+class FaqSourceClause(BaseModel):
+    """Real PDF source reference for a Verified FAQ entry."""
+
+    doc: str
+    page: int = Field(..., ge=1)
+    clause_id: Optional[str] = None
+
+
+class FaqEntry(BaseModel):
+    """Verified FAQ entry stored in backend/data/verified_faq.json."""
+
+    id: str
+    regulation: str
+    question: str
+    alt_phrasings: List[str] = Field(default_factory=list)
+    answer: str
+    source_clauses: List[FaqSourceClause] = Field(default_factory=list)
+    status: str = "draft"
+    verified_by: Optional[str] = None
+    verified_on: Optional[str] = None
+    checks: Optional[Dict[str, Any]] = None
+
+
+class FaqCreateRequest(BaseModel):
+    """Admin request to create a new Verified FAQ entry."""
+
+    regulation: str = Field(..., min_length=2, max_length=16)
+    question: str = Field(..., min_length=5, max_length=500)
+    alt_phrasings: List[str] = Field(default_factory=list)
+    answer: str = Field(..., min_length=10, max_length=2000)
+    source_clauses: List[FaqSourceClause] = Field(..., min_length=1)
+
+
+class FaqUpdateRequest(BaseModel):
+    """Admin action to approve, edit, or reject a Verified FAQ entry."""
+
+    action: str = Field(..., pattern="^(approve|edit|reject)$")
+    question: Optional[str] = Field(default=None, min_length=5, max_length=500)
+    alt_phrasings: Optional[List[str]] = None
+    answer: Optional[str] = Field(default=None, min_length=10, max_length=2000)
+    source_clauses: Optional[List[FaqSourceClause]] = None

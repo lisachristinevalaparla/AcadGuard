@@ -1,0 +1,12 @@
+[
+  {"id": "AQ01", "gold_id": "G043", "regulation": "R23", "question": "exam pattern", "type": "generic", "expected_keywords": ["30", "70", "internal", "end"]},
+  {"id": "AQ02", "gold_id": "G043_FU", "regulation": "R23", "question": "and the marks allotment?", "parent_question": "exam pattern", "type": "follow-up", "expected_keywords": ["30", "70"]},
+  {"id": "AQ03", "gold_id": "G028", "regulation": "R20", "question": "exam pattern", "type": "generic", "expected_keywords": ["30", "70", "internal", "semester"]},
+  {"id": "AQ04", "gold_id": "G016", "regulation": "R19", "question": "exam pattern", "type": "generic", "expected_keywords": ["25", "75", "internal", "external"]},
+  {"id": "AQ05", "gold_id": "G001", "regulation": "R16", "question": "exam pattern", "type": "generic", "expected_keywords": ["30", "70", "internal", "end"]},
+  {"id": "AQ06", "gold_id": "G044", "regulation": "R23", "question": "attendance rule", "type": "generic", "expected_keywords": ["75", "attendance"]},
+  {"id": "AQ07", "gold_id": "G046", "regulation": "R23", "question": "What is the minimum attendance required for condonation?", "type": "specific", "expected_keywords": ["65", "75"]},
+  {"id": "AQ08", "gold_id": "G052", "regulation": "R23", "question": "Under R23, what is the CIE and SEE marks split for theory courses?", "type": "synonym", "expected_keywords": ["30", "70"]},
+  {"id": "AQ09", "gold_id": "G037", "regulation": "R20", "question": "Under R20, what is the CIE and SEE marks split for theory courses?", "type": "synonym", "expected_keywords": ["30", "70"]},
+  {"id": "AQ10", "gold_id": "G002", "regulation": "R16", "question": "What is the minimum attendance required to write R16 university exams?", "type": "specific", "expected_keywords": ["75"]}
+]

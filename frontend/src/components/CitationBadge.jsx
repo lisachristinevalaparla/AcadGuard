@@ -23,8 +23,7 @@ export default function CitationBadge({ citation }) {
         ) : (
           <FileText className="h-3.5 w-3.5" />
         )}
-        <span>{citation.section}</span>
-        <span className="text-[10px] opacity-75">p.{citation.page}</span>
+        <span>{citation.display_label || `${citation.section} · p.${citation.page}`}</span>
       </button>
 
       {open && (
@@ -32,7 +31,7 @@ export default function CitationBadge({ citation }) {
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-bold text-ink-primary">
-                {citation.section} ({citation.regulation})
+                {citation.display_label || `${citation.section} (${citation.regulation})`}
               </p>
               <p className="text-[11px] text-ink-muted">
                 {citation.doc} • Page {citation.page} • Match{" "}

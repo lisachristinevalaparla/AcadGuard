@@ -1,0 +1,1899 @@
+{
+  "four_queries": [
+    {
+      "live": {
+        "question": "exam pattern",
+        "first_content_ms": 15494.7,
+        "total_ms": 15814.5,
+        "answer": "Not found.",
+        "citations": [
+          {
+            "doc": "R23",
+            "section": "R23_P7",
+            "page": 7,
+            "snippet": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for ...",
+            "title": "R23 Regulation (R23)",
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "score": 0.8288
+          },
+          {
+            "doc": "R23",
+            "section": "R23_P9",
+            "page": 9,
+            "snippet": "us Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 marks by the concerned subject teacher based on the reports/submissions prepared in the class. And there shall be two midterm examinations in a semester for duratio...",
+            "title": "R23 Regulation (R23)",
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "score": 0.8095
+          }
+        ],
+        "audit_log": {
+          "gate1": {
+            "status": "LOCKED",
+            "regulation": "R23",
+            "filter": {
+              "$and": [
+                {
+                  "regulation": {
+                    "$eq": "R23"
+                  }
+                },
+                {
+                  "quarantined": {
+                    "$ne": true
+                  }
+                },
+                {
+                  "doc_type": {
+                    "$ne": "timetable"
+                  }
+                },
+                {
+                  "doc_type": {
+                    "$ne": "grace_marks"
+                  }
+                }
+              ]
+            },
+            "chunks_retrieved": 3
+          },
+          "gate2": {
+            "status": "NO_SUPERSESSIONS",
+            "blocked_clauses": [],
+            "injected_circulars": [],
+            "reason": []
+          },
+          "reranker_model": "none",
+          "reranked_order": [],
+          "abstained": false,
+          "llm_backend": "ollama:qwen2.5:0.5b",
+          "ollama_error": null,
+          "latency_ms": 14971.3,
+          "latency_breakdown_ms": {
+            "embed_query": 3647.39,
+            "chroma_search": 2222.49,
+            "gate2_prune": 8.88,
+            "rerank": 0.0,
+            "prompt_build": 2.65,
+            "llm_first_token": 7641.68,
+            "llm_total": 7898.23
+          }
+        }
+      },
+      "trace_final": {
+        "query": "exam pattern",
+        "normalized_query": "exam pattern distribution of marks internal end semester evaluation",
+        "followup_applied": false,
+        "expansions_fired": [
+          {
+            "trigger": "exam pattern",
+            "added": [
+              "distribution of marks",
+              "internal",
+              "end semester",
+              "evaluation"
+            ]
+          }
+        ],
+        "regulation": "R23",
+        "filter": {
+          "$and": [
+            {
+              "regulation": {
+                "$eq": "R23"
+              }
+            },
+            {
+              "quarantined": {
+                "$ne": true
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "timetable"
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "grace_marks"
+              }
+            }
+          ]
+        },
+        "clarification_triggered": false,
+        "top_candidates": [
+          {
+            "section_id": "R23_P7",
+            "doc_id": "R23",
+            "page": 7,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End-Examination. ii) For practical subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End- Examination. iii) If any course contains two different branch subjects, the syllabus shall be written in two parts with 3 units each (Part-A and Part-B) and external examination question paper shall be set with two parts each for 35 marks. iv) If any subject is having both theory and practical components,",
+            "score": 0.8288
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "us Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 marks by the concerned subject teacher based on the reports/submissions prepared in the class. And there shall be two midterm examinations in a semester for duration of 2 hours each for 15 marks with weightage of 80% to better mid marks and 20% for the other. The subjective paper shall contain 3 either or type questions of equal weightage of 5 marks. There shall be no objective paper in mid semester examination. The sum of day-to-day evaluation and the mid semester marks will be the final sessional marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 que",
+            "score": 0.8095
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "s \u2022 Viva voce: 20 marks. In a practical subject consisting of two parts (Eg: Basic Electrical &Electronics Engineering Lab), the end examination shall be conducted for 70 marks as a single laboratory in 3 hours. Mid semester examination shall be evaluated as above for 30 marks in each part and final mid semester marks shall be arrived by considering the average of marks obtained in two parts. e) For the subject having design and/or drawing, such as Engineering Drawing, the distribution of marks shall be 30 for mid semester evaluation and 70 for end examination. Assessment Method Marks Continuous Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 mark",
+            "score": 0.7579
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0.2) =20 b) End Examination Evaluation: End examination of theory subjects shall have the following pattern: i) There shall be 6 questions and all questions are compulsory. ii) Question I shall contain 10 compulsory short answer questions for a total of 20marks such that each question carries 2 marks. iii) There shall be 2 short answer questions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questi",
+            "score": 0.8058
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 questions, either/or type, of 14 marks each. There shall be no objective type questions in the end examination. However, the end examination pattern for other subjects related to design/drawing , multiple branches, etc is mentioned along with the syllabus. f) There shall be no external examination for mandatory courses with zero credits. However, attendance shall be considered while calculating aggregate attendance and student shall be declared to have passed the mandatory course only when he/she secures 40% or more in the internal examinations. In case, the student fails, a re- Assessment Method",
+            "score": 0.7834
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "ecures 40% or more in the internal examinations. In case, the student fails, a re- Assessment Method | Marks Continuous Internal Assessment | 30 Semester End Examination | 70 Total | 100",
+            "score": 0.7819
+          },
+          {
+            "section_id": "R23_SEC_9",
+            "doc_id": "R23",
+            "page": 6,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "9. Evaluation Process The performance of a student in each semester shall be evaluated subject wise with a maximum of 100 marks for theory and 100 marks for practical subject. Summer Internships shall be evaluated for 50 marks, Full Internship &Project work in final semester shall be evaluated for 200 marks, mandatory courses with no credits shall be evaluated for 30 mid semester marks. A student has to secure not less than 35% of marks in the end examination and a minimum of 40% of marks in the sum total of the mid semester and end examination marks taken together for the theory, practical, design, drawing subject or project etc. In case of a mandatory course, he/she should secure 40% of th",
+            "score": 0.776
+          },
+          {
+            "section_id": "R23_P7",
+            "doc_id": "R23",
+            "page": 7,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "examination shall be conducted for I, II units of syllabus with one either or type question from each unit and third either or type question from both the Assessment Method | Marks Continuous Internal Assessment | 30 Semester End Examination | 70 Total | 100",
+            "score": 0.7572
+          },
+          {
+            "section_id": "R23_SEC_10",
+            "doc_id": "R23",
+            "page": 10,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be evaluated for 30 marks by the concerned teacher based on the regularity/assignments/viva/mid semester test. The end examination similar to practical examination pattern shall be conducted by the concerned teacher and an expert in the subject nominated by the principal. iv) The Head of the Department shall identify a faculty member as coordinator for the course. A committee consisting of the Head of the Department, coordinator and a senior Faculty member nominated by the Head of the Department shall monitor the evaluation process. The marks/grades shall be assigned to the students by the above committee based on their performance. v) The student shall be given an option to choose eit",
+            "score": 0.7981
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "r questions for a total of 5 marks such that each question carries 1mark. iii) In each part, questions from 2 to 4, there shall be either/or type questions of 10 marks each. Student shall answer any one of them. iv) The questions from 2 to 4 shall be set by covering one unit of the syllabus for each question. Practical Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total Assessment Method | Marks Continuous Internal Assessment | 30 Semester End Examination | 70 Total | 100",
+            "score": 0.0156
+          }
+        ],
+        "pruned_clauses": [],
+        "injected_circulars": [],
+        "reranker_model": "none",
+        "reranked_order": [],
+        "rerank_ms": 0.0,
+        "abstention_signals": {
+          "top_rerank_score": 0.0,
+          "rerank_prob": 0.5,
+          "key_term_coverage": 0.875,
+          "combined_score": 0.6875
+        },
+        "abstained": false,
+        "final_order": [
+          {
+            "section_id": "R23_P7",
+            "doc_id": "R23",
+            "page": 7,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.8288,
+            "text": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End-Examination. ii) For practical subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End- Examination. iii) If any course contains two different branch subjects, the syllabus shall be written in two parts with 3 units each (Part-A and Part-B) and external examination question paper shall be set with two parts each for 35 marks. iv) If any subject is having both theory and practical components,",
+            "snippet": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total"
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.8095,
+            "text": "us Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 marks by the concerned subject teacher based on the reports/submissions prepared in the class. And there shall be two midterm examinations in a semester for duration of 2 hours each for 15 marks with weightage of 80% to better mid marks and 20% for the other. The subjective paper shall contain 3 either or type questions of equal weightage of 5 marks. There shall be no objective paper in mid semester examination. The sum of day-to-day evaluation and the mid semester marks will be the final sessional marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 que",
+            "snippet": "us Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 marks by the concerned subject teacher based on the reports/subm"
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.8058,
+            "text": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0.2) =20 b) End Examination Evaluation: End examination of theory subjects shall have the following pattern: i) There shall be 6 questions and all questions are compulsory. ii) Question I shall contain 10 compulsory short answer questions for a total of 20marks such that each question carries 2 marks. iii) There shall be 2 short answer questions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questi",
+            "snippet": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtai"
+          }
+        ],
+        "latency_ms": 10578.76
+      },
+      "trace_baseline": {
+        "query": "exam pattern",
+        "normalized_query": "exam pattern",
+        "followup_applied": false,
+        "expansions_fired": [],
+        "regulation": "R23",
+        "filter": {
+          "$and": [
+            {
+              "regulation": {
+                "$eq": "R23"
+              }
+            },
+            {
+              "quarantined": {
+                "$ne": true
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "timetable"
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "grace_marks"
+              }
+            }
+          ]
+        },
+        "clarification_triggered": false,
+        "top_candidates": [
+          {
+            "section_id": "R23_SEC_10",
+            "doc_id": "R23",
+            "page": 10,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be evaluated for 30 marks by the concerned teacher based on the regularity/assignments/viva/mid semester test. The end examination similar to practical examination pattern shall be conducted by the concerned teacher and an expert in the subject nominated by the principal. iv) The Head of the Department shall identify a faculty member as coordinator for the course. A committee consisting of the Head of the Department, coordinator and a senior Faculty member nominated by the Head of the Department shall monitor the evaluation process. The marks/grades shall be assigned to the students by the above committee based on their performance. v) The student shall be given an option to choose eit",
+            "score": 0.7853
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 questions, either/or type, of 14 marks each. There shall be no objective type questions in the end examination. However, the end examination pattern for other subjects related to design/drawing , multiple branches, etc is mentioned along with the syllabus. f) There shall be no external examination for mandatory courses with zero credits. However, attendance shall be considered while calculating aggregate attendance and student shall be declared to have passed the mandatory course only when he/she secures 40% or more in the internal examinations. In case, the student fails, a re- Assessment Method",
+            "score": 0.7742
+          },
+          {
+            "section_id": "R23_SEC_2",
+            "doc_id": "R23",
+            "page": 58,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "2. Santiram Kal, Basic Electronics- Devices, Circuits and IT Fundamentals, Prentice Hall, India, 2002. 3. R. T. Paynter, Introductory Electronic Devices & Circuits \u2013 Conventional Flow Version, Pearson Education,2009. End examination pattern: i) Question paper shall be in two parts viz., Part A and Part B with equal weightage of 35 marks each. ii) In each part, question 1 shall contain 5 compulsory short answer questions for a total of 5 marks such that each question carries 1 mark. iii) In each part, questions from 2 to 4, there shall be either/or type questions of 10 marks each. Student shall answer any one of them. iv) The questions from 2 to 4 shall be set by covering one unit of the syll",
+            "score": 0.7654
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0.2) =20 b) End Examination Evaluation: End examination of theory subjects shall have the following pattern: i) There shall be 6 questions and all questions are compulsory. ii) Question I shall contain 10 compulsory short answer questions for a total of 20marks such that each question carries 2 marks. iii) There shall be 2 short answer questions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questi",
+            "score": 0.7555
+          },
+          {
+            "section_id": "R23_SEC_4",
+            "doc_id": "R23",
+            "page": 21,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "4. Course Pattern i) The entire course of study is three academic years on semester pattern. ii) A student eligible to appear for the end examination in a subject but absent at it or has failed in the end examination may appear for that subject at the next supplementary examination offered. iii) When a student is detained due to lack of credits/shortage of attendance the student may be re-admitted when the semester is offered after fulfilment of academic regulations, the student shall be in the academic regulations into which he/she is readmitted.",
+            "score": 0.7538
+          },
+          {
+            "section_id": "R23_P7",
+            "doc_id": "R23",
+            "page": 7,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "examination shall be conducted for I, II units of syllabus with one either or type question from each unit and third either or type question from both the Assessment Method | Marks Continuous Internal Assessment | 30 Semester End Examination | 70 Total | 100",
+            "score": 0.7355
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "us Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 marks by the concerned subject teacher based on the reports/submissions prepared in the class. And there shall be two midterm examinations in a semester for duration of 2 hours each for 15 marks with weightage of 80% to better mid marks and 20% for the other. The subjective paper shall contain 3 either or type questions of equal weightage of 5 marks. There shall be no objective paper in mid semester examination. The sum of day-to-day evaluation and the mid semester marks will be the final sessional marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 que",
+            "score": 0.7277
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "stions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questions of 10 marks each. Student shall answer any one of them. iv) The questions from 2 to 6 shall be set by covering one unit of the syllabus for each question. End examination of theory subjects consisting of two parts of different subjects, for Example: Basic Electrical &Electronics Engineering shall have the following pattern: i) Question paper shall be in two parts viz., Part A and Part B with equal weightage of 35 marks each. ii) In each part, question 1 shall contain 5 compulsory short answer questions for a total of 5 marks such that each question carries 1mark. iii) In each part, questio",
+            "score": 0.726
+          },
+          {
+            "section_id": "R23_P7",
+            "doc_id": "R23",
+            "page": 7,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End-Examination. ii) For practical subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End- Examination. iii) If any course contains two different branch subjects, the syllabus shall be written in two parts with 3 units each (Part-A and Part-B) and external examination question paper shall be set with two parts each for 35 marks. iv) If any subject is having both theory and practical components,",
+            "score": 0.7258
+          },
+          {
+            "section_id": "R23_SEC_2020",
+            "doc_id": "R23",
+            "page": 11,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "the university examination schedule. In case of delay in results, the university will re-issue the marks sheet for such students.",
+            "score": 0.7236
+          }
+        ],
+        "pruned_clauses": [],
+        "injected_circulars": [],
+        "reranker_model": "none",
+        "reranked_order": [],
+        "rerank_ms": 0.0,
+        "abstention_signals": {
+          "top_rerank_score": 0.0,
+          "rerank_prob": 0.5,
+          "key_term_coverage": 0.5,
+          "combined_score": 0.5
+        },
+        "abstained": false,
+        "final_order": [
+          {
+            "section_id": "R23_SEC_10",
+            "doc_id": "R23",
+            "page": 10,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7853,
+            "text": "shall be evaluated for 30 marks by the concerned teacher based on the regularity/assignments/viva/mid semester test. The end examination similar to practical examination pattern shall be conducted by the concerned teacher and an expert in the subject nominated by the principal. iv) The Head of the Department shall identify a faculty member as coordinator for the course. A committee consisting of the Head of the Department, coordinator and a senior Faculty member nominated by the Head of the Department shall monitor the evaluation process. The marks/grades shall be assigned to the students by the above committee based on their performance. v) The student shall be given an option to choose eit",
+            "snippet": "shall be evaluated for 30 marks by the concerned teacher based on the regularity/assignments/viva/mid semester test. The end examination similar to practical ex"
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7742,
+            "text": "marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 questions, either/or type, of 14 marks each. There shall be no objective type questions in the end examination. However, the end examination pattern for other subjects related to design/drawing , multiple branches, etc is mentioned along with the syllabus. f) There shall be no external examination for mandatory courses with zero credits. However, attendance shall be considered while calculating aggregate attendance and student shall be declared to have passed the mandatory course only when he/she secures 40% or more in the internal examinations. In case, the student fails, a re- Assessment Method",
+            "snippet": "marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 questions, either/or type, of 14 marks each. There shall be no "
+          },
+          {
+            "section_id": "R23_SEC_2",
+            "doc_id": "R23",
+            "page": 58,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7654,
+            "text": "2. Santiram Kal, Basic Electronics- Devices, Circuits and IT Fundamentals, Prentice Hall, India, 2002. 3. R. T. Paynter, Introductory Electronic Devices & Circuits \u2013 Conventional Flow Version, Pearson Education,2009. End examination pattern: i) Question paper shall be in two parts viz., Part A and Part B with equal weightage of 35 marks each. ii) In each part, question 1 shall contain 5 compulsory short answer questions for a total of 5 marks such that each question carries 1 mark. iii) In each part, questions from 2 to 4, there shall be either/or type questions of 10 marks each. Student shall answer any one of them. iv) The questions from 2 to 4 shall be set by covering one unit of the syll",
+            "snippet": "2. Santiram Kal, Basic Electronics- Devices, Circuits and IT Fundamentals, Prentice Hall, India, 2002. 3. R. T. Paynter, Introductory Electronic Devices & Circu"
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7555,
+            "text": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0.2) =20 b) End Examination Evaluation: End examination of theory subjects shall have the following pattern: i) There shall be 6 questions and all questions are compulsory. ii) Question I shall contain 10 compulsory short answer questions for a total of 20marks such that each question carries 2 marks. iii) There shall be 2 short answer questions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questi",
+            "snippet": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtai"
+          }
+        ],
+        "latency_ms": 256.71
+      }
+    },
+    {
+      "live": {
+        "question": "and the marks allotment",
+        "first_content_ms": 6357.5,
+        "total_ms": 6619.8,
+        "answer": "not found",
+        "citations": [
+          {
+            "doc": "R23",
+            "section": "R23_P7",
+            "page": 7,
+            "snippet": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for ...",
+            "title": "R23 Regulation (R23)",
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "score": 0.8069
+          },
+          {
+            "doc": "R23",
+            "section": "R23_P9",
+            "page": 9,
+            "snippet": "us Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 marks by the concerned subject teacher based on the reports/submissions prepared in the class. And there shall be two midterm examinations in a semester for duratio...",
+            "title": "R23 Regulation (R23)",
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "score": 0.7893
+          },
+          {
+            "doc": "R23",
+            "section": "R23_P8",
+            "page": 8,
+            "snippet": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0....",
+            "title": "R23 Regulation (R23)",
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "score": 0.7905
+          }
+        ],
+        "audit_log": {
+          "gate1": {
+            "status": "LOCKED",
+            "regulation": "R23",
+            "filter": {
+              "$and": [
+                {
+                  "regulation": {
+                    "$eq": "R23"
+                  }
+                },
+                {
+                  "quarantined": {
+                    "$ne": true
+                  }
+                },
+                {
+                  "doc_type": {
+                    "$ne": "timetable"
+                  }
+                },
+                {
+                  "doc_type": {
+                    "$ne": "grace_marks"
+                  }
+                }
+              ]
+            },
+            "chunks_retrieved": 3
+          },
+          "gate2": {
+            "status": "NO_SUPERSESSIONS",
+            "blocked_clauses": [],
+            "injected_circulars": [],
+            "reason": []
+          },
+          "reranker_model": "none",
+          "reranked_order": [],
+          "abstained": false,
+          "llm_backend": "ollama:qwen2.5:0.5b",
+          "ollama_error": null,
+          "latency_ms": 5511.66,
+          "latency_breakdown_ms": {
+            "embed_query": 285.31,
+            "chroma_search": 220.93,
+            "gate2_prune": 6.71,
+            "rerank": 0.0,
+            "prompt_build": 0.31,
+            "llm_first_token": 4747.89,
+            "llm_total": 4937.86
+          }
+        }
+      },
+      "trace_final": {
+        "query": "and the marks allotment",
+        "normalized_query": "exam pattern and the marks allotment distribution of marks internal end semester evaluation",
+        "followup_applied": true,
+        "expansions_fired": [
+          {
+            "trigger": "exam pattern",
+            "added": [
+              "distribution of marks",
+              "internal",
+              "end semester",
+              "evaluation"
+            ]
+          }
+        ],
+        "regulation": "R23",
+        "filter": {
+          "$and": [
+            {
+              "regulation": {
+                "$eq": "R23"
+              }
+            },
+            {
+              "quarantined": {
+                "$ne": true
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "timetable"
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "grace_marks"
+              }
+            }
+          ]
+        },
+        "clarification_triggered": false,
+        "top_candidates": [
+          {
+            "section_id": "R23_P7",
+            "doc_id": "R23",
+            "page": 7,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End-Examination. ii) For practical subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End- Examination. iii) If any course contains two different branch subjects, the syllabus shall be written in two parts with 3 units each (Part-A and Part-B) and external examination question paper shall be set with two parts each for 35 marks. iv) If any subject is having both theory and practical components,",
+            "score": 0.8069
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "us Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 marks by the concerned subject teacher based on the reports/submissions prepared in the class. And there shall be two midterm examinations in a semester for duration of 2 hours each for 15 marks with weightage of 80% to better mid marks and 20% for the other. The subjective paper shall contain 3 either or type questions of equal weightage of 5 marks. There shall be no objective paper in mid semester examination. The sum of day-to-day evaluation and the mid semester marks will be the final sessional marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 que",
+            "score": 0.7893
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0.2) =20 b) End Examination Evaluation: End examination of theory subjects shall have the following pattern: i) There shall be 6 questions and all questions are compulsory. ii) Question I shall contain 10 compulsory short answer questions for a total of 20marks such that each question carries 2 marks. iii) There shall be 2 short answer questions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questi",
+            "score": 0.7905
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "s \u2022 Viva voce: 20 marks. In a practical subject consisting of two parts (Eg: Basic Electrical &Electronics Engineering Lab), the end examination shall be conducted for 70 marks as a single laboratory in 3 hours. Mid semester examination shall be evaluated as above for 30 marks in each part and final mid semester marks shall be arrived by considering the average of marks obtained in two parts. e) For the subject having design and/or drawing, such as Engineering Drawing, the distribution of marks shall be 30 for mid semester evaluation and 70 for end examination. Assessment Method Marks Continuous Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 mark",
+            "score": 0.7504
+          },
+          {
+            "section_id": "R23_SEC_9",
+            "doc_id": "R23",
+            "page": 6,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "9. Evaluation Process The performance of a student in each semester shall be evaluated subject wise with a maximum of 100 marks for theory and 100 marks for practical subject. Summer Internships shall be evaluated for 50 marks, Full Internship &Project work in final semester shall be evaluated for 200 marks, mandatory courses with no credits shall be evaluated for 30 mid semester marks. A student has to secure not less than 35% of marks in the end examination and a minimum of 40% of marks in the sum total of the mid semester and end examination marks taken together for the theory, practical, design, drawing subject or project etc. In case of a mandatory course, he/she should secure 40% of th",
+            "score": 0.7685
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 questions, either/or type, of 14 marks each. There shall be no objective type questions in the end examination. However, the end examination pattern for other subjects related to design/drawing , multiple branches, etc is mentioned along with the syllabus. f) There shall be no external examination for mandatory courses with zero credits. However, attendance shall be considered while calculating aggregate attendance and student shall be declared to have passed the mandatory course only when he/she secures 40% or more in the internal examinations. In case, the student fails, a re- Assessment Method",
+            "score": 0.7709
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "ecures 40% or more in the internal examinations. In case, the student fails, a re- Assessment Method | Marks Continuous Internal Assessment | 30 Semester End Examination | 70 Total | 100",
+            "score": 0.7693
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "r questions for a total of 5 marks such that each question carries 1mark. iii) In each part, questions from 2 to 4, there shall be either/or type questions of 10 marks each. Student shall answer any one of them. iv) The questions from 2 to 4 shall be set by covering one unit of the syllabus for each question. Practical Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total Assessment Method | Marks Continuous Internal Assessment | 30 Semester End Examination | 70 Total | 100",
+            "score": 0.744
+          },
+          {
+            "section_id": "R23_SEC_10",
+            "doc_id": "R23",
+            "page": 10,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be evaluated for 30 marks by the concerned teacher based on the regularity/assignments/viva/mid semester test. The end examination similar to practical examination pattern shall be conducted by the concerned teacher and an expert in the subject nominated by the principal. iv) The Head of the Department shall identify a faculty member as coordinator for the course. A committee consisting of the Head of the Department, coordinator and a senior Faculty member nominated by the Head of the Department shall monitor the evaluation process. The marks/grades shall be assigned to the students by the above committee based on their performance. v) The student shall be given an option to choose eit",
+            "score": 0.7839
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations b) For practical courses, there shall be a continuous evaluation during the semester for 30 sessional marks and end examination shall be for 70 marks. c) Day-to-day work in the laboratory shall be evaluated for 15 marks by the concerned laboratory teacher based on the record/viva and 15 marks for the internal test. d) The end examination shall be evaluated for 70 marks, conducted by the concerned laboratory teacher and a senior expert in the subject from the same department. \u2022 Procedure: 20 marks \u2022 Experimental work & Results: 30 marks \u2022 Viva voce: 20 marks. In a practical subject consisting of two parts (Eg: Basic Electrical &Elect",
+            "score": 0.0156
+          }
+        ],
+        "pruned_clauses": [],
+        "injected_circulars": [],
+        "reranker_model": "none",
+        "reranked_order": [],
+        "rerank_ms": 0.0,
+        "abstention_signals": {
+          "top_rerank_score": 0.0,
+          "rerank_prob": 0.5,
+          "key_term_coverage": 0.7778,
+          "combined_score": 0.6389
+        },
+        "abstained": false,
+        "final_order": [
+          {
+            "section_id": "R23_P7",
+            "doc_id": "R23",
+            "page": 7,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.8069,
+            "text": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End-Examination. ii) For practical subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End- Examination. iii) If any course contains two different branch subjects, the syllabus shall be written in two parts with 3 units each (Part-A and Part-B) and external examination question paper shall be set with two parts each for 35 marks. iv) If any subject is having both theory and practical components,",
+            "snippet": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations Theory Courses Assessment Method Marks Continuous Internal Assessment Semester End Examination Total"
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7893,
+            "text": "us Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 marks by the concerned subject teacher based on the reports/submissions prepared in the class. And there shall be two midterm examinations in a semester for duration of 2 hours each for 15 marks with weightage of 80% to better mid marks and 20% for the other. The subjective paper shall contain 3 either or type questions of equal weightage of 5 marks. There shall be no objective paper in mid semester examination. The sum of day-to-day evaluation and the mid semester marks will be the final sessional marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 que",
+            "snippet": "us Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 marks by the concerned subject teacher based on the reports/subm"
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7905,
+            "text": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0.2) =20 b) End Examination Evaluation: End examination of theory subjects shall have the following pattern: i) There shall be 6 questions and all questions are compulsory. ii) Question I shall contain 10 compulsory short answer questions for a total of 20marks such that each question carries 2 marks. iii) There shall be 2 short answer questions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questi",
+            "snippet": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtai"
+          }
+        ],
+        "latency_ms": 610.06
+      },
+      "trace_baseline": {
+        "query": "and the marks allotment",
+        "normalized_query": "and the marks allotment",
+        "followup_applied": false,
+        "expansions_fired": [],
+        "regulation": "R23",
+        "filter": {
+          "$and": [
+            {
+              "regulation": {
+                "$eq": "R23"
+              }
+            },
+            {
+              "quarantined": {
+                "$ne": true
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "timetable"
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "grace_marks"
+              }
+            }
+          ]
+        },
+        "clarification_triggered": false,
+        "top_candidates": [
+          {
+            "section_id": "R23_SEC_9",
+            "doc_id": "R23",
+            "page": 6,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "esign, drawing subject or project etc. In case of a mandatory course, he/she should secure 40% of the total marks.",
+            "score": 0.6543
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0.2) =20 b) End Examination Evaluation: End examination of theory subjects shall have the following pattern: i) There shall be 6 questions and all questions are compulsory. ii) Question I shall contain 10 compulsory short answer questions for a total of 20marks such that each question carries 2 marks. iii) There shall be 2 short answer questions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questi",
+            "score": 0.641
+          },
+          {
+            "section_id": "R23_SEC_2020",
+            "doc_id": "R23",
+            "page": 11,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "the university examination schedule. In case of delay in results, the university will re-issue the marks sheet for such students.",
+            "score": 0.6354
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "s \u2022 Viva voce: 20 marks. In a practical subject consisting of two parts (Eg: Basic Electrical &Electronics Engineering Lab), the end examination shall be conducted for 70 marks as a single laboratory in 3 hours. Mid semester examination shall be evaluated as above for 30 marks in each part and final mid semester marks shall be arrived by considering the average of marks obtained in two parts. e) For the subject having design and/or drawing, such as Engineering Drawing, the distribution of marks shall be 30 for mid semester evaluation and 70 for end examination. Assessment Method Marks Continuous Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 mark",
+            "score": 0.6333
+          },
+          {
+            "section_id": "R23_SEC_5",
+            "doc_id": "R23",
+            "page": 44,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "5. Determination of percentage of Iron in Cement sample by colorimetry",
+            "score": 0.6172
+          },
+          {
+            "section_id": "R23_SEC_10",
+            "doc_id": "R23",
+            "page": 10,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be evaluated for 30 marks by the concerned teacher based on the regularity/assignments/viva/mid semester test. The end examination similar to practical examination pattern shall be conducted by the concerned teacher and an expert in the subject nominated by the principal. iv) The Head of the Department shall identify a faculty member as coordinator for the course. A committee consisting of the Head of the Department, coordinator and a senior Faculty member nominated by the Head of the Department shall monitor the evaluation process. The marks/grades shall be assigned to the students by the above committee based on their performance. v) The student shall be given an option to choose eit",
+            "score": 0.6168
+          },
+          {
+            "section_id": "R23_SEC_10",
+            "doc_id": "R23",
+            "page": 10,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "quivalent marks/grades. vi) The recommended courses offered by external agencies, conversions and appropriate grades/marks are to be approved by the University at the beginning of the semester. The principal of the respective college shall forward such proposals to the University for approval. vii) If a student prefers to take a certificate course offered by external agency, the department shall mark attendance of the student for the remaining courses in that semester excluding the skill course in all the calculations of mandatory attendance requirements upon producing a valid certificate as approved by the University.",
+            "score": 0.61
+          },
+          {
+            "section_id": "R23_SEC_19",
+            "doc_id": "R23",
+            "page": 16,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "19. Grading: As a measure of the student\u2019s performance, a 10-point Absolute Grading System using the following Letter Grades and corresponding percentage of marks shall be followed: After each course is evaluated for 100 marks, the marks obtained in each course will be converted to a corresponding letter grade as given below, depending on the range in which the marks obtained by the student fall. Structure of Grading of Academic Performance Range in which the marks in the subject fall Grade Grade points Assigned 90 & above S (Superior) 80 - 89 A (Excellent) 70 - 79 B (Very Good) 60 - 69 C (Good) 50 - 59 D (Average) 40 - 49 E (Pass) < 40 F (Fail) Absent Ab (Absent) Range in which the marks in",
+            "score": 0.604
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "stions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questions of 10 marks each. Student shall answer any one of them. iv) The questions from 2 to 6 shall be set by covering one unit of the syllabus for each question. End examination of theory subjects consisting of two parts of different subjects, for Example: Basic Electrical &Electronics Engineering shall have the following pattern: i) Question paper shall be in two parts viz., Part A and Part B with equal weightage of 35 marks each. ii) In each part, question 1 shall contain 5 compulsory short answer questions for a total of 5 marks such that each question carries 1mark. iii) In each part, questio",
+            "score": 0.602
+          },
+          {
+            "section_id": "R23_P7",
+            "doc_id": "R23",
+            "page": 7,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "marks. Any fraction shall be rounded off to the next higher mark. \u2022 The objective paper shall be conducted by the respective institution on the day of subjective paper test. \u2022 Assignments shall be in the form of problems, mini projects, design problems, slip tests, quizzes etc., depending on the course content. It should be continuous assessment throughout the semester and the average marks shall be considered. iii) If the student is absent for the mid semester examination, no re-exam shall be conducted and mid semester marks for that examination shall be considered as zero. iv) First midterm examination shall be conducted for I, II units of syllabus with one either or type question from ea",
+            "score": 0.6016
+          }
+        ],
+        "pruned_clauses": [],
+        "injected_circulars": [],
+        "reranker_model": "none",
+        "reranked_order": [],
+        "rerank_ms": 0.0,
+        "abstention_signals": {
+          "top_rerank_score": 0.0,
+          "rerank_prob": 0.5,
+          "key_term_coverage": 0.5,
+          "combined_score": 0.5
+        },
+        "abstained": false,
+        "final_order": [
+          {
+            "section_id": "R23_SEC_9",
+            "doc_id": "R23",
+            "page": 6,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.6543,
+            "text": "esign, drawing subject or project etc. In case of a mandatory course, he/she should secure 40% of the total marks.",
+            "snippet": "esign, drawing subject or project etc. In case of a mandatory course, he/she should secure 40% of the total marks."
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.641,
+            "text": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0.2) =20 b) End Examination Evaluation: End examination of theory subjects shall have the following pattern: i) There shall be 6 questions and all questions are compulsory. ii) Question I shall contain 10 compulsory short answer questions for a total of 20marks such that each question carries 2 marks. iii) There shall be 2 short answer questions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questi",
+            "snippet": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtai"
+          },
+          {
+            "section_id": "R23_SEC_2020",
+            "doc_id": "R23",
+            "page": 11,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.6354,
+            "text": "the university examination schedule. In case of delay in results, the university will re-issue the marks sheet for such students.",
+            "snippet": "the university examination schedule. In case of delay in results, the university will re-issue the marks sheet for such students."
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.6333,
+            "text": "s \u2022 Viva voce: 20 marks. In a practical subject consisting of two parts (Eg: Basic Electrical &Electronics Engineering Lab), the end examination shall be conducted for 70 marks as a single laboratory in 3 hours. Mid semester examination shall be evaluated as above for 30 marks in each part and final mid semester marks shall be arrived by considering the average of marks obtained in two parts. e) For the subject having design and/or drawing, such as Engineering Drawing, the distribution of marks shall be 30 for mid semester evaluation and 70 for end examination. Assessment Method Marks Continuous Internal Assessment Semester End Examination Total Day-to-day work shall be evaluated for 15 mark",
+            "snippet": "s \u2022 Viva voce: 20 marks. In a practical subject consisting of two parts (Eg: Basic Electrical &Electronics Engineering Lab), the end examination shall be conduc"
+          }
+        ],
+        "latency_ms": 297.09
+      }
+    },
+    {
+      "live": {
+        "question": "on-duty credit for NSS or hackathons",
+        "first_content_ms": 9918.3,
+        "total_ms": 10150.0,
+        "answer": "not found",
+        "citations": [
+          {
+            "doc": "R23",
+            "section": "R23_SEC_8",
+            "page": 5,
+            "snippet": "issued by AICTE. v. Health/wellness/yoga/sports and NSS /NCC /Scouts & Guides / Community service activities are made mandatory as credit courses for all the undergraduate students. vi. Courses like Environmental Sciences, Indian Constitution, Technical Paper ...",
+            "title": "R23 Regulation (R23)",
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "score": 0.7398
+          },
+          {
+            "doc": "R23",
+            "section": "R23_P23",
+            "page": 23,
+            "snippet": "ring Science | Electrical & Electronics Engineering Workshop | 0 | 0 | 3 | 1.5 9 | Engineering Science | Computer Programming Lab | 0 | 0 | 3 | 1.5 10 | BS&H | NSS/NCC/Scouts & Guides/Community Service | - | - | 1 | 0.5 Total | | | 13 | 00 | 15 | 20.5",
+            "title": "R23 Regulation (R23)",
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "score": 0.6681
+          },
+          {
+            "doc": "R23",
+            "section": "R23_P26",
+            "page": 26,
+            "snippet": "nity Service Internship | | - | - | - | 2 Total | | | 14 | 1 | 10 | 22 S.No. | Category | Title | L | T | P | Credits 1 | Professional Core | | 3 | 0 | 0 | 3 2 | Professional Core | | 3 | 0 | 0 | 3 3 | Professional Core | | 3 | 0 | 0 | 3 4 | Professional Elect...",
+            "title": "R23 Regulation (R23)",
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "score": 0.7015
+          }
+        ],
+        "audit_log": {
+          "gate1": {
+            "status": "LOCKED",
+            "regulation": "R23",
+            "filter": {
+              "$and": [
+                {
+                  "regulation": {
+                    "$eq": "R23"
+                  }
+                },
+                {
+                  "quarantined": {
+                    "$ne": true
+                  }
+                },
+                {
+                  "doc_type": {
+                    "$ne": "timetable"
+                  }
+                },
+                {
+                  "doc_type": {
+                    "$ne": "grace_marks"
+                  }
+                }
+              ]
+            },
+            "chunks_retrieved": 3
+          },
+          "gate2": {
+            "status": "NO_SUPERSESSIONS",
+            "blocked_clauses": [],
+            "injected_circulars": [],
+            "reason": []
+          },
+          "reranker_model": "none",
+          "reranked_order": [],
+          "abstained": false,
+          "llm_backend": "ollama:qwen2.5:0.5b",
+          "ollama_error": null,
+          "latency_ms": 8892.61,
+          "latency_breakdown_ms": {
+            "embed_query": 192.96,
+            "chroma_search": 416.67,
+            "gate2_prune": 3.76,
+            "rerank": 0.0,
+            "prompt_build": 0.39,
+            "llm_first_token": 8056.17,
+            "llm_total": 8236.05
+          }
+        }
+      },
+      "trace_final": {
+        "query": "on-duty credit for NSS or hackathons",
+        "normalized_query": "on-duty credit for NSS or hackathons NCC attendance",
+        "followup_applied": false,
+        "expansions_fired": [
+          {
+            "trigger": "on-duty",
+            "added": [
+              "NCC",
+              "attendance"
+            ]
+          }
+        ],
+        "regulation": "R23",
+        "filter": {
+          "$and": [
+            {
+              "regulation": {
+                "$eq": "R23"
+              }
+            },
+            {
+              "quarantined": {
+                "$ne": true
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "timetable"
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "grace_marks"
+              }
+            }
+          ]
+        },
+        "clarification_triggered": false,
+        "top_candidates": [
+          {
+            "section_id": "R23_SEC_8",
+            "doc_id": "R23",
+            "page": 5,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "issued by AICTE. v. Health/wellness/yoga/sports and NSS /NCC /Scouts & Guides / Community service activities are made mandatory as credit courses for all the undergraduate students. vi. Courses like Environmental Sciences, Indian Constitution, Technical Paper Writing & IPR are offered as non-credit mandatory courses for all the undergraduate students. vii. Design Thinking for Innovation & Tinkering Labs are made mandatory as credit courses for all the undergraduate students. viii. Increased flexibility for students through an increase in the elective component of the curriculum, with 05 Professional Elective courses and 04 Open Elective courses. S.No. | Broad Course Classification | Course C",
+            "score": 0.7398
+          },
+          {
+            "section_id": "R23_P23",
+            "doc_id": "R23",
+            "page": 23,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "ring Science | Electrical & Electronics Engineering Workshop | 0 | 0 | 3 | 1.5 9 | Engineering Science | Computer Programming Lab | 0 | 0 | 3 | 1.5 10 | BS&H | NSS/NCC/Scouts & Guides/Community Service | - | - | 1 | 0.5 Total | | | 13 | 00 | 15 | 20.5",
+            "score": 0.6681
+          },
+          {
+            "section_id": "R23_P26",
+            "doc_id": "R23",
+            "page": 26,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "nity Service Internship | | - | - | - | 2 Total | | | 14 | 1 | 10 | 22 S.No. | Category | Title | L | T | P | Credits 1 | Professional Core | | 3 | 0 | 0 | 3 2 | Professional Core | | 3 | 0 | 0 | 3 3 | Professional Core | | 3 | 0 | 0 | 3 4 | Professional Elective - II | | 3 | 0 | 0 | 3 5 | Professional Elective - III | | 2 | 0 | 0 | 2 6 | Open Elective - III | | 3 | 0 | 0 | 3 7 | Professional Core | | 0 | 0 | 2 | 1 8 | Professional Core | | 0 | 0 | 2 | 1 9 | Skill Enhancement course | | 0 | 1 | 2 | 2 10 | Audit Course | Technical Paper Writing & IPR | 2 | 0 | 0 | - Total | | | 19 | 1 | 06 | 21 Mandatory Industry Internship of 08 weeks duration during summer vacation | | | | | |",
+            "score": 0.7015
+          },
+          {
+            "section_id": "R23_P14",
+            "doc_id": "R23",
+            "page": 14,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "il the student\u2019s primary major may not be double counted towards the Honors. Courses with content substantially equivalent to courses in the student's primary Major may not be counted towards the Honors. vi) Students can complete the courses offered under Honors either in the college or in online platforms like SWAYAM with a minimum duration of 12 weeks for a 3-credit course and 8 weeks duration for a 2-credit course satisfying the criteria for credit mobility. If the courses under Honors are offered in conventional mode, then the teaching and evaluation procedure shall be similar to regular B. Tech courses. vii) The attendance for the registered courses under Honors and regular courses offe",
+            "score": 0.0161
+          },
+          {
+            "section_id": "R23_SEC_7",
+            "doc_id": "R23",
+            "page": 4,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "7. Mandatory Courses (MC) Non-credit Non-credit -",
+            "score": 0.6941
+          },
+          {
+            "section_id": "R23_P91",
+            "doc_id": "R23",
+            "page": 91,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "re human relationships by analyzing social problems. CO4: Determine to extend their help for the fellow beings and downtrodden people. CO5: Develop leadership skills and civic responsibilities. UNIT I Orientation General Orientation on NSS/NCC/ Scouts & Guides/Community Service activities, career guidance. Activities: i) Conducting \u2013ice breaking sessions-expectations from the course-knowing personal talents and skills ii) Conducting orientations programs for the students \u2013future plans-activities-releasing road map etc. iii) Displaying success stories-motivational biopics- award winning movies on societal issues etc. iv) Conducting talent show in singing patriotic songs-paintings- any other c",
+            "score": 0.0159
+          },
+          {
+            "section_id": "R23_P26",
+            "doc_id": "R23",
+            "page": 26,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "ill Enhancement course Audit Course Technical Paper Writing & IPR - Total Mandatory Industry Internship of 08 weeks duration during summer vacation S.No. | Category | Title | L | T | P | Credits 1 | Professional Core | | 3 | 0 | 0 | 3 2 | Professional Core | | 3 | 0 | 0 | 3 3 | Professional Elective - I | | 2 | 0 | 0 | 2 4 | Open Elective - I | | 3 | 0 | 0 | 3 5 | Open Elective - II | | 3 | 0 | 0 | 3 6 | Professional Core | | 0 | 0 | 3 | 1.5 7 | Professional Core | | 0 | 0 | 3 | 1.5 8 | Skill Enhancement course | | 0 | 1 | 2 | 2 9 | BS&H | Tinkering Lab | 0 | 0 | 2 | 1 10 | Evaluation of Community Service Internship | | - | - | - | 2 Total | | | 14 | 1 | 10 | 22 S.No. | Category | Title | L",
+            "score": 0.6706
+          },
+          {
+            "section_id": "R23_SEC_2",
+            "doc_id": "R23",
+            "page": 92,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "2. Red Book - National Cadet Corps \u2013 Standing Instructions Vol I & II, Directorate General of NCC, Ministry of Defence, New Delhi",
+            "score": 0.6694
+          },
+          {
+            "section_id": "R23_SEC_4",
+            "doc_id": "R23",
+            "page": 3,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "4. Program related terms Credit: A unit by which the course work is measured. It determines the number of hours of instruction required per week. One credit is equivalent to one hour of teaching (Lecture/Tutorial) or two hours of practical work/field work per week. Credit Definition: 1 Hr. Lecture (L) per week 1 credit 1 Hr. Tutorial (T) per week 1 credit 1 Hr. Practical (P) per week 0.5 credit 2 Hrs. Practical (Lab) per week 1 credit 1 Hr. Lecture (L) per week | 1 credit 1 Hr. Tutorial (T) per week | 1 credit 1 Hr. Practical (P) per week | 0.5 credit 2 Hrs. Practical (Lab) per week | 1 credit",
+            "score": 0.0154
+          },
+          {
+            "section_id": "R23_SEC_23",
+            "doc_id": "R23",
+            "page": 19,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "23. Transitory Regulations Discontinued, detained, or failed candidates are eligible for readmission as and when the semester is offered after fulfilment of academic regulations. Candidates who have been detained for want of attendance or not fulfilled academic requirements or who have failed after having undergone the course in earlier regulations or have discontinued and wish to continue the course are eligible for admission into the unfinished semester from the date of commencement of class work with the same or equivalent subjects as and when subjects are offered, subject to",
+            "score": 0.0152
+          }
+        ],
+        "pruned_clauses": [],
+        "injected_circulars": [],
+        "reranker_model": "none",
+        "reranked_order": [],
+        "rerank_ms": 0.0,
+        "abstention_signals": {
+          "top_rerank_score": 0.0,
+          "rerank_prob": 0.5,
+          "key_term_coverage": 0.5,
+          "combined_score": 0.5
+        },
+        "abstained": false,
+        "final_order": [
+          {
+            "section_id": "R23_SEC_8",
+            "doc_id": "R23",
+            "page": 5,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7398,
+            "text": "issued by AICTE. v. Health/wellness/yoga/sports and NSS /NCC /Scouts & Guides / Community service activities are made mandatory as credit courses for all the undergraduate students. vi. Courses like Environmental Sciences, Indian Constitution, Technical Paper Writing & IPR are offered as non-credit mandatory courses for all the undergraduate students. vii. Design Thinking for Innovation & Tinkering Labs are made mandatory as credit courses for all the undergraduate students. viii. Increased flexibility for students through an increase in the elective component of the curriculum, with 05 Professional Elective courses and 04 Open Elective courses. S.No. | Broad Course Classification | Course C",
+            "snippet": "issued by AICTE. v. Health/wellness/yoga/sports and NSS /NCC /Scouts & Guides / Community service activities are made mandatory as credit courses for all the un"
+          },
+          {
+            "section_id": "R23_P23",
+            "doc_id": "R23",
+            "page": 23,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.6681,
+            "text": "ring Science | Electrical & Electronics Engineering Workshop | 0 | 0 | 3 | 1.5 9 | Engineering Science | Computer Programming Lab | 0 | 0 | 3 | 1.5 10 | BS&H | NSS/NCC/Scouts & Guides/Community Service | - | - | 1 | 0.5 Total | | | 13 | 00 | 15 | 20.5",
+            "snippet": "ring Science | Electrical & Electronics Engineering Workshop | 0 | 0 | 3 | 1.5 9 | Engineering Science | Computer Programming Lab | 0 | 0 | 3 | 1.5 10 | BS&H | "
+          },
+          {
+            "section_id": "R23_P26",
+            "doc_id": "R23",
+            "page": 26,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7015,
+            "text": "nity Service Internship | | - | - | - | 2 Total | | | 14 | 1 | 10 | 22 S.No. | Category | Title | L | T | P | Credits 1 | Professional Core | | 3 | 0 | 0 | 3 2 | Professional Core | | 3 | 0 | 0 | 3 3 | Professional Core | | 3 | 0 | 0 | 3 4 | Professional Elective - II | | 3 | 0 | 0 | 3 5 | Professional Elective - III | | 2 | 0 | 0 | 2 6 | Open Elective - III | | 3 | 0 | 0 | 3 7 | Professional Core | | 0 | 0 | 2 | 1 8 | Professional Core | | 0 | 0 | 2 | 1 9 | Skill Enhancement course | | 0 | 1 | 2 | 2 10 | Audit Course | Technical Paper Writing & IPR | 2 | 0 | 0 | - Total | | | 19 | 1 | 06 | 21 Mandatory Industry Internship of 08 weeks duration during summer vacation | | | | | |",
+            "snippet": "nity Service Internship | | - | - | - | 2 Total | | | 14 | 1 | 10 | 22 S.No. | Category | Title | L | T | P | Credits 1 | Professional Core | | 3 | 0 | 0 | 3 2 "
+          },
+          {
+            "section_id": "R23_P14",
+            "doc_id": "R23",
+            "page": 14,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.0161,
+            "text": "il the student\u2019s primary major may not be double counted towards the Honors. Courses with content substantially equivalent to courses in the student's primary Major may not be counted towards the Honors. vi) Students can complete the courses offered under Honors either in the college or in online platforms like SWAYAM with a minimum duration of 12 weeks for a 3-credit course and 8 weeks duration for a 2-credit course satisfying the criteria for credit mobility. If the courses under Honors are offered in conventional mode, then the teaching and evaluation procedure shall be similar to regular B. Tech courses. vii) The attendance for the registered courses under Honors and regular courses offe",
+            "snippet": "il the student\u2019s primary major may not be double counted towards the Honors. Courses with content substantially equivalent to courses in the student's primary M"
+          }
+        ],
+        "latency_ms": 2202.13
+      },
+      "trace_baseline": {
+        "query": "on-duty credit for NSS or hackathons",
+        "normalized_query": "on-duty credit for NSS or hackathons",
+        "followup_applied": false,
+        "expansions_fired": [],
+        "regulation": "R23",
+        "filter": {
+          "$and": [
+            {
+              "regulation": {
+                "$eq": "R23"
+              }
+            },
+            {
+              "quarantined": {
+                "$ne": true
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "timetable"
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "grace_marks"
+              }
+            }
+          ]
+        },
+        "clarification_triggered": false,
+        "top_candidates": [
+          {
+            "section_id": "R23_SEC_8",
+            "doc_id": "R23",
+            "page": 5,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "issued by AICTE. v. Health/wellness/yoga/sports and NSS /NCC /Scouts & Guides / Community service activities are made mandatory as credit courses for all the undergraduate students. vi. Courses like Environmental Sciences, Indian Constitution, Technical Paper Writing & IPR are offered as non-credit mandatory courses for all the undergraduate students. vii. Design Thinking for Innovation & Tinkering Labs are made mandatory as credit courses for all the undergraduate students. viii. Increased flexibility for students through an increase in the elective component of the curriculum, with 05 Professional Elective courses and 04 Open Elective courses. S.No. | Broad Course Classification | Course C",
+            "score": 0.7349
+          },
+          {
+            "section_id": "R23_P26",
+            "doc_id": "R23",
+            "page": 26,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "nity Service Internship | | - | - | - | 2 Total | | | 14 | 1 | 10 | 22 S.No. | Category | Title | L | T | P | Credits 1 | Professional Core | | 3 | 0 | 0 | 3 2 | Professional Core | | 3 | 0 | 0 | 3 3 | Professional Core | | 3 | 0 | 0 | 3 4 | Professional Elective - II | | 3 | 0 | 0 | 3 5 | Professional Elective - III | | 2 | 0 | 0 | 2 6 | Open Elective - III | | 3 | 0 | 0 | 3 7 | Professional Core | | 0 | 0 | 2 | 1 8 | Professional Core | | 0 | 0 | 2 | 1 9 | Skill Enhancement course | | 0 | 1 | 2 | 2 10 | Audit Course | Technical Paper Writing & IPR | 2 | 0 | 0 | - Total | | | 19 | 1 | 06 | 21 Mandatory Industry Internship of 08 weeks duration during summer vacation | | | | | |",
+            "score": 0.7141
+          },
+          {
+            "section_id": "R23_SEC_7",
+            "doc_id": "R23",
+            "page": 4,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "7. Mandatory Courses (MC) Non-credit Non-credit -",
+            "score": 0.706
+          },
+          {
+            "section_id": "R23_P26",
+            "doc_id": "R23",
+            "page": 26,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "ill Enhancement course Audit Course Technical Paper Writing & IPR - Total Mandatory Industry Internship of 08 weeks duration during summer vacation S.No. | Category | Title | L | T | P | Credits 1 | Professional Core | | 3 | 0 | 0 | 3 2 | Professional Core | | 3 | 0 | 0 | 3 3 | Professional Elective - I | | 2 | 0 | 0 | 2 4 | Open Elective - I | | 3 | 0 | 0 | 3 5 | Open Elective - II | | 3 | 0 | 0 | 3 6 | Professional Core | | 0 | 0 | 3 | 1.5 7 | Professional Core | | 0 | 0 | 3 | 1.5 8 | Skill Enhancement course | | 0 | 1 | 2 | 2 9 | BS&H | Tinkering Lab | 0 | 0 | 2 | 1 10 | Evaluation of Community Service Internship | | - | - | - | 2 Total | | | 14 | 1 | 10 | 22 S.No. | Category | Title | L",
+            "score": 0.6867
+          },
+          {
+            "section_id": "R23_P25",
+            "doc_id": "R23",
+            "page": 25,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "al Core | | 0 | 0 | 3 | 1.5 9 | Skill Enhancement course | | 0 | 1 | 2 | 2 10 | Audit Course | Environmental Science | 2 | 0 | 0 | - Total | | | 15 | 2 | 10 | 20 S.No. | Category | Title | L | T | P | Credits 1 | Management Course - I | | 2 | 0 | 0 | 2 2 | Engineering Science | | 3 | 0 | 0 | 3 3 | Professional Core | | 3 | 0 | 0 | 3 4 | Professional Core | | 3 | 0 | 0 | 3 5 | Professional Core | | 3 | 0 | 0 | 3 6 | Professional Core | | 0 | 0 | 2 | 1 7 | Professional Core | | 0 | 0 | 3 | 1.5 8 | Professional Core | | 0 | 0 | 3 | 1.5 9 | Skill Enhancement course | | 0 | 1 | 2 | 2 10 | BS&H | Design Thinking & Innovation | 1 | 0 | 2 | 2 Total | | | 15 | 1 | 12 | 22 Mandatory Community Service",
+            "score": 0.6731
+          },
+          {
+            "section_id": "R23_SEC_7",
+            "doc_id": "R23",
+            "page": 4,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "ment Courses (SEC) | 33 | 21 % | 19 - 23% 6. | Internships & Project work (PR) | 16 | 10 % | 8 \u2013 11% 7. | Mandatory Courses (MC) | Non-credit | Non-credit | -",
+            "score": 0.6695
+          },
+          {
+            "section_id": "R23_SEC_5",
+            "doc_id": "R23",
+            "page": 5,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "5. Audit Courses Mandatory non- credit courses Covering subjects of developing desired attitude among the learners",
+            "score": 0.6689
+          },
+          {
+            "section_id": "R23_P27",
+            "doc_id": "R23",
+            "page": 27,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "onal Core | | 3 | 0 | 0 | 3 2 | Professional Core | | 3 | 0 | 0 | 3 3 | Management Course - II | | 2 | 0 | 0 | 2 4 | Professional Elective - IV | | 3 | 0 | 0 | 3 5 | Professional Elective - V | | 3 | 0 | 0 | 3 6 | Open Elective - IV | | 3 | 0 | 0 | 3 7 | Professional Core | | 0 | 0 | 2 | 1 8 | Professional Core | | 0 | 0 | 2 | 1 9 | Skill Enhancement Course | | 0 | 1 | 2 | 2 10 | Audit Course | Constitution of India | 2 | 0 | 0 | - 11 | Internship | Evaluation of Industry Internship | - | - | - | 2 Total | | | 19 | 1 | 06 | 23 S.No. | Category | Title | L | T | P | Credits 1 | Internship & Project Work | Full semester Internship & Project Work | 0 | 0 | 24 | 12",
+            "score": 0.6617
+          },
+          {
+            "section_id": "R23_SEC_5",
+            "doc_id": "R23",
+            "page": 4,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "5. Electives \u2013 Professional (PE) & Open (OE); Domain Specific Skill Enhancement Courses (SEC) 21 % 19 - 23%",
+            "score": 0.6548
+          },
+          {
+            "section_id": "R23_P25",
+            "doc_id": "R23",
+            "page": 25,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "al Core 1.5 Professional Core 1.5 Skill Enhancement course BS&H Design Thinking & Innovation Total Mandatory Community Service Project Internship of 08 weeks duration during summer vacation S.No. | Category | Title | L | T | P | Credits 1 | BS&H | Engineering Mathematics (Branch specific) | 3 | 0 | 0 | 3 2 | BS&H | Universal Human Values \u2013 Understanding Harmony | 2 | 1 | 0 | 3 3 | Engineering Science | | 2 | 0 | 0 | 2 4 | Professional Core | | 3 | 0 | 0 | 3 5 | Professional Core | | 3 | 0 | 0 | 3 6 | Engineering Science | | 0 | 0 | 2 | 1 7 | Professional Core | | 0 | 0 | 3 | 1.5 8 | Professional Core | | 0 | 0 | 3 | 1.5 9 | Skill Enhancement course | | 0 | 1 | 2 | 2 10 | Audit Course | Envir",
+            "score": 0.6543
+          }
+        ],
+        "pruned_clauses": [],
+        "injected_circulars": [],
+        "reranker_model": "none",
+        "reranked_order": [],
+        "rerank_ms": 0.0,
+        "abstention_signals": {
+          "top_rerank_score": 0.0,
+          "rerank_prob": 0.5,
+          "key_term_coverage": 0.5,
+          "combined_score": 0.5
+        },
+        "abstained": false,
+        "final_order": [
+          {
+            "section_id": "R23_SEC_8",
+            "doc_id": "R23",
+            "page": 5,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7349,
+            "text": "issued by AICTE. v. Health/wellness/yoga/sports and NSS /NCC /Scouts & Guides / Community service activities are made mandatory as credit courses for all the undergraduate students. vi. Courses like Environmental Sciences, Indian Constitution, Technical Paper Writing & IPR are offered as non-credit mandatory courses for all the undergraduate students. vii. Design Thinking for Innovation & Tinkering Labs are made mandatory as credit courses for all the undergraduate students. viii. Increased flexibility for students through an increase in the elective component of the curriculum, with 05 Professional Elective courses and 04 Open Elective courses. S.No. | Broad Course Classification | Course C",
+            "snippet": "issued by AICTE. v. Health/wellness/yoga/sports and NSS /NCC /Scouts & Guides / Community service activities are made mandatory as credit courses for all the un"
+          },
+          {
+            "section_id": "R23_P26",
+            "doc_id": "R23",
+            "page": 26,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7141,
+            "text": "nity Service Internship | | - | - | - | 2 Total | | | 14 | 1 | 10 | 22 S.No. | Category | Title | L | T | P | Credits 1 | Professional Core | | 3 | 0 | 0 | 3 2 | Professional Core | | 3 | 0 | 0 | 3 3 | Professional Core | | 3 | 0 | 0 | 3 4 | Professional Elective - II | | 3 | 0 | 0 | 3 5 | Professional Elective - III | | 2 | 0 | 0 | 2 6 | Open Elective - III | | 3 | 0 | 0 | 3 7 | Professional Core | | 0 | 0 | 2 | 1 8 | Professional Core | | 0 | 0 | 2 | 1 9 | Skill Enhancement course | | 0 | 1 | 2 | 2 10 | Audit Course | Technical Paper Writing & IPR | 2 | 0 | 0 | - Total | | | 19 | 1 | 06 | 21 Mandatory Industry Internship of 08 weeks duration during summer vacation | | | | | |",
+            "snippet": "nity Service Internship | | - | - | - | 2 Total | | | 14 | 1 | 10 | 22 S.No. | Category | Title | L | T | P | Credits 1 | Professional Core | | 3 | 0 | 0 | 3 2 "
+          },
+          {
+            "section_id": "R23_SEC_7",
+            "doc_id": "R23",
+            "page": 4,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.706,
+            "text": "7. Mandatory Courses (MC) Non-credit Non-credit -",
+            "snippet": "7. Mandatory Courses (MC) Non-credit Non-credit -"
+          }
+        ],
+        "latency_ms": 283.28
+      }
+    },
+    {
+      "live": {
+        "question": "attendance rule",
+        "first_content_ms": 5336.2,
+        "total_ms": 5553.0,
+        "answer": "not found",
+        "citations": [
+          {
+            "doc": "R23",
+            "section": "R23_SEC_17",
+            "page": 15,
+            "snippet": "otal attendance of the student shall be calculated considering the offline and online attendance of the student. viii) For induction programme attendance shall be maintained as per AICTE norms.",
+            "title": "R23 Regulation (R23)",
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "score": 0.7547
+          }
+        ],
+        "audit_log": {
+          "gate1": {
+            "status": "LOCKED",
+            "regulation": "R23",
+            "filter": {
+              "$and": [
+                {
+                  "regulation": {
+                    "$eq": "R23"
+                  }
+                },
+                {
+                  "quarantined": {
+                    "$ne": true
+                  }
+                },
+                {
+                  "doc_type": {
+                    "$ne": "timetable"
+                  }
+                },
+                {
+                  "doc_type": {
+                    "$ne": "grace_marks"
+                  }
+                }
+              ]
+            },
+            "chunks_retrieved": 3
+          },
+          "gate2": {
+            "status": "NO_SUPERSESSIONS",
+            "blocked_clauses": [],
+            "injected_circulars": [],
+            "reason": []
+          },
+          "reranker_model": "none",
+          "reranked_order": [],
+          "abstained": false,
+          "llm_backend": "ollama:qwen2.5:0.5b",
+          "ollama_error": null,
+          "latency_ms": 4843.19,
+          "latency_breakdown_ms": {
+            "embed_query": 239.28,
+            "chroma_search": 354.91,
+            "gate2_prune": 512.0,
+            "rerank": 0.0,
+            "prompt_build": 0.15,
+            "llm_first_token": 3523.08,
+            "llm_total": 3680.43
+          }
+        }
+      },
+      "trace_final": {
+        "query": "attendance rule",
+        "normalized_query": "attendance rule",
+        "followup_applied": false,
+        "expansions_fired": [],
+        "regulation": "R23",
+        "filter": {
+          "$and": [
+            {
+              "regulation": {
+                "$eq": "R23"
+              }
+            },
+            {
+              "quarantined": {
+                "$ne": true
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "timetable"
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "grace_marks"
+              }
+            }
+          ]
+        },
+        "clarification_triggered": false,
+        "top_candidates": [
+          {
+            "section_id": "R23_SEC_17",
+            "doc_id": "R23",
+            "page": 15,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "otal attendance of the student shall be calculated considering the offline and online attendance of the student. viii) For induction programme attendance shall be maintained as per AICTE norms.",
+            "score": 0.7547
+          },
+          {
+            "section_id": "R23_SEC_17",
+            "doc_id": "R23",
+            "page": 15,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "of attendance is not condoned in any semester are not eligible to take their end examination of that class and their registration shall stand cancelled. v) A student will not be promoted to the next semester unless he satisfies the attendance requirements of the present semester. They may seek readmission for that semester from the date of commencement of class work. vi) If any candidate fulfils the attendance requirement in the present semester, he shall not be eligible for readmission into the same class. vii) If the learning is carried out in blended mode (both offline & online), then the total attendance of the student shall be calculated considering the offline and online attendance of",
+            "score": 0.752
+          },
+          {
+            "section_id": "R23_SEC_17",
+            "doc_id": "R23",
+            "page": 15,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "17. Attendance Requirements: i) A student shall be eligible to appear for the University external examinations if he/she acquires a minimum of 40% attendance in each subject and 75% of attendance in aggregate of all the subjects. Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) in each semester may be granted by the College Academic Committee. ii) Shortage of Attendance below 65% in aggregate shall in NO CASE be condoned. iii) A stipulated fee shall be payable towards condonation of shortage of attendance to the University. iv) Students whose shortage of attendance is not condoned in any semester are not eligible to take their end examination of that",
+            "score": 0.7464
+          },
+          {
+            "section_id": "R23_SEC_18",
+            "doc_id": "R23",
+            "page": 16,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "18. Promotion Rules: The following academic requirements must be satisfied in addition to the attendance requirements mentioned in section 16. i) A student shall be promoted from first year to second year if he/she fulfils the minimum attendance requirement as per university norms. ii) A student will be promoted from II to III year if he/she fulfils the academic requirement of securing 40% of the credits (any decimal fraction should be rounded off to lower digit) up to in the subjects that have been studied up to III semester. iii) A student shall be promoted from III year to IV year if he/she fulfils the academic requirements of securing 40% of the credits (any decimal fraction should be ro",
+            "score": 0.728
+          },
+          {
+            "section_id": "R23_P34",
+            "doc_id": "R23",
+            "page": 34,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "an value theorem, Taylor\u2019s and Maclaurin theorems with remainders (without proof), Problems and applications on the above theorems. UNIT IV Partial differentiation and Applications (Multi variable calculus) Functions of several variables: Continuity and Differentiability, Partial derivatives, total derivatives, chain rule, Directional derivative, Taylor\u2019s and Maclaurin\u2019s series expansion of functions of two variables. Jacobians, Functional dependence, maxima and minima of functions of two variables, method of Lagrange multipliers. UNIT V Multiple Integrals (Multi variable Calculus) Double integrals, triple integrals, change of order of integration, change of variables to polar, cylindrical a",
+            "score": 0.0156
+          },
+          {
+            "section_id": "R23_SEC_10",
+            "doc_id": "R23",
+            "page": 10,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be evaluated for 30 marks by the concerned teacher based on the regularity/assignments/viva/mid semester test. The end examination similar to practical examination pattern shall be conducted by the concerned teacher and an expert in the subject nominated by the principal. iv) The Head of the Department shall identify a faculty member as coordinator for the course. A committee consisting of the Head of the Department, coordinator and a senior Faculty member nominated by the Head of the Department shall monitor the evaluation process. The marks/grades shall be assigned to the students by the above committee based on their performance. v) The student shall be given an option to choose eit",
+            "score": 0.7
+          },
+          {
+            "section_id": "R23_SEC_10",
+            "doc_id": "R23",
+            "page": 10,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "quivalent marks/grades. vi) The recommended courses offered by external agencies, conversions and appropriate grades/marks are to be approved by the University at the beginning of the semester. The principal of the respective college shall forward such proposals to the University for approval. vii) If a student prefers to take a certificate course offered by external agency, the department shall mark attendance of the student for the remaining courses in that semester excluding the skill course in all the calculations of mandatory attendance requirements upon producing a valid certificate as approved by the University.",
+            "score": 0.0154
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0.2) =20 b) End Examination Evaluation: End examination of theory subjects shall have the following pattern: i) There shall be 6 questions and all questions are compulsory. ii) Question I shall contain 10 compulsory short answer questions for a total of 20marks such that each question carries 2 marks. iii) There shall be 2 short answer questions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questi",
+            "score": 0.6822
+          },
+          {
+            "section_id": "R23_P9",
+            "doc_id": "R23",
+            "page": 9,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "marks for the subject. The end examination pattern for Engineering Graphics, shall consists of 5 questions, either/or type, of 14 marks each. There shall be no objective type questions in the end examination. However, the end examination pattern for other subjects related to design/drawing , multiple branches, etc is mentioned along with the syllabus. f) There shall be no external examination for mandatory courses with zero credits. However, attendance shall be considered while calculating aggregate attendance and student shall be declared to have passed the mandatory course only when he/she secures 40% or more in the internal examinations. In case, the student fails, a re- Assessment Method",
+            "score": 0.0152
+          },
+          {
+            "section_id": "R23_SEC_2",
+            "doc_id": "R23",
+            "page": 20,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "2. Students, who fail to fulfil the requirement for the award of the degree within six consecutive academic years from the year of admission, shall forfeit their seat.",
+            "score": 0.6761
+          }
+        ],
+        "pruned_clauses": [],
+        "injected_circulars": [],
+        "reranker_model": "none",
+        "reranked_order": [],
+        "rerank_ms": 0.0,
+        "abstention_signals": {
+          "top_rerank_score": 0.0,
+          "rerank_prob": 0.5,
+          "key_term_coverage": 1.0,
+          "combined_score": 0.75
+        },
+        "abstained": false,
+        "final_order": [
+          {
+            "section_id": "R23_SEC_17",
+            "doc_id": "R23",
+            "page": 15,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7547,
+            "text": "otal attendance of the student shall be calculated considering the offline and online attendance of the student. viii) For induction programme attendance shall be maintained as per AICTE norms.",
+            "snippet": "otal attendance of the student shall be calculated considering the offline and online attendance of the student. viii) For induction programme attendance shall "
+          },
+          {
+            "section_id": "R23_SEC_18",
+            "doc_id": "R23",
+            "page": 16,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.728,
+            "text": "18. Promotion Rules: The following academic requirements must be satisfied in addition to the attendance requirements mentioned in section 16. i) A student shall be promoted from first year to second year if he/she fulfils the minimum attendance requirement as per university norms. ii) A student will be promoted from II to III year if he/she fulfils the academic requirement of securing 40% of the credits (any decimal fraction should be rounded off to lower digit) up to in the subjects that have been studied up to III semester. iii) A student shall be promoted from III year to IV year if he/she fulfils the academic requirements of securing 40% of the credits (any decimal fraction should be ro",
+            "snippet": "18. Promotion Rules: The following academic requirements must be satisfied in addition to the attendance requirements mentioned in section 16. i) A student shal"
+          }
+        ],
+        "latency_ms": 356.05
+      },
+      "trace_baseline": {
+        "query": "attendance rule",
+        "normalized_query": "attendance rule",
+        "followup_applied": false,
+        "expansions_fired": [],
+        "regulation": "R23",
+        "filter": {
+          "$and": [
+            {
+              "regulation": {
+                "$eq": "R23"
+              }
+            },
+            {
+              "quarantined": {
+                "$ne": true
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "timetable"
+              }
+            },
+            {
+              "doc_type": {
+                "$ne": "grace_marks"
+              }
+            }
+          ]
+        },
+        "clarification_triggered": false,
+        "top_candidates": [
+          {
+            "section_id": "R23_SEC_17",
+            "doc_id": "R23",
+            "page": 15,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "otal attendance of the student shall be calculated considering the offline and online attendance of the student. viii) For induction programme attendance shall be maintained as per AICTE norms.",
+            "score": 0.7547
+          },
+          {
+            "section_id": "R23_SEC_17",
+            "doc_id": "R23",
+            "page": 15,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "of attendance is not condoned in any semester are not eligible to take their end examination of that class and their registration shall stand cancelled. v) A student will not be promoted to the next semester unless he satisfies the attendance requirements of the present semester. They may seek readmission for that semester from the date of commencement of class work. vi) If any candidate fulfils the attendance requirement in the present semester, he shall not be eligible for readmission into the same class. vii) If the learning is carried out in blended mode (both offline & online), then the total attendance of the student shall be calculated considering the offline and online attendance of",
+            "score": 0.752
+          },
+          {
+            "section_id": "R23_SEC_17",
+            "doc_id": "R23",
+            "page": 15,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "17. Attendance Requirements: i) A student shall be eligible to appear for the University external examinations if he/she acquires a minimum of 40% attendance in each subject and 75% of attendance in aggregate of all the subjects. Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) in each semester may be granted by the College Academic Committee. ii) Shortage of Attendance below 65% in aggregate shall in NO CASE be condoned. iii) A stipulated fee shall be payable towards condonation of shortage of attendance to the University. iv) Students whose shortage of attendance is not condoned in any semester are not eligible to take their end examination of that",
+            "score": 0.7464
+          },
+          {
+            "section_id": "R23_SEC_18",
+            "doc_id": "R23",
+            "page": 16,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "18. Promotion Rules: The following academic requirements must be satisfied in addition to the attendance requirements mentioned in section 16. i) A student shall be promoted from first year to second year if he/she fulfils the minimum attendance requirement as per university norms. ii) A student will be promoted from II to III year if he/she fulfils the academic requirement of securing 40% of the credits (any decimal fraction should be rounded off to lower digit) up to in the subjects that have been studied up to III semester. iii) A student shall be promoted from III year to IV year if he/she fulfils the academic requirements of securing 40% of the credits (any decimal fraction should be ro",
+            "score": 0.728
+          },
+          {
+            "section_id": "R23_SEC_10",
+            "doc_id": "R23",
+            "page": 10,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be evaluated for 30 marks by the concerned teacher based on the regularity/assignments/viva/mid semester test. The end examination similar to practical examination pattern shall be conducted by the concerned teacher and an expert in the subject nominated by the principal. iv) The Head of the Department shall identify a faculty member as coordinator for the course. A committee consisting of the Head of the Department, coordinator and a senior Faculty member nominated by the Head of the Department shall monitor the evaluation process. The marks/grades shall be assigned to the students by the above committee based on their performance. v) The student shall be given an option to choose eit",
+            "score": 0.7
+          },
+          {
+            "section_id": "R23_P8",
+            "doc_id": "R23",
+            "page": 8,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "shall be arrived at by considering 80% weightage to the marks secured by the student in the appeared examination and zero to the other. For Example: Marks obtained in first mid: Absent Marks obtained in second mid: 25 Final mid semester Marks: (25x0.8) + (0x0.2) =20 b) End Examination Evaluation: End examination of theory subjects shall have the following pattern: i) There shall be 6 questions and all questions are compulsory. ii) Question I shall contain 10 compulsory short answer questions for a total of 20marks such that each question carries 2 marks. iii) There shall be 2 short answer questions from each unit. a) In each of the questions from 2 to 6, there shall be either/or type questi",
+            "score": 0.6822
+          },
+          {
+            "section_id": "R23_SEC_2",
+            "doc_id": "R23",
+            "page": 20,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "2. Students, who fail to fulfil the requirement for the award of the degree within six consecutive academic years from the year of admission, shall forfeit their seat.",
+            "score": 0.6761
+          },
+          {
+            "section_id": "R23_SEC_2",
+            "doc_id": "R23",
+            "page": 3,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "2. Students, who fail to fulfil all the academic requirements for the award of the degree within eight academic years from the year of their admission, shall forfeit their seat in B.Tech. course and their admission stands cancelled. This clause shall be read along with clause 1 a) i).",
+            "score": 0.6753
+          },
+          {
+            "section_id": "R23_SEC_18",
+            "doc_id": "R23",
+            "page": 16,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "fulfils the academic requirements of securing 40% of the credits (any decimal fraction should be rounded off to lower digit) in the subjects that have been studied up to V semester. And in case a student is detained for want of credits for a particular academic year by ii) & iii) above, the student may make up the credits through supplementary examinations and only after securing the required credits he/she shall be permitted to join in the V semester or VII semester respectively as the case may be. iv) When a student is detained due to lack of credits/shortage of attendance he/she may be re-admitted when the semester is offered after fulfilment of academic regulations. In such case, he/she",
+            "score": 0.6747
+          },
+          {
+            "section_id": "R23_SEC_2020",
+            "doc_id": "R23",
+            "page": 11,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "text": "the university examination schedule. In case of delay in results, the university will re-issue the marks sheet for such students.",
+            "score": 0.6745
+          }
+        ],
+        "pruned_clauses": [],
+        "injected_circulars": [],
+        "reranker_model": "none",
+        "reranked_order": [],
+        "rerank_ms": 0.0,
+        "abstention_signals": {
+          "top_rerank_score": 0.0,
+          "rerank_prob": 0.5,
+          "key_term_coverage": 1.0,
+          "combined_score": 0.75
+        },
+        "abstained": false,
+        "final_order": [
+          {
+            "section_id": "R23_SEC_17",
+            "doc_id": "R23",
+            "page": 15,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.7547,
+            "text": "otal attendance of the student shall be calculated considering the offline and online attendance of the student. viii) For induction programme attendance shall be maintained as per AICTE norms.",
+            "snippet": "otal attendance of the student shall be calculated considering the offline and online attendance of the student. viii) For induction programme attendance shall "
+          },
+          {
+            "section_id": "R23_SEC_18",
+            "doc_id": "R23",
+            "page": 16,
+            "regulation": "R23",
+            "doc_type": "regulation",
+            "ocr": false,
+            "score": 0.728,
+            "text": "18. Promotion Rules: The following academic requirements must be satisfied in addition to the attendance requirements mentioned in section 16. i) A student shall be promoted from first year to second year if he/she fulfils the minimum attendance requirement as per university norms. ii) A student will be promoted from II to III year if he/she fulfils the academic requirement of securing 40% of the credits (any decimal fraction should be rounded off to lower digit) up to in the subjects that have been studied up to III semester. iii) A student shall be promoted from III year to IV year if he/she fulfils the academic requirements of securing 40% of the credits (any decimal fraction should be ro",
+            "snippet": "18. Promotion Rules: The following academic requirements must be satisfied in addition to the attendance requirements mentioned in section 16. i) A student shal"
+          }
+        ],
+        "latency_ms": 116.63
+      }
+    }
+  ],
+  "ten_latencies": [
+    {
+      "idx": 1,
+      "question": "What is the minimum attendance required in R23?",
+      "first_content_ms": 6488.9,
+      "total_ms": 7362.8
+    },
+    {
+      "idx": 2,
+      "question": "How much attendance condonation is allowed on medical grounds?",
+      "first_content_ms": 5446.3,
+      "total_ms": 5673.6
+    },
+    {
+      "idx": 3,
+      "question": "What is the CIE and SEE marks distribution for theory courses?",
+      "first_content_ms": 5243.2,
+      "total_ms": 11960.6
+    },
+    {
+      "idx": 4,
+      "question": "How are credits calculated for SGPA and CGPA?",
+      "first_content_ms": 8017.2,
+      "total_ms": 11783.6
+    },
+    {
+      "idx": 5,
+      "question": "What is the minimum pass mark in end semester examination?",
+      "first_content_ms": 7276.6,
+      "total_ms": 7469.9
+    },
+    {
+      "idx": 6,
+      "question": "How many supplementary attempts are allowed for backlogs?",
+      "first_content_ms": 7425.0,
+      "total_ms": 7672.4
+    },
+    {
+      "idx": 7,
+      "question": "What are the promotion rules from 2nd year to 3rd year?",
+      "first_content_ms": 7967.6,
+      "total_ms": 16104.8
+    },
+    {
+      "idx": 8,
+      "question": "What is the duration of the mandatory community service internship?",
+      "first_content_ms": 7429.2,
+      "total_ms": 8557.5
+    },
+    {
+      "idx": 9,
+      "question": "What is the rule for lateral entry credit requirements?",
+      "first_content_ms": 11609.0,
+      "total_ms": 14369.2
+    },
+    {
+      "idx": 10,
+      "question": "What happens if a student is detained due to shortage of attendance?",
+      "first_content_ms": 12275.7,
+      "total_ms": 13962.2
+    }
+  ]
+}

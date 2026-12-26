@@ -6,10 +6,13 @@ export default function AuditDrawer({ auditLog }) {
   if (!auditLog) return null;
 
   const gate1 = auditLog.gate1 || {};
+  if (gate1.status === "NOT_UPLOADED" || gate1.status === "SMALL_TALK") {
+    return null;
+  }
   if (gate1.status === "GENERAL_MENTOR") {
     return (
       <p className="mt-2.5 text-[11px] font-medium text-ink-muted">
-        General guidance, not from your college regulations
+        General guidance, not from your regulations
       </p>
     );
   }

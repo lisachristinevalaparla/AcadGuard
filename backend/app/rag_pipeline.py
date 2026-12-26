@@ -2,6 +2,7 @@
 
 from collections import deque
 import hashlib
+import inspect
 import json
 import re
 import time
@@ -19,9 +20,10 @@ from app.cohort_detector import (
 from app.config import settings
 from app.database import ChatMessage, ChatSession, UserUpload
 from app.graph_pruner import SupersessionGraphPruner, build_audit_log, graph_pruner
-from app.ingest import get_chroma_collection, get_embedder
-from app.router import classify_intent
+from app.ingest import get_chroma_collection, get_chunk_counts_by_regulation, get_embedder
+from app.router import classify_conversational_special, classify_intent
 from app.user_docs import answer_document_query
+from app.verified_faq import match_verified_faq
 from app.schemas import (
     ChatQueryResponse,
     CitationItem,
@@ -75,16 +77,27 @@ def _strip_non_latin(text: str) -> str:
 
 
 def _is_assignment_like(query: str) -> bool:
-    """Detect assignment/homework/lab-style coding prompts to default to hints."""
+    """Detect explicit assignment/homework/lab-style coding prompts to default to hints."""
     q = (query or "").lower()
     return any(
         kw in q
         for kw in (
             "assignment", "homework", "lab", "exercise", "problem set",
-            "solve this", "write a program", "write a code", "implement",
             "submission", "practical",
         )
     )
+
+
+def _call_kw_compat(fn: Any, *args: Any, **kwargs: Any) -> Any:
+    """Invoke fn passing only kwargs accepted by its signature (keeps test stubs compatible)."""
+    try:
+        params = inspect.signature(fn).parameters
+        if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+            return fn(*args, **kwargs)
+        filtered = {k: v for k, v in kwargs.items() if k in params}
+        return fn(*args, **filtered)
+    except (TypeError, ValueError):
+        return fn(*args, **kwargs)
 
 
 def _resolve_code_model() -> Tuple[str, str]:
@@ -516,12 +529,14 @@ def retrieve_candidates_for_regulation(
     ret_mode = (mode or settings.RETRIEVAL_MODE).lower()
     t0 = time.perf_counter()
 
+    t_rw0 = time.perf_counter()
     resolved_q, followup_applied = (
         resolve_follow_up_query(query, history) if use_followup else (query, False)
     )
     expanded_q, expansions_fired = (
         expand_query_synonyms(resolved_q) if use_synonyms else (resolved_q, [])
     )
+    rewrite_ms = round((time.perf_counter() - t_rw0) * 1000, 2)
     include_tt = (not exclude_timetable) or is_schedule_query(resolved_q)
     excl_gm = (not is_grace_marks_query(resolved_q)) if exclude_grace_marks is None else exclude_grace_marks
     where_filter = build_gate1_where_filter(
@@ -589,7 +604,9 @@ def retrieve_candidates_for_regulation(
         chroma_ms = round((time.perf_counter() - t_chr0) * 1000, 2)
 
     bm25_list: List[Dict[str, Any]] = []
+    bm25_ms = 0.0
     if ret_mode in {"bm25", "hybrid", "hybrid+hype"}:
+        t_bm0 = time.perf_counter()
         fetch_k = max(n_results, 10) if "hybrid" in ret_mode else n_results
         bm25_list = _BM25_MANAGER.query(
             expanded_q,
@@ -599,6 +616,7 @@ def retrieve_candidates_for_regulation(
             include_timetable=include_tt,
             exclude_grace_marks=excl_gm,
         )
+        bm25_ms = round((time.perf_counter() - t_bm0) * 1000, 2)
 
     hype_list: List[Dict[str, Any]] = []
     if ret_mode in {"hype", "hybrid+hype"} and q_emb is not None:
@@ -650,8 +668,10 @@ def retrieve_candidates_for_regulation(
         "expanded_query": expanded_q,
         "followup_applied": followup_applied,
         "expansions_fired": expansions_fired,
+        "rewrite_ms": rewrite_ms,
         "embed_ms": embed_ms,
         "chroma_ms": chroma_ms,
+        "bm25_ms": bm25_ms,
         "total_ms": round((time.perf_counter() - t0) * 1000, 2),
     }
 
@@ -897,8 +917,73 @@ class TwoGateRAG:
         return candidates, res["embed_ms"], res["chroma_ms"]
 
     @staticmethod
+    @staticmethod
+    def _format_citation_label(meta: Dict[str, Any], reg_upper: str) -> str:
+        """Format human-readable citation label (e.g. 'R23 Regulations · Sec 10 · p.10')."""
+        reg = (meta.get("regulation") or reg_upper or "").strip().upper()
+        dtype = (meta.get("doc_type") or "regulation").lower()
+        doc_label = {
+            "circular": "Circular",
+            "timetable": "Exam Timetable",
+            "honours_scheme": "Honours Scheme",
+            "grace_marks": "Grace Marks Proceeding",
+        }.get(dtype, "Regulations")
+        page = int(meta.get("page", 1) or 1)
+        sec_id = str(meta.get("section_id") or "")
+        sec_title = str(meta.get("section_title") or "").strip()
+        sec_m = re.search(r"_SEC_(\d+(?:_\d+)*)$", sec_id)
+        sec_part = ""
+        if sec_m:
+            sec_num = sec_m.group(1).replace("_", ".")
+            if sec_title and sec_title != sec_id and not sec_title.startswith("Page "):
+                clean_title = re.sub(r"^\d+(?:\.\d+)*\.?\s*", "", sec_title)[:32].strip()
+                sec_part = f"{clean_title} (Sec {sec_num})" if clean_title else f"Sec {sec_num}"
+            else:
+                sec_part = f"Sec {sec_num}"
+        elif sec_title and sec_title != sec_id and not sec_title.startswith("Page "):
+            sec_part = sec_title[:32]
+        if sec_part:
+            return f"{reg} {doc_label} · {sec_part} · p.{page}"
+        return f"{reg} {doc_label} · p.{page}"
+
+    @staticmethod
+    def _strip_raw_source_tokens(text: str) -> str:
+        """Remove any raw [Source: ...], [Source_id: ...], or [R23_...] tokens from answer text."""
+        cleaned = re.sub(r"\[(?:Source(?:_id)?\s*:\s*[^\]]+|R\d{2}_[A-Za-z0-9_]+|CIRC_[A-Za-z0-9_]+)\]", "", text or "", flags=re.IGNORECASE)
+        return re.sub(r" {2,}", " ", cleaned).strip()
+
+    @staticmethod
+    def _check_answer_faithfulness(answer: str, context_text: str) -> bool:
+        """Verify every number/percentage in the answer appears in the retrieved context."""
+        ans = (answer or "").strip()
+        if not ans:
+            return False
+        if "not found" in ans.lower() or "contact the exam branch" in ans.lower():
+            return True
+        ans_nums = set(re.findall(r"\d+(?:\.\d+)?%?", ans))
+        ctx_nums = set(re.findall(r"\d+(?:\.\d+)?%?", context_text or ""))
+        ans_plain = {n.rstrip("%") for n in ans_nums}
+        ctx_plain = {n.rstrip("%") for n in ctx_nums}
+        return ans_plain.issubset(ctx_plain)
+
+    @staticmethod
+    def _filter_supporting_citations(answer: str, citations: List[CitationItem]) -> List[CitationItem]:
+        """Keep only citations whose snippet shares content terms/numbers with the answer."""
+        ans_low = (answer or "").lower()
+        if not citations:
+            return []
+        ans_toks = set(re.findall(r"[a-z0-9]{3,}", ans_low))
+        if len(ans_toks) < 5:
+            return citations
+        supporting = []
+        for c in citations:
+            snip_toks = set(re.findall(r"[a-z0-9]{3,}", (c.snippet or "").lower()))
+            if len(ans_toks & snip_toks) >= 2:
+                supporting.append(c)
+        return supporting or citations[:1]
+
     def _build_context_and_citations(
-        final_chunks: List[Dict[str, Any]], reg_upper: str
+        self, final_chunks: List[Dict[str, Any]], reg_upper: str
     ) -> Tuple[List[str], List[CitationItem]]:
         """Deduplicate by section_id and truncate chunks to CHUNK_CHAR_BUDGET."""
         seen_sections: Set[str] = set()
@@ -920,7 +1005,8 @@ class TwoGateRAG:
                 if len(raw_text) > settings.CHUNK_CHAR_BUDGET
                 else raw_text
             )
-            context_blocks.append(f"[{section_id}] ({title}): {budgeted}")
+            label = self._format_citation_label(meta, reg_upper)
+            context_blocks.append(f"({label}): {budgeted}")
             citations.append(
                 CitationItem(
                     doc=doc_id,
@@ -931,6 +1017,7 @@ class TwoGateRAG:
                     regulation=meta.get("regulation", reg_upper),
                     doc_type=meta.get("doc_type", "regulation"),
                     score=float(item.get("score", 0.0)),
+                    display_label=label,
                 )
             )
             if len(context_blocks) >= settings.TOP_K_RETRIEVAL:
@@ -940,19 +1027,33 @@ class TwoGateRAG:
 
     @staticmethod
     def _regulation_prompts(
-        query: str, reg_upper: str, context_blocks: List[str], detail_level: str
+        query: str,
+        reg_upper: str,
+        context_blocks: List[str],
+        detail_level: str,
+        is_staff: bool = False,
     ) -> Tuple[List[Dict[str, str]], int]:
         word_limit = 350 if detail_level == "detailed" else 150
-        num_predict = 260 if detail_level == "detailed" else 140
+        num_predict = 260 if detail_level == "detailed" else 160
+        generic_rule = (
+            "If rules differ by course type (theory, lab, drawing, project), state the GENERAL rule first, "
+            "then ask ONE short friendly clarifying question at the end; never silently pick only one subject. "
+            if is_generic_query(query)
+            else ""
+        )
+        persona = (
+            "You are AcadGuard AI for college staff. Be concise, direct, and professional."
+            if is_staff
+            else "You are AcadGuard AI, a warm, patient student advisor. Use short sentences in simple English."
+        )
         sys_prompt = (
-            "You are AcadGuard AI, a helpful university academic regulation advisor. "
-            "Use clear, simple English ONLY (no other languages or non-Latin scripts). "
-            f"Answer ONLY from the provided {reg_upper} context and cite every claim "
-            "with exact [source_id] tags like [CIRC_2025_04]. "
-            "Shape: 1) one-line direct answer, 2) short bullet points for conditions "
-            "and numbers, 3) a 'What to do next:' line when useful. "
-            f"Keep the answer under {word_limit} words. "
-            'If the answer is absent from the context, respond with "not found".'
+            f"{persona} Use English ONLY (no non-Latin scripts). "
+            f"Answer ONLY from the {reg_upper} context using exact numbers from the text. "
+            "Never write [R23_P9] or [Source: ...] in your reply. "
+            f"{generic_rule}"
+            "Shape: direct answer, short bullet points for key rules, one next step. "
+            f"Keep under {word_limit} words. "
+            f'If absent, say: "This was not found in {reg_upper} regulations. Please contact the Exam Branch."'
         )
         usr_prompt = (
             f"Regulation: {reg_upper}\n"
@@ -1012,7 +1113,7 @@ class TwoGateRAG:
             if code_solution_mode == "auto"
             else code_solution_mode
         )
-        num_predict = 300 if detail_level == "detailed" else 180
+        num_predict = 800 if detail_level == "detailed" else 550
         if resolved_mode == "hint":
             mode_rule = (
                 "HINT-ONLY MODE: Do NOT give the complete copy-pasteable solution. "
@@ -1029,6 +1130,7 @@ class TwoGateRAG:
         sys_prompt = (
             "You are AcadGuard AI Code Assistant. Use clear, simple English ONLY. "
             "Help students write, explain, debug, convert code, and analyze complexity. "
+            "Follow the user's exact latest constraints instead of repeating an earlier draft unchanged. "
             f"{mode_rule} Never claim to have executed the code."
         )
         messages = [{"role": "system", "content": sys_prompt}]
@@ -1058,6 +1160,7 @@ class TwoGateRAG:
         t_llm0 = time.perf_counter()
         first_token_ms: Optional[float] = None
         chunks: List[str] = []
+        done_meta: Dict[str, Any] = {}
 
         try:
             with self._no_retry_client(timeout) as client:
@@ -1092,6 +1195,7 @@ class TwoGateRAG:
                                 chunks.append(clean_tok)
                                 yield {"type": "token", "content": clean_tok}
                         if data.get("done"):
+                            done_meta = data
                             break
 
             if chunks:
@@ -1103,6 +1207,9 @@ class TwoGateRAG:
                     "ollama_error": None,
                     "llm_first_token": first_token_ms or llm_total_ms,
                     "llm_total": llm_total_ms,
+                    "llm_load": round(float(done_meta.get("load_duration", 0)) / 1e6, 2),
+                    "prompt_tokens": int(done_meta.get("prompt_eval_count", 0) or 0),
+                    "output_tokens": int(done_meta.get("eval_count", 0) or 0),
                 }
                 return
             err_msg = f"Ollama ({settings.OLLAMA_MODEL}) returned an empty stream."
@@ -1226,20 +1333,51 @@ class TwoGateRAG:
         return raw_answer, None, (first_token_ms or total_ms), total_ms
 
     def _call_ollama(
-        self, query: str, regulation: str, context_blocks: List[str]
+        self,
+        query: str,
+        regulation: str,
+        context_blocks: List[str],
+        detail_level: str = "short",
+        model_name: Optional[str] = None,
+        is_staff: bool = False,
     ) -> Tuple[str, str, Optional[str]]:
-        """Backward-compatible wrapper used by tests and evaluate.py."""
+        """Generate grounded regulation answer with faithfulness check, 1 strict retry, or extractive fallback."""
         messages, num_predict = self._regulation_prompts(
-            query, regulation, context_blocks, "short"
+            query, regulation, context_blocks, detail_level, is_staff=is_staff
         )
-        ans, err, _, _ = self._call_ollama_sync(
-            messages, settings.OLLAMA_TEMPERATURE, num_predict
+        ctx_text = "\n".join(context_blocks)
+        target_model = model_name or settings.OLLAMA_MODEL
+        ans, err, _, _ = _call_kw_compat(
+            self._call_ollama_sync,
+            messages,
+            settings.OLLAMA_TEMPERATURE,
+            num_predict,
+            model_name=target_model,
         )
         if ans:
-            return ans, f"ollama:{settings.OLLAMA_MODEL}", None
+            ans = self._strip_raw_source_tokens(ans)
+            if self._check_answer_faithfulness(ans, ctx_text):
+                return ans, f"ollama:{target_model}", None
+            strict_msgs = messages + [
+                {
+                    "role": "user",
+                    "content": "Your previous draft included numbers not in the context. Rewrite using ONLY exact numbers and facts from the context, or quote the rule directly.",
+                }
+            ]
+            ans2, err2, _, _ = _call_kw_compat(
+                self._call_ollama_sync,
+                strict_msgs,
+                0.1,
+                num_predict,
+                model_name=target_model,
+            )
+            if ans2:
+                ans2 = self._strip_raw_source_tokens(ans2)
+                if self._check_answer_faithfulness(ans2, ctx_text):
+                    return ans2, f"ollama:{target_model}", None
         fallback = (
-            f"Verified {regulation} active regulation context:\n\n"
-            + "\n\n".join(context_blocks[:2])
+            f"From your {regulation} regulations:\n\n"
+            + "\n\n".join(f"- {blk}" for blk in context_blocks[:2])
         )
         return fallback, "extractive-fallback", err
 
@@ -1291,10 +1429,180 @@ class TwoGateRAG:
                 role="assistant",
                 content=response.answer,
                 citations_json=json.dumps([c.model_dump() for c in response.citations]),
-                audit_log_json=json.dumps(response.audit_log.model_dump()),
+                audit_log_json=json.dumps(
+                    response.audit_log.model_dump() if response.audit_log else {}
+                ),
             )
         )
         db.commit()
+
+    @staticmethod
+    def _is_staff_user(user: Any) -> bool:
+        role = str(getattr(user, "role", "") or "").lower()
+        return role in {"faculty", "hod", "admin"}
+
+    @staticmethod
+    def _suggest_follow_ups(query: str, intent: str, reg_upper: Optional[str]) -> List[str]:
+        """Return 2 deterministic rule-based follow-up chips (zero LLM calls)."""
+        q_low = (query or "").lower()
+        if intent == "code":
+            return ["Explain time & space complexity", "Show edge cases to test"]
+        if intent == "placement":
+            return ["Give me a 4-week prep plan", "Ask me a mock interview question"]
+        if intent == "document":
+            return ["Extract 5 key takeaways", "Generate 3 quiz questions"]
+        if intent == "regulation":
+            reg = reg_upper or "my"
+            if "attendance" in q_low or "condonation" in q_low:
+                return [
+                    f"What is the medical condonation limit in {reg}?",
+                    f"What happens if attendance is below 65% in {reg}?",
+                ]
+            if "exam" in q_low or "marks" in q_low:
+                return [
+                    f"What is the minimum pass mark in {reg}?",
+                    f"How are internal and external marks split in {reg}?",
+                ]
+            if "credit" in q_low or "promotion" in q_low:
+                return [
+                    f"What are the supplementary exam rules in {reg}?",
+                    f"How are SGPA and CGPA calculated in {reg}?",
+                ]
+            return [
+                f"What is the minimum attendance in {reg}?",
+                f"Explain the exam pattern in {reg}",
+            ]
+        return ["What is the minimum attendance?", "Give me a placement roadmap"]
+
+    @staticmethod
+    def _handle_conversational_special(
+        query: str, effective_reg: Optional[str], available_regs: List[str]
+    ) -> Optional[ChatQueryResponse]:
+        """Answer small talk, menu, empty, idk, and general multilingual inputs without retrieval or audit log."""
+        spec = classify_conversational_special(query)
+        kind = spec["kind"]
+        if kind is None:
+            return None
+
+        reg_txt = f" ({effective_reg})" if effective_reg else ""
+        if kind == "empty":
+            ans = "Hi! It looks like your message was empty. Ask me about your college rules, exams, placements, or coding!"
+            fus = ["What is the minimum attendance?", "What can you do?"]
+        elif kind == "idk":
+            ans = (
+                "No worries! We can start simple. Tell me if you want help with your attendance, "
+                "exam pattern, or placement preparation."
+            )
+            fus = ["What is the minimum attendance?", "Give me a placement roadmap"]
+        elif kind == "menu":
+            ans = (
+                f"Here is how I can help you{reg_txt}:\n\n"
+                "- **College Regulations:** Attendance, condonation, credits, exam pattern, and circulars.\n"
+                "- **Study Documents:** Summarize and quiz you on your uploaded PDFs.\n"
+                "- **Placements & Coding:** Roadmaps, mock interviews, and debugging help.\n\n"
+                "Tap one of the examples below to try!"
+            )
+            fus = [
+                "What is the minimum attendance?",
+                "Explain exam pattern",
+                "Give me a placement roadmap",
+                "Summarize my uploaded PDF",
+            ]
+        elif kind == "greeting":
+            ans = (
+                f"Hello! I am AcadGuard AI, your academic & career assistant{reg_txt}. "
+                "Ask me any regulation question, or ask for placement or coding help!"
+            )
+            fus = ["What is the minimum attendance?", "What can you do?"]
+        elif kind == "thanks":
+            ans = "You are very welcome! Let me know if you need anything else for your exams or placements."
+            fus = ["Explain exam pattern", "Give me a placement roadmap"]
+        elif kind == "stress":
+            ans = (
+                "Take a deep breath — exam stress is completely normal, and you can tackle it step by step.\n\n"
+                "- Focus on high-weightage topics first.\n"
+                "- Break your study into short 25-minute blocks with 5-minute breaks.\n"
+                "- Check your exact exam rules if you feel unsure about pass marks.\n\n"
+                "Next step: Want a quick study plan or your pass-mark rules?"
+            )
+            fus = ["What is the minimum pass mark?", "Make a 7-day study timetable"]
+        else:  # multilingual_general (Telugu / Hinglish without regulation keywords)
+            ans = (
+                "I work best in clear, simple English so I can keep every detail accurate, "
+                "and I am happy to simplify any answer for you.\n\n"
+                "- Please share your question in English (just say 'simplify' anytime for easier words).\n"
+                "- I can help with your college rules, exams, placements, or coding.\n\n"
+                "Next step: Try one of the quick options below!"
+            )
+            fus = ["What is the minimum attendance?", "Explain exam pattern"]
+
+        return ChatQueryResponse(
+            answer=ans,
+            clarification_required=False,
+            available_regulations=available_regs,
+            citations=[],
+            actions=[],
+            follow_ups=fus,
+            audit_log=None,
+        )
+
+    def _build_faq_response(
+        self,
+        query: str,
+        reg_upper: str,
+        faq_hit: Dict[str, Any],
+        start_time: float,
+    ) -> ChatQueryResponse:
+        """Build zero-LLM ChatQueryResponse for a matched Verified FAQ entry."""
+        entry = faq_hit["entry"]
+        citations: List[CitationItem] = []
+        for idx, sc in enumerate(entry.get("source_clauses") or []):
+            doc_name = sc.get("doc") or ""
+            page_num = int(sc.get("page") or 1)
+            sec_id = sc.get("clause_id") or f"{reg_upper}_FAQ_{entry['id']}_{idx + 1}"
+            label = f"{reg_upper} Regulations · {doc_name.replace('.pdf', '')} · p.{page_num}"
+            citations.append(
+                CitationItem(
+                    doc=doc_name,
+                    section=sec_id,
+                    page=page_num,
+                    snippet=(entry.get("quote") or entry.get("answer") or "")[:240],
+                    regulation=reg_upper,
+                    display_label=label,
+                )
+            )
+        total_ms = round((time.perf_counter() - start_time) * 1000, 2)
+        bd = LatencyBreakdown(llm_calls=0)
+        _record_perf("verified_faq", reg_upper, bd, total_ms)
+        return ChatQueryResponse(
+            answer=entry["answer"],
+            clarification_required=False,
+            available_regulations=get_supported_regulations(),
+            citations=citations,
+            actions=[],
+            follow_ups=self._suggest_follow_ups(query, "regulation", reg_upper),
+            faq_badge=faq_hit["badge"],
+            faq_id=entry["id"],
+            audit_log=TwoGateAuditLog(
+                gate1=Gate1Audit(
+                    status="LOCKED",
+                    regulation=reg_upper,
+                    filter={"regulation": reg_upper, "source": "verified_faq"},
+                    chunks_retrieved=len(citations),
+                ),
+                gate2=Gate2Audit(
+                    status="PASSED",
+                    blocked_clauses=[],
+                    injected_circulars=[],
+                    reason=[
+                        f"Verified FAQ {entry['id']} ({faq_hit['match_type']}={faq_hit['score']}) checked against Gate 2 supersession graph."
+                    ],
+                ),
+                llm_backend="verified-faq",
+                latency_ms=total_ms,
+                latency_breakdown_ms=bd,
+            ),
+        )
 
     def query(
         self,
@@ -1311,9 +1619,26 @@ class TwoGateRAG:
     ) -> ChatQueryResponse:
         """Execute Intent Router, Gate 1, Gate 2, and grounded generation."""
         start_time = time.perf_counter()
+        raw_query = query or ""
+        query = raw_query.strip()[:1000]
         profile_target = regulation if (regulation and regulation.strip()) else user
         resolved = resolve_profile(profile_target, query)
         effective_reg = resolved["regulation"]
+        is_staff = self._is_staff_user(user)
+
+        special_resp = self._handle_conversational_special(
+            raw_query, effective_reg, resolved["available_regulations"]
+        )
+        if special_resp is not None:
+            self._persist_turn(db, user_id, session_id, effective_reg, query or "(empty)", special_resp)
+            return special_resp
+
+        special_resp = self._handle_conversational_special(
+            query, effective_reg, resolved["available_regulations"]
+        )
+        if special_resp is not None:
+            self._persist_turn(db, user_id, session_id, effective_reg, query or "(empty)", special_resp)
+            return special_resp
 
         has_attachment = bool(
             db is not None
@@ -1360,6 +1685,7 @@ class TwoGateRAG:
                     clarification_required=False,
                     available_regulations=resolved["available_regulations"],
                     citations=doc_cites,
+                    follow_ups=self._suggest_follow_ups(query, "document", effective_reg),
                     audit_log=TwoGateAuditLog(
                         gate1=Gate1Audit(
                             status="GENERAL_MENTOR",
@@ -1398,7 +1724,8 @@ class TwoGateRAG:
                 reason_note = f"Intent '{effective_intent}' (not college regulations)."
             prompt_ms = round((time.perf_counter() - t_pb0) * 1000, 2)
             t_llm0 = time.perf_counter()
-            ans, err, _, _ = self._call_ollama_sync(
+            ans, err, _, _ = _call_kw_compat(
+                self._call_ollama_sync,
                 messages,
                 0.2 if effective_intent == "code" else 0.5,
                 num_predict,
@@ -1429,6 +1756,7 @@ class TwoGateRAG:
                 available_regulations=resolved["available_regulations"],
                 citations=[],
                 actions=_infer_actions(query, answer, effective_intent),
+                follow_ups=self._suggest_follow_ups(query, effective_intent, effective_reg),
                 audit_log=TwoGateAuditLog(
                     gate1=Gate1Audit(
                         status="GENERAL_MENTOR",
@@ -1512,11 +1840,49 @@ class TwoGateRAG:
             return response
 
         reg_upper = effective_reg.strip().upper()
+        if get_chunk_counts_by_regulation().get(reg_upper, 0) == 0:
+            total_ms = round((time.perf_counter() - start_time) * 1000, 2)
+            bd = LatencyBreakdown()
+            _record_perf("regulation", reg_upper, bd, total_ms)
+            response = ChatQueryResponse(
+                answer=f"The {reg_upper} regulation has not been uploaded yet. Please contact the Exam Branch.",
+                clarification_required=False,
+                available_regulations=get_supported_regulations(),
+                citations=[],
+                audit_log=TwoGateAuditLog(
+                    gate1=Gate1Audit(
+                        status="NOT_UPLOADED",
+                        regulation=reg_upper,
+                        filter=None,
+                        chunks_retrieved=0,
+                    ),
+                    gate2=Gate2Audit(
+                        status="SKIPPED",
+                        blocked_clauses=[],
+                        injected_circulars=[],
+                        reason=[f"No indexed chunks found for {reg_upper}."],
+                    ),
+                    llm_backend="none",
+                    latency_ms=total_ms,
+                    latency_breakdown_ms=bd,
+                ),
+            )
+            self._persist_turn(db, user_id, session_id, reg_upper, query, response)
+            return response
+
+        faq_hit = match_verified_faq(query, reg_upper, self.pruner)
+        if faq_hit is not None:
+            faq_resp = self._build_faq_response(query, reg_upper, faq_hit, start_time)
+            self._persist_turn(db, user_id, session_id, reg_upper, query, faq_resp)
+            return faq_resp
+
+        reg_history = self._get_recent_history(db, session_id)
         pipe = run_retrieval_pipeline_for_regulation(
             query=query,
             reg_upper=reg_upper,
             pruner=self.pruner,
             n_out=settings.TOP_K_RETRIEVAL,
+            history=reg_history,
         )
         where_filter = pipe["where_filter"]
         candidates = pipe["candidates"]
@@ -1560,6 +1926,7 @@ class TwoGateRAG:
             self._persist_turn(db, user_id, session_id, reg_upper, query, response)
             return response
 
+        is_staff = self._is_staff_user(user)
         t_pb0 = time.perf_counter()
         context_blocks, citations = self._build_context_and_citations(
             final_chunks, reg_upper
@@ -1567,8 +1934,13 @@ class TwoGateRAG:
         prompt_ms = round((time.perf_counter() - t_pb0) * 1000, 2)
 
         t_llm0 = time.perf_counter()
-        answer, llm_backend, ollama_error = self._call_ollama(
-            query=query, regulation=reg_upper, context_blocks=context_blocks
+        answer, llm_backend, ollama_error = _call_kw_compat(
+            self._call_ollama,
+            query=query,
+            regulation=reg_upper,
+            context_blocks=context_blocks,
+            detail_level=detail_level,
+            is_staff=is_staff,
         )
         llm_ms = round((time.perf_counter() - t_llm0) * 1000, 2)
         total_ms = round((time.perf_counter() - start_time) * 1000, 2)
@@ -1583,12 +1955,15 @@ class TwoGateRAG:
         )
         _record_perf("regulation", reg_upper, bd, total_ms)
 
+        citations = self._filter_supporting_citations(answer, citations)
+        fus = self._suggest_follow_ups(query, "regulation", reg_upper)
         response = ChatQueryResponse(
             answer=answer,
             clarification_required=False,
             available_regulations=get_supported_regulations(),
             citations=citations,
             actions=_infer_actions(query, answer, "regulation"),
+            follow_ups=fus,
             audit_log=TwoGateAuditLog(
                 gate1=Gate1Audit(
                     status="LOCKED",
@@ -1629,6 +2004,27 @@ class TwoGateRAG:
         profile_target = regulation if (regulation and regulation.strip()) else user
         resolved = resolve_profile(profile_target, query)
         effective_reg = resolved["regulation"]
+        is_staff = self._is_staff_user(user)
+
+        raw_query = query or ""
+        special_resp = self._handle_conversational_special(
+            raw_query, effective_reg, resolved["available_regulations"]
+        )
+        if special_resp is not None:
+            self._persist_turn(db, user_id, session_id, effective_reg, raw_query.strip() or "(empty)", special_resp)
+            yield {"type": "token", "content": special_resp.answer}
+            yield {
+                "type": "done",
+                "clarification_required": False,
+                "available_regulations": special_resp.available_regulations,
+                "citations": [],
+                "actions": special_resp.actions,
+                "follow_ups": special_resp.follow_ups,
+                "audit_log": None,
+            }
+            return
+
+        query = raw_query.strip()[:1000]
 
         has_attachment = bool(
             db is not None
@@ -1672,11 +2068,13 @@ class TwoGateRAG:
                 words = doc_ans.split(" ")
                 for idx, w in enumerate(words):
                     yield {"type": "token", "content": w + (" " if idx < len(words) - 1 else "")}
+                doc_fus = self._suggest_follow_ups(query, "document", effective_reg)
                 response = ChatQueryResponse(
                     answer=doc_ans,
                     clarification_required=False,
                     available_regulations=resolved["available_regulations"],
                     citations=doc_cites,
+                    follow_ups=doc_fus,
                     audit_log=TwoGateAuditLog(
                         gate1=Gate1Audit(
                             status="GENERAL_MENTOR",
@@ -1702,6 +2100,7 @@ class TwoGateRAG:
                     "clarification_required": False,
                     "available_regulations": response.available_regulations,
                     "citations": [c.model_dump() for c in doc_cites],
+                    "follow_ups": doc_fus,
                     "audit_log": response.audit_log.model_dump(),
                 }
                 return
@@ -1749,12 +2148,14 @@ class TwoGateRAG:
             )
             _record_perf(effective_intent, effective_reg, bd, total_ms)
             actions = _infer_actions(query, meta_info.get("answer", ""), effective_intent)
+            gen_fus = self._suggest_follow_ups(query, effective_intent, effective_reg)
             response = ChatQueryResponse(
                 answer=meta_info.get("answer", ""),
                 clarification_required=False,
                 available_regulations=resolved["available_regulations"],
                 citations=[],
                 actions=actions,
+                follow_ups=gen_fus,
                 audit_log=TwoGateAuditLog(
                     gate1=Gate1Audit(
                         status="GENERAL_MENTOR",
@@ -1781,6 +2182,7 @@ class TwoGateRAG:
                 "available_regulations": response.available_regulations,
                 "citations": [],
                 "actions": actions,
+                "follow_ups": gen_fus,
                 "audit_log": response.audit_log.model_dump(),
             }
             return
@@ -1881,12 +2283,72 @@ class TwoGateRAG:
             return
 
         reg_upper = effective_reg.strip().upper()
+        if get_chunk_counts_by_regulation().get(reg_upper, 0) == 0:
+            nf_msg = f"The {reg_upper} regulation has not been uploaded yet. Please contact the Exam Branch."
+            total_ms = round((time.perf_counter() - start_time) * 1000, 2)
+            bd = LatencyBreakdown()
+            _record_perf("regulation", reg_upper, bd, total_ms)
+            response = ChatQueryResponse(
+                answer=nf_msg,
+                clarification_required=False,
+                available_regulations=get_supported_regulations(),
+                citations=[],
+                audit_log=TwoGateAuditLog(
+                    gate1=Gate1Audit(
+                        status="NOT_UPLOADED",
+                        regulation=reg_upper,
+                        filter=None,
+                        chunks_retrieved=0,
+                    ),
+                    gate2=Gate2Audit(
+                        status="SKIPPED",
+                        blocked_clauses=[],
+                        injected_circulars=[],
+                        reason=[f"No indexed chunks found for {reg_upper}."],
+                    ),
+                    llm_backend="none",
+                    latency_ms=total_ms,
+                    latency_breakdown_ms=bd,
+                ),
+            )
+            self._persist_turn(db, user_id, session_id, reg_upper, query, response)
+            yield {"type": "token", "content": nf_msg}
+            yield {
+                "type": "done",
+                "clarification_required": False,
+                "available_regulations": response.available_regulations,
+                "citations": [],
+                "actions": [],
+                "audit_log": response.audit_log.model_dump(),
+            }
+            return
+
+        faq_hit = match_verified_faq(query, reg_upper, self.pruner)
+        if faq_hit is not None:
+            faq_resp = self._build_faq_response(query, reg_upper, faq_hit, start_time)
+            self._persist_turn(db, user_id, session_id, reg_upper, query, faq_resp)
+            yield {"type": "token", "content": faq_resp.answer}
+            yield {
+                "type": "done",
+                "clarification_required": False,
+                "available_regulations": faq_resp.available_regulations,
+                "citations": [c.model_dump() for c in faq_resp.citations],
+                "actions": faq_resp.actions,
+                "follow_ups": faq_resp.follow_ups,
+                "faq_badge": faq_resp.faq_badge,
+                "faq_id": faq_resp.faq_id,
+                "audit_log": faq_resp.audit_log.model_dump() if faq_resp.audit_log else None,
+            }
+            return
+
         yield {"type": "status", "message": "Applying circulars..."}
+        reg_history = self._get_recent_history(db, session_id)
         pipe = run_retrieval_pipeline_for_regulation(
             query=query,
             reg_upper=reg_upper,
             pruner=self.pruner,
             n_out=settings.TOP_K_RETRIEVAL,
+            history=reg_history,
         )
         where_filter = pipe["where_filter"]
         candidates = pipe["candidates"]
@@ -1943,7 +2405,7 @@ class TwoGateRAG:
             final_chunks, reg_upper
         )
         messages, num_predict = self._regulation_prompts(
-            query, reg_upper, context_blocks, detail_level
+            query, reg_upper, context_blocks, detail_level, is_staff=is_staff
         )
         prompt_ms = round((time.perf_counter() - t_pb0) * 1000, 2)
         fallback_reg = (
@@ -1964,6 +2426,8 @@ class TwoGateRAG:
             else:
                 yield evt
 
+        clean_ans = self._strip_raw_source_tokens(meta_info.get("answer", ""))
+        citations = self._filter_supporting_citations(clean_ans, citations)
         total_ms = round((time.perf_counter() - start_time) * 1000, 2)
         bd = LatencyBreakdown(
             embed_query=embed_ms,
@@ -1971,18 +2435,24 @@ class TwoGateRAG:
             gate2_prune=gate2_ms,
             rerank=rerank_ms,
             prompt_build=prompt_ms,
+            llm_load=meta_info.get("llm_load", 0.0),
             llm_first_token=meta_info.get("llm_first_token", 0.0),
             llm_total=meta_info.get("llm_total", 0.0),
+            prompt_tokens=meta_info.get("prompt_tokens", 0),
+            output_tokens=meta_info.get("output_tokens", 0),
+            llm_calls=1 if str(meta_info.get("llm_backend", "")).startswith("ollama:") else 0,
         )
         _record_perf("regulation", reg_upper, bd, total_ms)
 
-        actions = _infer_actions(query, meta_info.get("answer", ""), "regulation")
+        actions = _infer_actions(query, clean_ans, "regulation")
+        reg_fus = self._suggest_follow_ups(query, "regulation", reg_upper)
         response = ChatQueryResponse(
-            answer=meta_info.get("answer", ""),
+            answer=clean_ans,
             clarification_required=False,
             available_regulations=get_supported_regulations(),
             citations=citations,
             actions=actions,
+            follow_ups=reg_fus,
             audit_log=TwoGateAuditLog(
                 gate1=Gate1Audit(
                     status="LOCKED",
@@ -2007,6 +2477,7 @@ class TwoGateRAG:
             "available_regulations": response.available_regulations,
             "citations": [c.model_dump() for c in citations],
             "actions": actions,
+            "follow_ups": reg_fus,
             "audit_log": response.audit_log.model_dump(),
         }
 

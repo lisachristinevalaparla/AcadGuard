@@ -4,10 +4,11 @@ import { Html, OrbitControls } from "@react-three/drei";
 import { usePageVisible } from "./ThreeGuardrails";
 
 const LAYERS = [
-  { id: "R19", color: "#64748b", y: -1.05, label: "R19 (2019)" },
-  { id: "R20", color: "#d97706", y: -0.35, label: "R20 (2020-22)" },
-  { id: "R23", color: "#2563eb", y: 0.35, label: "R23 (2023-25)" },
-  { id: "R26", color: "#0d9488", y: 1.05, label: "R26 (2026+)" },
+  { id: "R16", color: "#0891b2", y: -1.3, label: "R16 (2016)" },
+  { id: "R19", color: "#64748b", y: -0.65, label: "R19 (2019)" },
+  { id: "R20", color: "#d97706", y: 0.0, label: "R20 (2020-22)" },
+  { id: "R23", color: "#2563eb", y: 0.65, label: "R23 (2023-25)" },
+  { id: "R26", color: "#0d9488", y: 1.3, label: "R26 (coming soon)" },
 ];
 
 function HeroScene({ selectedReg, onSelectReg, scrollProgress }) {
@@ -58,13 +59,13 @@ function HeroScene({ selectedReg, onSelectReg, scrollProgress }) {
                 <button
                   type="button"
                   onClick={() => onSelectReg(layer.id)}
-                  className={`rounded px-1.5 py-0.5 text-[10px] font-bold shadow-sm transition ${
+                  className={`whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-bold shadow-sm transition ${
                     isSelected
                       ? "bg-white text-slate-900 ring-2 ring-indigo-500"
                       : "bg-slate-900/80 text-white"
                   }`}
                 >
-                  {layer.id}
+                  {layer.id === "R26" ? "R26 · Soon" : layer.id}
                 </button>
               </Html>
             </mesh>

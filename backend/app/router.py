@@ -22,16 +22,17 @@ REGULATION_KEYWORDS = {
     "attendance", "condonation", "detention", "detained", "credit", "credits",
     "promotion", "grade", "grading", "internal", "external", "cie", "see",
     "marks", "supplementary", "backlog", "backlogs", "grace", "exam", "exams",
-    "regulation", "regulations", "circular", "circulars", "pass", "fee",
+    "regulation", "regulations", "circular", "circulars", "pass", "fee", "fees",
     "capstone", "on-duty", "re-registration", "syllabus", "cgpa", "sgpa",
     "r19", "r20", "r23", "r26", "r29", "lateral", "exam branch",
 }
 
 CODE_KEYWORDS = {
-    "code", "python", "java", "c++", "javascript", "typescript", "react",
-    "sql", "debug", "bug", "error", "traceback", "function", "algorithm",
-    "leetcode", "array", "linked list", "tree", "graph", "dp", "recursion",
-    "sorting", "binary search", "api", "html", "css", "oop", "program",
+    "code", "codes", "coding", "snippet", "script", "python", "java", "c++",
+    "javascript", "typescript", "react", "sql", "debug", "bug", "error",
+    "traceback", "function", "algorithm", "leetcode", "array", "linked list",
+    "tree", "graph", "dp", "recursion", "sorting", "binary search", "api",
+    "html", "css", "oop", "program",
 }
 
 PLACEMENT_KEYWORDS = {
@@ -194,3 +195,59 @@ def classify_intent(
         "split_parts": {"regulation_part": None, "general_part": None},
         "method": "llm",
     }
+
+
+_TELUGU_RE = re.compile(r"[\u0C00-\u0C7F]")
+_HINGLISH_WORDS = {
+    "kya", "hai", "kaise", "kitna", "kitne", "bhai", "yaar", "batao", "chahiye",
+    "entha", "emi", "enti", "cheppu", "kavali", "ledu", "avunu", "ela", "eppudu",
+}
+_GREETING_RE = re.compile(
+    r"^(?:hi|hello|hey|hii+|helo|good\s+(?:morning|afternoon|evening)|namaste|greetings)[!.,\s]*$",
+    re.IGNORECASE,
+)
+_THANKS_RE = re.compile(
+    r"^(?:thanks(?:\s+a\s+lot|\s+so\s+much)?|many\s+thanks|thank\s+you(?:\s+so\s+much|\s+very\s+much)?|thx|ty|appreciate\s+it)[!.,\s]*$",
+    re.IGNORECASE,
+)
+_MENU_RE = re.compile(
+    r"(?:what\s+can\s+you\s+do|help\s+me|your\s+features|show\s+menu|capabilities|how\s+can\s+you\s+help)",
+    re.IGNORECASE,
+)
+_STRESS_RE = re.compile(
+    r"\b(?:stressed|stress|anxious|anxiety|overwhelmed|worried|nervous|scared\s+of\s+exams?|burnout|tired\s+of\s+studying)\b",
+    re.IGNORECASE,
+)
+_IDK_RE = re.compile(
+    r"^(?:i\s+don'?t\s+know|idk|not\s+sure|no\s+idea|unsure)[!.,?\s]*$",
+    re.IGNORECASE,
+)
+
+
+def classify_conversational_special(message: str) -> Dict[str, Any]:
+    """Classify instant template cases (empty, idk, menu, small talk, Telugu/Hinglish)."""
+    raw = (message or "").strip()
+    low = " ".join(raw.lower().split())
+    has_telugu = bool(_TELUGU_RE.search(raw))
+    toks = set(re.findall(r"[a-z]+", low))
+    has_hinglish = bool(toks & _HINGLISH_WORDS)
+    has_reg = _has_keyword(low, REGULATION_KEYWORDS)
+
+    if not raw:
+        return {"kind": "empty", "has_reg": False, "multilingual": False}
+    if _IDK_RE.match(low):
+        return {"kind": "idk", "has_reg": False, "multilingual": False}
+    if _MENU_RE.search(low):
+        return {"kind": "menu", "has_reg": False, "multilingual": False}
+    if _GREETING_RE.match(low):
+        return {"kind": "greeting", "has_reg": False, "multilingual": False}
+    if _THANKS_RE.match(low):
+        return {"kind": "thanks", "has_reg": False, "multilingual": False}
+    if _STRESS_RE.search(low) and not _has_keyword(
+        low,
+        ["rule", "regulation", "percent", "credit", "marks", "attendance", "fee", "fees", "condonation", "detained", "sgpa", "cgpa", "circular", "pattern"],
+    ):
+        return {"kind": "stress", "has_reg": False, "multilingual": False}
+    if (has_telugu or has_hinglish) and not has_reg:
+        return {"kind": "multilingual_general", "has_reg": False, "multilingual": True}
+    return {"kind": None, "has_reg": has_reg, "multilingual": has_telugu or has_hinglish}

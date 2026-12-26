@@ -1,0 +1,1016 @@
+[
+  {
+    "id": "FAQ_R16_001",
+    "regulation": "R16",
+    "question": "How much overall attendance is mandatory to sit for semester exams under R16?",
+    "alt_phrasings": [
+      "Minimum percentage of classes needed for R16 end exams",
+      "Required attendance threshold for R16 students"
+    ],
+    "answer": "the Committees of the University as and when they ask for. 4. Attendance Requirements 1. A student is eligible to write the University examinations if he acquires a minimum of 75% of attendance in aggregate of all the subjects. 2. Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) in each semester may be granted by the College Academic Committee 3. Shortage of Attendance below 65%.",
+    "quote": "the Committees of the University as and when they ask for. 4. Attendance Requirements 1. A student is eligible to write the University examinations if he acquires a minimum of 75% of attendance in aggregate of all the subjects. 2. Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) in each semester may be granted by the College Academic Committee 3. Shortage of Attendance below 65%.",
+    "source_clauses": [
+      {
+        "doc": "R16-REGULATIONS.pdf",
+        "page": 4
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R16_002",
+    "regulation": "R16",
+    "question": "When can a R16 student apply for attendance condonation on medical grounds?",
+    "alt_phrasings": [
+      "Condonation eligibility range in R16",
+      "Medical shortage of attendance rules for R16"
+    ],
+    "answer": "write the University examinations if he acquires a minimum of 75% of attendance in aggregate of all the subjects. 2. Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) in each semester may be granted by the College Academic Committee 3. Shortage of Attendance below 65% in aggregate shall not be condoned. 4. A student who is short of attendance in semester may seek re-admission into.",
+    "quote": "write the University examinations if he acquires a minimum of 75% of attendance in aggregate of all the subjects. 2. Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) in each semester may be granted by the College Academic Committee 3. Shortage of Attendance below 65% in aggregate shall not be condoned. 4. A student who is short of attendance in semester may seek re-admission into.",
+    "source_clauses": [
+      {
+        "doc": "R16-REGULATIONS.pdf",
+        "page": 4
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R16_003",
+    "regulation": "R16",
+    "question": "What happens if a R16 student fails to meet the attendance requirement?",
+    "alt_phrasings": [
+      "Detained due to shortage of attendance in R16",
+      "Consequences of attendance below 65% in R16"
+    ],
+    "answer": "5.5 A student shall register and put up minimum attendance in all 180 credits and earn all 180 credits. 6. Course Pattern 1. The entire course of study is for four academic years, all the years are on semester pattern. 2. A student eligible to appear for the end semester examination in a subject, but absent from it or has failed in the end semester examination, may write the exam in that subject when conducted next. 3.",
+    "quote": "5.5 A student shall register and put up minimum attendance in all 180 credits and earn all 180 credits. 6. Course Pattern 1. The entire course of study is for four academic years, all the years are on semester pattern. 2. A student eligible to appear for the end semester examination in a subject, but absent from it or has failed in the end semester examination, may write the exam in that subject when conducted next. 3.",
+    "source_clauses": [
+      {
+        "doc": "R16-REGULATIONS.pdf",
+        "page": 5
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R16_004",
+    "regulation": "R16",
+    "question": "How many credits are needed for year-to-year promotion in R16?",
+    "alt_phrasings": [
+      "Credit promotion criteria for R16 B.Tech",
+      "Minimum credits to move to next year in R16"
+    ],
+    "answer": "six academic years. 1.2 The candidate shall register for 132 credits and secure all the 132 credits. 2. The attendance regulations of B. Tech. (Regular) shall be applicable to B.Tech. 3. Promotion Rule A student shall be promoted from second year to third year if he fulfills the minimum attendance requirement. A student shall be promoted from III year to IV year if he fulfils the academic requirements of 40% of the credits.",
+    "quote": "six academic years. 1.2 The candidate shall register for 132 credits and secure all the 132 credits. 2. The attendance regulations of B. Tech. (Regular) shall be applicable to B.Tech. 3. Promotion Rule A student shall be promoted from second year to third year if he fulfills the minimum attendance requirement. A student shall be promoted from III year to IV year if he fulfils the academic requirements of 40% of the credits.",
+    "source_clauses": [
+      {
+        "doc": "R16-REGULATIONS.pdf",
+        "page": 8
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R16_005",
+    "regulation": "R16",
+    "question": "What letter grades and grade points are used in R16?",
+    "alt_phrasings": [
+      "Grade point scale for R16",
+      "Marks to letter grade mapping in R16"
+    ],
+    "answer": "CGPA Marks Range Theory (Max – 100) Marks Range Lab (Max – 75) Letter Grade Level Grade Point ≥ 90 ≥ 67 >90 Outstanding 10 ≥80 to <90 ≥60 to <67 90-80 Excellent 9 ≥70 to <80 ≥52 to <60 80-70 Very Good 8 ≥60 to <70 ≥45 to <52 70-60 Good 7 ≥50 to <60 ≥37 to <45 60-50 Fair 6 ≥40 to <50 ≥30 to <37 50-40 Satisfactory 5 Pass 4 <40 <30 <40 Fail 0 Absent 0 Computation of SGPA The following procedure is to be adopted to compute.",
+    "quote": "CGPA Marks Range Theory (Max – 100) Marks Range Lab (Max – 75) Letter Grade Level Grade Point ≥ 90 ≥ 67 >90 Outstanding 10 ≥80 to <90 ≥60 to <67 90-80 Excellent 9 ≥70 to <80 ≥52 to <60 80-70 Very Good 8 ≥60 to <70 ≥45 to <52 70-60 Good 7 ≥50 to <60 ≥37 to <45 60-50 Fair 6 ≥40 to <50 ≥30 to <37 50-40 Satisfactory 5 Pass 4 <40 <30 <40 Fail 0 Absent 0 Computation of SGPA The following procedure is to be adopted to compute.",
+    "source_clauses": [
+      {
+        "doc": "R16-REGULATIONS.pdf",
+        "page": 5
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R16_006",
+    "regulation": "R16",
+    "question": "In R16 B.Tech academics, what is the official rule regarding sgpa cgpa?",
+    "alt_phrasings": [
+      "SGPA CGPA calculation formula for R16",
+      "Formula for semester and cumulative GPA in R16"
+    ],
+    "answer": "student shall register and put up minimum attendance in all 180 credits and earn all 180 credits. 6. Course Pattern 1. The entire course of study is for four academic years, all the years are on semester pattern. 2. A student eligible to appear for the end semester examination in a subject, but absent from it or has failed in the end semester examination, may write the exam in that subject when conducted next. 3. When.",
+    "quote": "student shall register and put up minimum attendance in all 180 credits and earn all 180 credits. 6. Course Pattern 1. The entire course of study is for four academic years, all the years are on semester pattern. 2. A student eligible to appear for the end semester examination in a subject, but absent from it or has failed in the end semester examination, may write the exam in that subject when conducted next. 3. When.",
+    "source_clauses": [
+      {
+        "doc": "R16-REGULATIONS.pdf",
+        "page": 5
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R16_007",
+    "regulation": "R16",
+    "question": "In R16 B.Tech academics, what is the official rule regarding exam pattern?",
+    "alt_phrasings": [
+      "Internal vs semester end exam marks distribution in R16",
+      "Assessment split for theory and practical subjects in R16"
+    ],
+    "answer": "be evaluated subject – wise with a maximum of 100 marks for theory subject and 75 marks for practical subject. The project work shall be evaluated for 200 marks. (ii) For theory subjects the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End - Examinations. (iii) For theory subjects, during the semester there shall be 2 tests. The weightage of Internal marks for 30 consists of Descriptive.",
+    "quote": "be evaluated subject – wise with a maximum of 100 marks for theory subject and 75 marks for practical subject. The project work shall be evaluated for 200 marks. (ii) For theory subjects the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End - Examinations. (iii) For theory subjects, during the semester there shall be 2 tests. The weightage of Internal marks for 30 consists of Descriptive.",
+    "source_clauses": [
+      {
+        "doc": "R16-REGULATIONS.pdf",
+        "page": 3
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R16_008",
+    "regulation": "R16",
+    "question": "How are mid-semester examination marks evaluated in R16?",
+    "alt_phrasings": [
+      "Midterm test pattern and marks in R16",
+      "Internal mid exam evaluation rules for R16"
+    ],
+    "answer": "semester shall be evaluated subject – wise with a maximum of 100 marks for theory subject and 75 marks for practical subject. The project work shall be evaluated for 200 marks. (ii) For theory subjects the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End - Examinations. (iii) For theory subjects, during the semester there shall be 2 tests. The weightage of Internal marks for 30 consists.",
+    "quote": "semester shall be evaluated subject – wise with a maximum of 100 marks for theory subject and 75 marks for practical subject. The project work shall be evaluated for 200 marks. (ii) For theory subjects the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End - Examinations. (iii) For theory subjects, during the semester there shall be 2 tests. The weightage of Internal marks for 30 consists.",
+    "source_clauses": [
+      {
+        "doc": "R16-REGULATIONS.pdf",
+        "page": 3
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R16_009",
+    "regulation": "R16",
+    "question": "Is on-duty attendance concession given for NSS, NCC, or co-curricular events in R16?",
+    "alt_phrasings": [
+      "Co-curricular or NSS attendance relaxation in R16",
+      "On duty credit for sports or technical events in R16"
+    ],
+    "answer": "Chief Superintendent/Assistant – Superintendent / any officer on duty or misbehaves or creates disturbance of any kind in and around the examination hall or organizes a walk out or instigates others to walk out, or threatens the officer-in charge or any person on duty in or outside the examination hall of any injury to his person or to any of his relations whether by words, either spoken or written or by signs or by visible.",
+    "quote": "Chief Superintendent/Assistant – Superintendent / any officer on duty or misbehaves or creates disturbance of any kind in and around the examination hall or organizes a walk out or instigates others to walk out, or threatens the officer-in charge or any person on duty in or outside the examination hall of any injury to his person or to any of his relations whether by words, either spoken or written or by signs or by visible.",
+    "source_clauses": [
+      {
+        "doc": "R16-REGULATIONS.pdf",
+        "page": 9
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R19_010",
+    "regulation": "R19",
+    "question": "How much overall attendance is mandatory to sit for semester exams under R19?",
+    "alt_phrasings": [
+      "Minimum percentage of classes needed for R19 end exams",
+      "Required attendance threshold for R19 students"
+    ],
+    "answer": "zero credits. There shall be no external examination. However, attendance in the audit course shall be considered while calculating aggregate attendance and student shall be declared to have passed the mandatory course only when he/she secures 40% or more in the mid examinations. In case, the student fails, a re-examination shall be conducted for failed candidates every six months/semester at a mutually convenient date.",
+    "quote": "zero credits. There shall be no external examination. However, attendance in the audit course shall be considered while calculating aggregate attendance and student shall be declared to have passed the mandatory course only when he/she secures 40% or more in the mid examinations. In case, the student fails, a re-examination shall be conducted for failed candidates every six months/semester at a mutually convenient date.",
+    "source_clauses": [
+      {
+        "doc": "R19 Regulation rules.pdf",
+        "page": 3
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R19_011",
+    "regulation": "R19",
+    "question": "When can a R19 student apply for attendance condonation on medical grounds?",
+    "alt_phrasings": [
+      "Condonation eligibility range in R19",
+      "Medical shortage of attendance rules for R19"
+    ],
+    "answer": "However, attendance in the mandatory course of minimum attendance (75%) in that particular subject. 4. Attendance Requirements: i. A student is eligible to write the University examinations if lie acquires a minimum of 50% in each subject and 75% of attendance in aggregate of all the subjects. ii. Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) in each semester may be granted.",
+    "quote": "However, attendance in the mandatory course of minimum attendance (75%) in that particular subject. 4. Attendance Requirements: i. A student is eligible to write the University examinations if lie acquires a minimum of 50% in each subject and 75% of attendance in aggregate of all the subjects. ii. Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) in each semester may be granted.",
+    "source_clauses": [
+      {
+        "doc": "R19 Regulation rules.pdf",
+        "page": 3
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R19_012",
+    "regulation": "R19",
+    "question": "What happens if a R19 student fails to meet the attendance requirement?",
+    "alt_phrasings": [
+      "Detained due to shortage of attendance in R19",
+      "Consequences of attendance below 65% in R19"
+    ],
+    "answer": "not less than 35% of marks in the end semester exam, and minimum 40% of marks in the sum total of the internal marks and end semester examination marks. 5.2 A student shall be promoted from first year to second year if he fulfills the minimum attendance requirement. 5.3 A student will be promoted from II year to III year if he fulfills the academic requirement of 40% of the credits up to either II year I semester or II.",
+    "quote": "not less than 35% of marks in the end semester exam, and minimum 40% of marks in the sum total of the internal marks and end semester examination marks. 5.2 A student shall be promoted from first year to second year if he fulfills the minimum attendance requirement. 5.3 A student will be promoted from II year to III year if he fulfills the academic requirement of 40% of the credits up to either II year I semester or II.",
+    "source_clauses": [
+      {
+        "doc": "R19 Regulation rules.pdf",
+        "page": 4
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R19_013",
+    "regulation": "R19",
+    "question": "How many credits are needed for year-to-year promotion in R19?",
+    "alt_phrasings": [
+      "Credit promotion criteria for R19 B.Tech",
+      "Minimum credits to move to next year in R19"
+    ],
+    "answer": "marks and end semester examination marks. 5.2 A student shall be promoted from first year to second year if he fulfills the minimum attendance requirement. 5.3 A student will be promoted from II year to III year if he fulfills the academic requirement of 40% of the credits up to either II year I semester or II year II semester from all the examinations, whether or not the candidate takes the examinations and secures prescribed.",
+    "quote": "marks and end semester examination marks. 5.2 A student shall be promoted from first year to second year if he fulfills the minimum attendance requirement. 5.3 A student will be promoted from II year to III year if he fulfills the academic requirement of 40% of the credits up to either II year I semester or II year II semester from all the examinations, whether or not the candidate takes the examinations and secures prescribed.",
+    "source_clauses": [
+      {
+        "doc": "R19 Regulation rules.pdf",
+        "page": 4
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R19_014",
+    "regulation": "R19",
+    "question": "What letter grades and grade points are used in R19?",
+    "alt_phrasings": [
+      "Grade point scale for R19",
+      "Marks to letter grade mapping in R19"
+    ],
+    "answer": "following procedure is to be adopted to compute the Semester Grade Point Average. (SGPA) and Cumulative Grade Point Average (CGPA):.",
+    "quote": "following procedure is to be adopted to compute the Semester Grade Point Average. (SGPA) and Cumulative Grade Point Average (CGPA):.",
+    "source_clauses": [
+      {
+        "doc": "R19 Regulation rules.pdf",
+        "page": 4
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R19_015",
+    "regulation": "R19",
+    "question": "In R19 B.Tech academics, what is the official rule regarding sgpa cgpa?",
+    "alt_phrasings": [
+      "SGPA CGPA calculation formula for R19",
+      "Formula for semester and cumulative GPA in R19"
+    ],
+    "answer": "III year if he fulfills the academic requirement of 40% of the credits up to either II year I semester or II year II semester from all the examinations, whether or not the candidate takes the examinations and secures prescribed minimum attendance in II year II semester. 5.4 A student shall be promoted from III year to IV year if he fulfils the academic requirements of 40% of the credits up to either III year I semester.",
+    "quote": "III year if he fulfills the academic requirement of 40% of the credits up to either II year I semester or II year II semester from all the examinations, whether or not the candidate takes the examinations and secures prescribed minimum attendance in II year II semester. 5.4 A student shall be promoted from III year to IV year if he fulfils the academic requirements of 40% of the credits up to either III year I semester.",
+    "source_clauses": [
+      {
+        "doc": "R19 Regulation rules.pdf",
+        "page": 4
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R19_016",
+    "regulation": "R19",
+    "question": "In R19 B.Tech academics, what is the official rule regarding exam pattern?",
+    "alt_phrasings": [
+      "Internal vs semester end exam marks distribution in R19",
+      "Assessment split for theory and practical subjects in R19"
+    ],
+    "answer": "(ii) For theory subjects the distribution shall be 25 marks for Internal Evaluation and 75 marks for the End – Examinations. (iii) For theory subjects, during a semester, there shall be two mid-term examinations. Each mid-term examination consists of one objective paper, one descriptive paper and one assignment. The objective paper and the descriptive paper shall be for 10 marks each with a total duration of 1 hour 50.",
+    "quote": "(ii) For theory subjects the distribution shall be 25 marks for Internal Evaluation and 75 marks for the End – Examinations. (iii) For theory subjects, during a semester, there shall be two mid-term examinations. Each mid-term examination consists of one objective paper, one descriptive paper and one assignment. The objective paper and the descriptive paper shall be for 10 marks each with a total duration of 1 hour 50.",
+    "source_clauses": [
+      {
+        "doc": "R19 Regulation rules.pdf",
+        "page": 2
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R19_017",
+    "regulation": "R19",
+    "question": "How are mid-semester examination marks evaluated in R19?",
+    "alt_phrasings": [
+      "Midterm test pattern and marks in R19",
+      "Internal mid exam evaluation rules for R19"
+    ],
+    "answer": "(ii) For theory subjects the distribution shall be 25 marks for Internal Evaluation and 75 marks for the End – Examinations. (iii) For theory subjects, during a semester, there shall be two mid-term examinations. Each mid-term examination consists of one objective paper, one descriptive paper and one assignment. The objective paper and the descriptive paper shall be for 10 marks each with a total duration of 1 hour 50.",
+    "quote": "(ii) For theory subjects the distribution shall be 25 marks for Internal Evaluation and 75 marks for the End – Examinations. (iii) For theory subjects, during a semester, there shall be two mid-term examinations. Each mid-term examination consists of one objective paper, one descriptive paper and one assignment. The objective paper and the descriptive paper shall be for 10 marks each with a total duration of 1 hour 50.",
+    "source_clauses": [
+      {
+        "doc": "R19 Regulation rules.pdf",
+        "page": 2
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_018",
+    "regulation": "R20",
+    "question": "How much overall attendance is mandatory to sit for semester exams under R20?",
+    "alt_phrasings": [
+      "Minimum percentage of classes needed for R20 end exams",
+      "Required attendance threshold for R20 students"
+    ],
+    "answer": "offered by the Department, then the department shall mark overall attendance of the student for the remaining courses in that semester excluding the skill course in all the calculations of mandatory attendance requirements upon producing a valid certificate. However, the student is deemed to have fulfilled the attendance requirement of the course, if the external agency issues a certificate with satisfactory condition.",
+    "quote": "offered by the Department, then the department shall mark overall attendance of the student for the remaining courses in that semester excluding the skill course in all the calculations of mandatory attendance requirements upon producing a valid certificate. However, the student is deemed to have fulfilled the attendance requirement of the course, if the external agency issues a certificate with satisfactory condition.",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 5
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_019",
+    "regulation": "R20",
+    "question": "When can a R20 student apply for attendance condonation on medical grounds?",
+    "alt_phrasings": [
+      "Condonation eligibility range in R20",
+      "Medical shortage of attendance rules for R20"
+    ],
+    "answer": "examinations if he acquires a minimum of 40% in each subject and 75% of attendance in aggregate of all the subjects. b) Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) may be granted by the College Academic Committee. However, this condonation concession is applicable only to any two semesters during the entire programme. c) Shortage of Attendance below 65% in aggregate shall.",
+    "quote": "examinations if he acquires a minimum of 40% in each subject and 75% of attendance in aggregate of all the subjects. b) Condonation of shortage of attendance in aggregate up to 10% (65% and above and below 75%) may be granted by the College Academic Committee. However, this condonation concession is applicable only to any two semesters during the entire programme. c) Shortage of Attendance below 65% in aggregate shall.",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 5
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_020",
+    "regulation": "R20",
+    "question": "What happens if a R20 student fails to meet the attendance requirement?",
+    "alt_phrasings": [
+      "Detained due to shortage of attendance in R20",
+      "Consequences of attendance below 65% in R20"
+    ],
+    "answer": "evaluated for 140 marks. 10. Recounting of Marks in the End Semester Examination: A student can request for recounting of his/her answer book on payment of a prescribed fee as per university norms. 11. Re-evaluation or Revaluation by Challenge of the End Semester Examination: A student can request for Revaluation or Revaluation by Challenge of his/her answer book on payment of a prescribed fee as per university norms.",
+    "quote": "evaluated for 140 marks. 10. Recounting of Marks in the End Semester Examination: A student can request for recounting of his/her answer book on payment of a prescribed fee as per university norms. 11. Re-evaluation or Revaluation by Challenge of the End Semester Examination: A student can request for Revaluation or Revaluation by Challenge of his/her answer book on payment of a prescribed fee as per university norms.",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 9
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_021",
+    "regulation": "R20",
+    "question": "How many credits are needed for year-to-year promotion in R20?",
+    "alt_phrasings": [
+      "Credit promotion criteria for R20 B.Tech",
+      "Minimum credits to move to next year in R20"
+    ],
+    "answer": "Examinations: A student who has failed to secure the required credits can appear for a supplementary examination, as per the schedule announced by the University. 13. Malpractices in Examinations: Disciplinary action shall be taken in case of malpractices during Mid/End examinations as per the rules framed by the University. 14. Promotion Rules The following academic requirements have to be satisfied in addition to the.",
+    "quote": "Examinations: A student who has failed to secure the required credits can appear for a supplementary examination, as per the schedule announced by the University. 13. Malpractices in Examinations: Disciplinary action shall be taken in case of malpractices during Mid/End examinations as per the rules framed by the University. 14. Promotion Rules The following academic requirements have to be satisfied in addition to the.",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 9
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_022",
+    "regulation": "R20",
+    "question": "What letter grades and grade points are used in R20?",
+    "alt_phrasings": [
+      "Grade point scale for R20",
+      "Marks to letter grade mapping in R20"
+    ],
+    "answer": "successfully and earned the credits if he/she secures an acceptable letter grade in the range A+ to E as given below. Letter grade ‘F’ in any course implies failure of the student in that course and no credits earned. Absent is also treated as no credits earned. For project same % percentages will be followed for grading. Marks Range Theory (Max – 100) Marks Range Lab (Max – 50) Level Letter Grade Grade Point ≥ 90 ≥ 45.",
+    "quote": "successfully and earned the credits if he/she secures an acceptable letter grade in the range A+ to E as given below. Letter grade ‘F’ in any course implies failure of the student in that course and no credits earned. Absent is also treated as no credits earned. For project same % percentages will be followed for grading. Marks Range Theory (Max – 100) Marks Range Lab (Max – 50) Level Letter Grade Grade Point ≥ 90 ≥ 45.",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 9
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_023",
+    "regulation": "R20",
+    "question": "In R20 B.Tech academics, what is the official rule regarding sgpa cgpa?",
+    "alt_phrasings": [
+      "SGPA CGPA calculation formula for R20",
+      "Formula for semester and cumulative GPA in R20"
+    ],
+    "answer": "Minimum number of instruction days in each semester is 90. d) Grade points, based on percentage of marks awarded for each course will form the basis for calculation of SGPA (Semester Grade Point Average) and CGPA (Cumulative Grade Point Average). e) The total credits for the Programme are 160. f) A three-week induction program is mandatory for all first year UG students and shall be conducted as per AICTE/UGC/APSCHE guidelines.",
+    "quote": "Minimum number of instruction days in each semester is 90. d) Grade points, based on percentage of marks awarded for each course will form the basis for calculation of SGPA (Semester Grade Point Average) and CGPA (Cumulative Grade Point Average). e) The total credits for the Programme are 160. f) A three-week induction program is mandatory for all first year UG students and shall be conducted as per AICTE/UGC/APSCHE guidelines.",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 3
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_024",
+    "regulation": "R20",
+    "question": "How do supplementary examinations work for failed courses in R20?",
+    "alt_phrasings": [
+      "Rules for clearing failed subjects in R20 supplementary exams",
+      "Supplementary exam eligibility in R20"
+    ],
+    "answer": "marks. The external evaluation of Project Work is a Viva-Voce Examination conducted in the presence of internal examiner and external examiner appointed by the University and is evaluated for 140 marks. 10. Recounting of Marks in the End Semester Examination: A student can request for recounting of his/her answer book on payment of a prescribed fee as per university norms. 11. Re-evaluation or Revaluation by Challenge.",
+    "quote": "marks. The external evaluation of Project Work is a Viva-Voce Examination conducted in the presence of internal examiner and external examiner appointed by the University and is evaluated for 140 marks. 10. Recounting of Marks in the End Semester Examination: A student can request for recounting of his/her answer book on payment of a prescribed fee as per university norms. 11. Re-evaluation or Revaluation by Challenge.",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 9
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_025",
+    "regulation": "R20",
+    "question": "Can a R20 student apply for revaluation or recounting of answer scripts?",
+    "alt_phrasings": [
+      "Revaluation and recounting procedure in R20",
+      "Answer script re-evaluation rules for R20"
+    ],
+    "answer": "Committee consisting of supervisor, a senior faculty and HOD for 30 marks. The external evaluation of Project Work is a Viva-Voce Examination conducted in the presence of internal examiner and external examiner appointed by the University and is evaluated for 140 marks. 10. Recounting of Marks in the End Semester Examination: A student can request for recounting of his/her answer book on payment of a prescribed fee as.",
+    "quote": "Committee consisting of supervisor, a senior faculty and HOD for 30 marks. The external evaluation of Project Work is a Viva-Voce Examination conducted in the presence of internal examiner and external examiner appointed by the University and is evaluated for 140 marks. 10. Recounting of Marks in the End Semester Examination: A student can request for recounting of his/her answer book on payment of a prescribed fee as.",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 9
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_026",
+    "regulation": "R20",
+    "question": "In R20 B.Tech academics, what is the official rule regarding exam pattern?",
+    "alt_phrasings": [
+      "Internal vs semester end exam marks distribution in R20",
+      "Assessment split for theory and practical subjects in R20"
+    ],
+    "answer": "examination section within one week from the submission. (h) Internal marks can be calculated with 80% weightage for better of the two mids and 20% Weightage for another mid exam. Example: Mid-1 marks = Marks secured in (online examination-1+descriptive examination-1 +one assignment-1) Mid-2 marks = Marks secured in (online examination-2+descriptive examination-2 +one assignment-2) Final internal Marks = (Best of (Mid-1/Mid-2).",
+    "quote": "examination section within one week from the submission. (h) Internal marks can be calculated with 80% weightage for better of the two mids and 20% Weightage for another mid exam. Example: Mid-1 marks = Marks secured in (online examination-1+descriptive examination-1 +one assignment-1) Mid-2 marks = Marks secured in (online examination-2+descriptive examination-2 +one assignment-2) Final internal Marks = (Best of (Mid-1/Mid-2).",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 7
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_027",
+    "regulation": "R20",
+    "question": "How are mid-semester examination marks evaluated in R20?",
+    "alt_phrasings": [
+      "Midterm test pattern and marks in R20",
+      "Internal mid exam evaluation rules for R20"
+    ],
+    "answer": "to credit courses 9. Evaluation-Distribution and Weightage of marks (i) Paper setting and evaluation of the answer scripts shall be done as per the procedures laid down by the University Examination section from time to time. (ii) For non-credit mandatory courses, like Environmental Sciences, Universal Human Values, Ethics, Indian Constitution, Essence of Indian Traditional Knowledge, the student has to secure 40% of.",
+    "quote": "to credit courses 9. Evaluation-Distribution and Weightage of marks (i) Paper setting and evaluation of the answer scripts shall be done as per the procedures laid down by the University Examination section from time to time. (ii) For non-credit mandatory courses, like Environmental Sciences, Universal Human Values, Ethics, Indian Constitution, Essence of Indian Traditional Knowledge, the student has to secure 40% of.",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 6
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R20_028",
+    "regulation": "R20",
+    "question": "Is on-duty attendance concession given for NSS, NCC, or co-curricular events in R20?",
+    "alt_phrasings": [
+      "Co-curricular or NSS attendance relaxation in R20",
+      "On duty credit for sports or technical events in R20"
+    ],
+    "answer": "at large. m) All students shall be mandatorily registered for NCC/NSS activities. n) Each college shall assign a faculty advisor/mentor after admission to each student or group of students from same department to provide guidance in courses registration/career growth/placements/opportunities for higher studies/GATE/other competitive exams etc. 5. Subject/Course Classification: All subjects/courses offered for the undergraduate.",
+    "quote": "at large. m) All students shall be mandatorily registered for NCC/NSS activities. n) Each college shall assign a faculty advisor/mentor after admission to each student or group of students from same department to provide guidance in courses registration/career growth/placements/opportunities for higher studies/GATE/other competitive exams etc. 5. Subject/Course Classification: All subjects/courses offered for the undergraduate.",
+    "source_clauses": [
+      {
+        "doc": "R20-REGULATIONS.pdf",
+        "page": 3
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_029",
+    "regulation": "R23",
+    "question": "How much overall attendance is mandatory to sit for semester exams under R23?",
+    "alt_phrasings": [
+      "Minimum percentage of classes needed for R23 end exams",
+      "Required attendance threshold for R23 students"
+    ],
+    "answer": "either in the college or in online platforms like SWAYAM with a minimum duration of 12 weeks for a 3-credit course and 8 weeks duration for a 2-credit course satisfying the criteria for credit mobility. If the courses under Honors are offered in conventional mode, then the teaching and evaluation procedure shall be similar to regular B. Tech courses. vii) The attendance for the registered courses under Honors and regular.",
+    "quote": "either in the college or in online platforms like SWAYAM with a minimum duration of 12 weeks for a 3-credit course and 8 weeks duration for a 2-credit course satisfying the criteria for credit mobility. If the courses under Honors are offered in conventional mode, then the teaching and evaluation procedure shall be similar to regular B. Tech courses. vii) The attendance for the registered courses under Honors and regular.",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 14
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_030",
+    "regulation": "R23",
+    "question": "When can a R23 student apply for attendance condonation on medical grounds?",
+    "alt_phrasings": [
+      "Condonation eligibility range in R23",
+      "Medical shortage of attendance rules for R23"
+    ],
+    "answer": "The selected students shall submit their willingness to the principal through his/her parent department offering Honors. The parent department shall maintain the record of student pursuing the Honors. iii) The students enrolled in the Honors courses will be monitored continuously. An advisor/mentor from parent department shall be assigned to a group of students to monitor the progress. iv) There is no fee for registration.",
+    "quote": "The selected students shall submit their willingness to the principal through his/her parent department offering Honors. The parent department shall maintain the record of student pursuing the Honors. iii) The students enrolled in the Honors courses will be monitored continuously. An advisor/mentor from parent department shall be assigned to a group of students to monitor the progress. iv) There is no fee for registration.",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 15
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_031",
+    "regulation": "R23",
+    "question": "What happens if a R23 student fails to meet the attendance requirement?",
+    "alt_phrasings": [
+      "Detained due to shortage of attendance in R23",
+      "Consequences of attendance below 65% in R23"
+    ],
+    "answer": "JNTUK B.Tech. R23 Regulations 15 Honors. iii) If a student is detained due to lack of attendance either in Major or in Honors, registration shall be cancelled. iv) Transfer of credits from Honors to regular B. Tech degree and vice-versa shall not be permitted. v) Honors is to be completed simultaneously with a Major degree program. Registration for Honors: i) The eligible and interested students shall apply through the.",
+    "quote": "JNTUK B.Tech. R23 Regulations 15 Honors. iii) If a student is detained due to lack of attendance either in Major or in Honors, registration shall be cancelled. iv) Transfer of credits from Honors to regular B. Tech degree and vice-versa shall not be permitted. v) Honors is to be completed simultaneously with a Major degree program. Registration for Honors: i) The eligible and interested students shall apply through the.",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 15
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_032",
+    "regulation": "R23",
+    "question": "How many credits are needed for year-to-year promotion in R23?",
+    "alt_phrasings": [
+      "Credit promotion criteria for R23 B.Tech",
+      "Minimum credits to move to next year in R23"
+    ],
+    "answer": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations 16 18. Promotion Rules: The following academic requirements must be satisfied in addition to the attendance requirements mentioned in section 16. i) A student shall be promoted from first year to second year if he/she fulfils the minimum attendance requirement as per university norms. ii) A student will be promoted from II to III year if he/she fulfils the academic.",
+    "quote": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations 16 18. Promotion Rules: The following academic requirements must be satisfied in addition to the attendance requirements mentioned in section 16. i) A student shall be promoted from first year to second year if he/she fulfils the minimum attendance requirement as per university norms. ii) A student will be promoted from II to III year if he/she fulfils the academic.",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 16
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_033",
+    "regulation": "R23",
+    "question": "What letter grades and grade points are used in R23?",
+    "alt_phrasings": [
+      "Grade point scale for R23",
+      "Marks to letter grade mapping in R23"
+    ],
+    "answer": "performance, a 10-point Absolute Grading System using the following Letter Grades and corresponding percentage of marks shall be followed: After each course is evaluated for 100 marks, the marks obtained in each course will be converted to a corresponding letter grade as given below, depending on the range in which the marks obtained by the student fall. Structure of Grading of Academic Performance Range in which the.",
+    "quote": "performance, a 10-point Absolute Grading System using the following Letter Grades and corresponding percentage of marks shall be followed: After each course is evaluated for 100 marks, the marks obtained in each course will be converted to a corresponding letter grade as given below, depending on the range in which the marks obtained by the student fall. Structure of Grading of Academic Performance Range in which the.",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 16
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_034",
+    "regulation": "R23",
+    "question": "In R23 B.Tech academics, what is the official rule regarding sgpa cgpa?",
+    "alt_phrasings": [
+      "SGPA CGPA calculation formula for R23",
+      "Formula for semester and cumulative GPA in R23"
+    ],
+    "answer": "letter grade and this will not be counted for the computation of SGPA/CGPA/Percentage. Computation of Semester Grade Point Average (SGPA) and Cumulative Grade Point Average (CGPA): The Semester Grade Point Average (SGPA) is the ratio of sum of the product of the number of credits with the grade points scored by a student in all the courses taken by a student and the sum of the number of credits of all the courses undergone.",
+    "quote": "letter grade and this will not be counted for the computation of SGPA/CGPA/Percentage. Computation of Semester Grade Point Average (SGPA) and Cumulative Grade Point Average (CGPA): The Semester Grade Point Average (SGPA) is the ratio of sum of the product of the number of credits with the grade points scored by a student in all the courses taken by a student and the sum of the number of credits of all the courses undergone.",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 17
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_035",
+    "regulation": "R23",
+    "question": "How do supplementary examinations work for failed courses in R23?",
+    "alt_phrasings": [
+      "Rules for clearing failed subjects in R23 supplementary exams",
+      "Supplementary exam eligibility in R23"
+    ],
+    "answer": "obtaining Grade ‘F’ or Grade ‘Ab’ in a subject shall be considered failed and will be required to reappear for that subject when it is offered the next supplementary examination. ii) For non-credit audit courses, “Satisfactory” or “Unsatisfactory” shall be indicated instead of the letter grade and this will not be counted for the computation of SGPA/CGPA/Percentage. Computation of Semester Grade Point Average (SGPA) and.",
+    "quote": "obtaining Grade ‘F’ or Grade ‘Ab’ in a subject shall be considered failed and will be required to reappear for that subject when it is offered the next supplementary examination. ii) For non-credit audit courses, “Satisfactory” or “Unsatisfactory” shall be indicated instead of the letter grade and this will not be counted for the computation of SGPA/CGPA/Percentage. Computation of Semester Grade Point Average (SGPA) and.",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 17
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_036",
+    "regulation": "R23",
+    "question": "In R23 B.Tech academics, what is the official rule regarding exam pattern?",
+    "alt_phrasings": [
+      "Internal vs semester end exam marks distribution in R23",
+      "Assessment split for theory and practical subjects in R23"
+    ],
+    "answer": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations 7 Theory Courses Assessment Method Marks Continuous Internal Assessment 30 Semester End Examination 70 Total 100 i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End-Examination. ii) For practical subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End- Examination. iii).",
+    "quote": "ENGINEERING CURRICULUM - 2023 JNTUK B.Tech. R23 Regulations 7 Theory Courses Assessment Method Marks Continuous Internal Assessment 30 Semester End Examination 70 Total 100 i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End-Examination. ii) For practical subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End- Examination. iii).",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 7
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_037",
+    "regulation": "R23",
+    "question": "How are mid-semester examination marks evaluated in R23?",
+    "alt_phrasings": [
+      "Midterm test pattern and marks in R23",
+      "Internal mid exam evaluation rules for R23"
+    ],
+    "answer": "JNTUK B.Tech. R23 Regulations 7 Theory Courses Assessment Method Marks Continuous Internal Assessment 30 Semester End Examination 70 Total 100 i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End-Examination. ii) For practical subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End- Examination. iii) If any course contains two different.",
+    "quote": "JNTUK B.Tech. R23 Regulations 7 Theory Courses Assessment Method Marks Continuous Internal Assessment 30 Semester End Examination 70 Total 100 i) For theory subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End-Examination. ii) For practical subject, the distribution shall be 30 marks for Internal Evaluation and 70 marks for the End- Examination. iii) If any course contains two different.",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 7
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_038",
+    "regulation": "R23",
+    "question": "What are the rules for clearing backlog subjects in R23?",
+    "alt_phrasings": [
+      "Backlog clearance rules for R23",
+      "Maximum duration or rules for backlogs in R23"
+    ],
+    "answer": "Engineering & Technology. ii) A student shall earn additional 15 credits for award of B.Tech.(Honors) degree from same branch/department/discipline registered for major degree. This is in addition to the credits essential for obtaining the Undergraduate degree in Major Discipline (i.e., 160 credits). iii) A student is permitted to register for Honors in IV semester after the results of III Semester are declared and students.",
+    "quote": "Engineering & Technology. ii) A student shall earn additional 15 credits for award of B.Tech.(Honors) degree from same branch/department/discipline registered for major degree. This is in addition to the credits essential for obtaining the Undergraduate degree in Major Discipline (i.e., 160 credits). iii) A student is permitted to register for Honors in IV semester after the results of III Semester are declared and students.",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 14
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  },
+  {
+    "id": "FAQ_R23_039",
+    "regulation": "R23",
+    "question": "Is on-duty attendance concession given for NSS, NCC, or co-curricular events in R23?",
+    "alt_phrasings": [
+      "Co-curricular or NSS attendance relaxation in R23",
+      "On duty credit for sports or technical events in R23"
+    ],
+    "answer": "per the guidelines issued by AICTE. v. Health/wellness/yoga/sports and NSS /NCC /Scouts & Guides / Community service activities are made mandatory as credit courses for all the undergraduate students. vi. Courses like Environmental Sciences, Indian Constitution, Technical Paper Writing & IPR are offered as non-credit mandatory courses for all the undergraduate students. vii. Design Thinking for Innovation & Tinkering.",
+    "quote": "per the guidelines issued by AICTE. v. Health/wellness/yoga/sports and NSS /NCC /Scouts & Guides / Community service activities are made mandatory as credit courses for all the undergraduate students. vi. Courses like Environmental Sciences, Indian Constitution, Technical Paper Writing & IPR are offered as non-credit mandatory courses for all the undergraduate students. vii. Design Thinking for Innovation & Tinkering.",
+    "source_clauses": [
+      {
+        "doc": "R23.pdf",
+        "page": 5
+      }
+    ],
+    "status": "machine_checked",
+    "verified_by": null,
+    "verified_on": null,
+    "checks": {
+      "quote_on_page": true,
+      "numbers_on_page": true,
+      "missing_numbers": [],
+      "snippet_clean": true
+    }
+  }
+]

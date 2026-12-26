@@ -41,6 +41,40 @@ class SupersessionGraphPruner:
                 reason=edge.get("reason", ""),
                 effective_date=edge.get("effective_date", ""),
             )
+
+        if settings.ENABLE_SYNTHETIC_DEMO:
+            demo_circ = {
+                "id": "DEMO_CIRC_2026_ATT",
+                "title": "[DEMO] R23 Attendance Condonation Override Circular",
+                "regulation": "R23",
+                "type": "circular",
+                "effective_date": "2026-01-15",
+                "status": "active",
+                "synthetic": True,
+            }
+            demo_target = {
+                "id": "R23_SEC_17",
+                "title": "R23 Sec 17: Attendance Requirements",
+                "regulation": "R23",
+                "type": "regulation",
+                "effective_date": "",
+                "status": "superseded",
+                "synthetic": True,
+            }
+            graph.add_node("DEMO_CIRC_2026_ATT", **demo_circ)
+            if "R23_SEC_17" not in graph:
+                graph.add_node("R23_SEC_17", **demo_target)
+            else:
+                graph.nodes["R23_SEC_17"]["status"] = "superseded"
+            graph.add_edge(
+                "DEMO_CIRC_2026_ATT",
+                "R23_SEC_17",
+                relation="SUPERSEDES",
+                reason="DEMO controlled experiment: synthetic circular overriding R23_SEC_17.",
+                effective_date="2026-01-15",
+                synthetic=True,
+            )
+
         self.graph = graph
 
     def add_supersession(
@@ -233,6 +267,32 @@ class SupersessionGraphPruner:
                         "id": f"injected_{ov_id}",
                         "text": doc_text,
                         "metadata": meta,
+                        "score": 0.99,
+                    }
+                )
+                present_section_ids.add(ov_id)
+            if (
+                not docs
+                and settings.ENABLE_SYNTHETIC_DEMO
+                and ov_id == "DEMO_CIRC_2026_ATT"
+            ):
+                injected_circulars.append(
+                    {
+                        "id": "injected_DEMO_CIRC_2026_ATT",
+                        "text": (
+                            "[DEMO SYNTHETIC CIRCULAR - NOT OFFICIAL] Temporary R23 attendance "
+                            "condonation override: students with 60%-75% attendance on verified "
+                            "medical grounds may apply for condonation."
+                        ),
+                        "metadata": {
+                            "regulation": reg_upper,
+                            "doc_id": "DEMO_CIRC_2026_ATT",
+                            "section_id": "DEMO_CIRC_2026_ATT",
+                            "title": "[DEMO] R23 Attendance Condonation Override Circular",
+                            "page": 1,
+                            "status": "active",
+                            "synthetic": True,
+                        },
                         "score": 0.99,
                     }
                 )

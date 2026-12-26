@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { HeroRegulationPanel } from "../components/three/ThreePanels";
+import { useAuth } from "../context/AuthContext";
+import { useMotionPreference } from "../components/three/ThreeGuardrails";
 import {
   ArrowRight,
   Cpu,
@@ -82,8 +84,17 @@ const ROLE_CARDS = [
 ];
 
 export default function HomePage() {
+  const { user, logout } = useAuth();
+  const { reduceMotion, toggleReduceMotion } = useMotionPreference();
   const [selectedReg, setSelectedReg] = useState("R23");
   const [scrollProgress, setScrollProgress] = useState(0);
+
+  const dashboardPath =
+    user?.role === "admin"
+      ? "/admin"
+      : user?.role === "faculty" || user?.role === "hod"
+      ? "/staff"
+      : "/student";
 
   useEffect(() => {
     const onScroll = () => {
@@ -115,18 +126,38 @@ export default function HomePage() {
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-5 py-2.5 text-sm font-bold text-white shadow hover:bg-accent-600"
-            >
-              Launch Demo / Sign In <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/signup"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/20"
-            >
-              Student Signup (Regd. No.)
-            </Link>
+            {user ? (
+              <>
+                <Link
+                  to={dashboardPath}
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-accent-600"
+                >
+                  Open My Dashboard ({user.regd_no || user.email}) <ArrowRight className="h-4 w-4" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+                >
+                  Sign Out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-accent-600"
+                >
+                  Sign In <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/signup"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+                >
+                  Student Signup (Regd. No.)
+                </Link>
+              </>
+            )}
           </div>
         </div>
 
@@ -198,7 +229,7 @@ export default function HomePage() {
       </section>
 
       {/* 4-Step Pipeline */}
-      <section>
+      <section id="how-it-works" className="scroll-mt-20">
         <div className="mb-5">
           <h2 className="text-2xl font-bold text-ink-primary">
             Two-Gate RAG Pipeline
@@ -235,7 +266,7 @@ export default function HomePage() {
       </section>
 
       {/* Regulation Cohorts */}
-      <section>
+      <section id="regulations" className="scroll-mt-20">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-2xl font-bold text-ink-primary">
@@ -274,7 +305,7 @@ export default function HomePage() {
       </section>
 
       {/* Role-Based Portals */}
-      <section>
+      <section id="roles" className="scroll-mt-20">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-2xl font-bold text-ink-primary">
@@ -311,7 +342,7 @@ export default function HomePage() {
       </section>
 
       {/* Architecture Overview */}
-      <section className="rounded-2xl border border-surface-border bg-surface-card p-6 md:p-8">
+      <section id="architecture" className="scroll-mt-20 rounded-2xl border border-surface-border bg-surface-card p-6 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary-600">
@@ -335,6 +366,18 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-surface-border pt-6 text-xs text-ink-muted">
+        <span>AcadGuard AI · Two-Gate Academic Regulation &amp; Placement Assistant</span>
+        <button
+          type="button"
+          onClick={toggleReduceMotion}
+          aria-pressed={reduceMotion}
+          className="rounded-md px-2 py-1 text-[11px] font-medium text-ink-muted underline-offset-2 hover:bg-surface-subtle hover:text-ink-primary hover:underline"
+        >
+          {reduceMotion ? "Enable 3D motion" : "Reduce motion (2D view)"}
+        </button>
+      </footer>
     </main>
   );
 }

@@ -35,6 +35,21 @@ function ProtectedRoute({ children, allowedRoles = null }) {
   return children;
 }
 
+function PublicOnlyHome() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="py-16 text-center text-sm text-ink-muted">
+        Loading session...
+      </div>
+    );
+  }
+  if (user) {
+    return <Navigate to={roleHome(user.role)} replace />;
+  }
+  return <HomePage />;
+}
+
 const ROUTE_TITLES = {
   "/": "AcadGuard AI — Two-Gate Academic Portal",
   "/login": "Sign In — AcadGuard AI",
@@ -63,7 +78,7 @@ export default function App() {
             <Navbar />
             <div className="flex-1">
               <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<PublicOnlyHome />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
             <Route

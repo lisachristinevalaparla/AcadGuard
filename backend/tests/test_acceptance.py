@@ -19,10 +19,10 @@ NON_LATIN_RE = re.compile(r"[\u0400-\u04ff\u0600-\u06ff\u0900-\u097f\u4e00-\u9ff
 
 
 def test_no_cross_regulation_leakage_with_cache():
-    """R23 never sees R26 chunks even with caching enabled and R26 mentioned in query."""
+    """R23 never sees R20 chunks even with caching enabled and R20 mentioned in query."""
     _RETRIEVAL_CACHE._store.clear()
     rag = TwoGateRAG()
-    q = "What is the minimum attendance required under R26?"
+    q = "What is the maximum duration to complete the B.Tech program under R20?"
 
     with patch.object(
         rag,
@@ -30,15 +30,15 @@ def test_no_cross_regulation_leakage_with_cache():
         return_value=("Grounded answer.", None, 10.0, 20.0),
     ):
         r23 = rag.query(query=q, regulation="R23")
-        r26 = rag.query(query=q, regulation="R26")
+        r20 = rag.query(query=q, regulation="R20")
 
     assert r23.audit_log.gate1.regulation == "R23"
-    assert r26.audit_log.gate1.regulation == "R26"
+    assert r20.audit_log.gate1.regulation == "R20"
     assert all(c.regulation == "R23" for c in r23.citations)
-    assert all(c.regulation == "R26" for c in r26.citations)
+    assert all(c.regulation == "R20" for c in r20.citations)
 
     cache_regs = {k[1] for k in _RETRIEVAL_CACHE._store.keys()}
-    assert "R23" in cache_regs and "R26" in cache_regs
+    assert "R23" in cache_regs and "R20" in cache_regs
 
 
 def test_user_isolation_and_regulation_collection_unchanged():

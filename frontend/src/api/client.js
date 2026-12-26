@@ -162,6 +162,12 @@ export const api = {
     http
       .delete("/admin/supersessions", { params: { source, target } })
       .then((r) => r.data),
+  getAdminFaqs: (params = {}) =>
+    http.get("/admin/faq", { params }).then((r) => r.data),
+  createAdminFaq: (payload) =>
+    http.post("/admin/faq", payload).then((r) => r.data),
+  updateAdminFaq: (faqId, payload) =>
+    http.put(`/admin/faq/${faqId}`, payload).then((r) => r.data),
 
   // Staff & HOD
   staffChat: (payload) =>

@@ -14,7 +14,13 @@ def test_resolve_code_model_prefers_coder_when_pulled():
     """Return CODE_MODEL and short keep_alive when qwen2.5-coder:3b is in /api/tags."""
     mock_resp = MagicMock()
     mock_resp.status_code = 200
-    mock_resp.json.return_value = {"models": [{"name": "qwen2.5-coder:3b"}, {"name": "qwen2.5:3b"}]}
+    mock_resp.json.return_value = {
+        "models": [
+            {"name": settings.CODE_MODEL},
+            {"name": "qwen2.5-coder:3b"},
+            {"name": "qwen2.5:3b"},
+        ]
+    }
 
     mock_client = MagicMock()
     mock_client.__enter__.return_value = mock_client

@@ -8,6 +8,7 @@ import {
   Image as ImageIcon,
   MessageSquarePlus,
   Paperclip,
+  Reply,
   RotateCcw,
   Send,
   Shield,
@@ -76,7 +77,8 @@ export default function StudentDashboard() {
   const [messages, setMessages] = useState([]);
   const [question, setQuestion] = useState("");
   const [chatMode, setChatMode] = useState("auto");
-  const [codeSolutionMode, setCodeSolutionMode] = useState("auto");
+  const [codeSolutionMode, setCodeSolutionMode] = useState("full");
+  const [replyTo, setReplyTo] = useState(null);
   const [detailLevel, setDetailLevel] = useState("short");
   const [statusText, setStatusText] = useState("");
   const [streaming, setStreaming] = useState(false);
@@ -220,15 +222,24 @@ export default function StudentDashboard() {
       }
 
       const userMsgId = `u_${Date.now()}`;
+      const activeReply = replyTo;
+      const effectiveQuestion = activeReply
+        ? `[Replying to previous message: "${activeReply.snippet}"]\n\n${trimmed}`
+        : trimmed;
 
       setMessages((prev) => [
         ...prev,
-        { id: userMsgId, role: "user", content: trimmed },
+        {
+          id: userMsgId,
+          role: "user",
+          content: trimmed,
+          replySnippet: activeReply?.snippet || null,
+        },
         {
           id: botMsgId,
           role: "assistant",
           content: "",
-          originalQuestion: trimmed,
+          originalQuestion: effectiveQuestion,
           citations: [],
           audit_log: null,
           clarification_required: false,
@@ -236,9 +247,10 @@ export default function StudentDashboard() {
         },
       ]);
       setQuestion("");
+      setReplyTo(null);
 
       const payload = {
-        question: trimmed,
+        question: effectiveQuestion,
         session_id: sessionId,
         detail_level: detailLevel,
         mode: chatMode,
@@ -251,16 +263,13 @@ export default function StudentDashboard() {
       setStatusText("Checking your regulation...");
       const controller = new AbortController();
       abortRef.current = controller;
+      let bufferedReply = "";
       await api.streamChat(payload, {
         signal: controller.signal,
         onStatus: (msg) => setStatusText(msg),
         onToken: (token) => {
-          setStatusText("");
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === botMsgId ? { ...m, content: m.content + token } : m
-            )
-          );
+          bufferedReply += token;
+          setStatusText("Preparing full answer...");
         },
         onDone: (evt) => {
           setStatusText("");
@@ -269,8 +278,12 @@ export default function StudentDashboard() {
               m.id === botMsgId
                 ? {
                     ...m,
+                    content: bufferedReply || m.content,
                     citations: evt.citations || [],
                     actions: evt.actions || [],
+                    follow_ups: evt.follow_ups || [],
+                    faq_badge: evt.faq_badge || null,
+                    faq_id: evt.faq_id || null,
                     audit_log: evt.audit_log || null,
                     clarification_required: Boolean(evt.clarification_required),
                     available_regulations: evt.available_regulations || [],
@@ -334,6 +347,9 @@ export default function StudentDashboard() {
 
   const getSuggestedFollowUps = (msg) => {
     if (msg.clarification_required) return [];
+    if (Array.isArray(msg.follow_ups) && msg.follow_ups.length > 0) {
+      return msg.follow_ups;
+    }
     if (chatMode === "code") {
       return ["Explain time & space complexity", "Show edge cases to test"];
     }
@@ -439,7 +455,9 @@ export default function StudentDashboard() {
             </span>
           )}
           <span className="text-[11px] text-ink-muted">
-            Wrong? Ask the Exam Branch to correct your profile.
+            {currentReg === "R16"
+              ? "Regulation inferred; confirm with the Exam Branch."
+              : "Wrong? Ask the Exam Branch to correct your profile."}
           </span>
         </div>
       </section>
@@ -556,7 +574,12 @@ export default function StudentDashboard() {
               if (msg.role === "user") {
                 return (
                   <div key={msg.id} className="flex justify-end">
-                    <div className="max-w-xl rounded-2xl rounded-br-sm bg-primary-600 px-4 py-2.5 text-sm text-white">
+                    <div className="max-w-xl rounded-2xl rounded-br-sm bg-gradient-to-br from-primary-600 to-indigo-600 px-4 py-2.5 text-sm text-white shadow-sm">
+                      {msg.replySnippet && (
+                        <div className="mb-1.5 rounded border-l-2 border-white/60 bg-black/15 px-2 py-1 text-[11px] opacity-90">
+                          Replying to: {msg.replySnippet}
+                        </div>
+                      )}
                       {msg.content}
                     </div>
                   </div>
@@ -566,7 +589,7 @@ export default function StudentDashboard() {
               return (
                 <div
                   key={msg.id}
-                  className="rounded-2xl border border-surface-border bg-surface-canvas p-4"
+                  className="rounded-2xl border border-surface-border/80 bg-white p-5 shadow-sm transition"
                 >
                   {msg.clarification_required && (
                     <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
@@ -591,14 +614,38 @@ export default function StudentDashboard() {
                     </div>
                   )}
 
+                  {msg.faq_badge && (
+                    <div className="mb-2">
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                          msg.faq_badge === "Verified by Exam Branch"
+                            ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                            : "border-teal-300 bg-teal-50 text-teal-800"
+                        }`}
+                      >
+                        <Shield className="h-3 w-3" />
+                        {msg.faq_badge}
+                      </span>
+                    </div>
+                  )}
+
                   {msg.content ? (
                     <MarkdownMessage
                       content={msg.content}
                       citations={msg.citations}
                     />
                   ) : (
-                    <div className="text-sm text-ink-muted">
-                      {streaming ? statusText || "Thinking..." : ""}
+                    <div className="space-y-2 py-1">
+                      <div className="flex items-center gap-2 text-xs font-medium text-primary-700">
+                        <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-primary-600" />
+                        <span>{streaming ? statusText || "Thinking..." : ""}</span>
+                      </div>
+                      {streaming && (
+                        <div className="space-y-1.5">
+                          <div className="h-2.5 w-3/4 animate-pulse rounded-full bg-surface-subtle" />
+                          <div className="h-2.5 w-1/2 animate-pulse rounded-full bg-surface-subtle" />
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -661,6 +708,19 @@ export default function StudentDashboard() {
                   {msg.content && !streaming && (
                     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-surface-border/60 pt-2">
                       <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setReplyTo({
+                              id: msg.id,
+                              snippet: (msg.content || "").replace(/\s+/g, " ").slice(0, 260),
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-ink-muted hover:bg-surface-subtle hover:text-ink-primary"
+                        >
+                          <Reply className="h-3.5 w-3.5" />
+                          Reply
+                        </button>
                         <button
                           type="button"
                           onClick={() => handleCopyMessage(msg)}
@@ -789,50 +849,8 @@ export default function StudentDashboard() {
               <PlacementCoachPanel sessionFiles={sessionFiles} />
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-ink-muted">
-                  Mode:
-                </span>
-                {CHAT_MODES.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setChatMode(m.id)}
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
-                      chatMode === m.id
-                        ? "bg-primary-600 text-white"
-                        : "bg-surface-subtle text-ink-secondary hover:bg-primary-50 hover:text-primary-700"
-                    }`}
-                  >
-                    {m.label}
-                  </button>
-                ))}
-                {chatMode === "code" && (
-                  <div className="ml-2 flex items-center gap-1 rounded-full bg-surface-subtle p-0.5 ring-1 ring-surface-border">
-                    {[
-                      { id: "auto", label: "Auto (Hints for Labs)" },
-                      { id: "hint", label: "Hints only" },
-                      { id: "full", label: "Full solution" },
-                    ].map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setCodeSolutionMode(opt.id)}
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold transition ${
-                          codeSolutionMode === opt.id
-                            ? "bg-indigo-600 text-white"
-                            : "text-ink-secondary hover:text-ink-primary"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-surface-border bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-secondary hover:border-primary-500 hover:text-primary-700">
+            <div className="flex items-center justify-end">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-surface-border bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-secondary shadow-xs transition hover:border-primary-500 hover:text-primary-700">
                 <FileUp className="h-3.5 w-3.5" />
                 <span>{uploadingFile ? "Uploading..." : "Attach PDF/DOCX/TXT"}</span>
                 <input
@@ -844,6 +862,25 @@ export default function StudentDashboard() {
                 />
               </label>
             </div>
+
+            {replyTo && (
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-primary-200 bg-primary-50/70 px-3 py-1.5 text-xs text-primary-900">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Reply className="h-3.5 w-3.5 shrink-0 text-primary-600" />
+                  <span className="truncate">
+                    <span className="font-semibold">Replying to:</span> {replyTo.snippet}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setReplyTo(null)}
+                  className="rounded p-0.5 text-primary-700 hover:bg-primary-100"
+                  aria-label="Cancel reply"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
 
             <form
               onSubmit={(e) => {
@@ -890,19 +927,27 @@ export default function StudentDashboard() {
                 />
               </label>
               <textarea
-                rows={1}
+                rows={2}
                 value={question}
-                onChange={(e) => setQuestion(e.target.value)}
+                onChange={(e) => {
+                  setQuestion(e.target.value);
+                  e.target.style.height = "auto";
+                  const nextH = Math.min(e.target.scrollHeight, 192);
+                  e.target.style.height = `${nextH}px`;
+                  e.target.style.overflowY =
+                    e.target.scrollHeight > 192 ? "auto" : "hidden";
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
+                    e.currentTarget.style.height = "auto";
                     sendQuestion(question);
                   }
                 }}
                 placeholder={`Ask about ${
                   currentReg || "your"
                 } rules, placements, or code... (Enter to send, Shift+Enter for new line)`}
-                className="min-h-[42px] max-h-32 flex-1 resize-y rounded-xl border border-surface-border px-4 py-2 text-sm focus:border-primary-500 focus:outline-none"
+                className="min-h-[58px] max-h-48 flex-1 resize-none overflow-hidden rounded-xl border border-surface-border bg-white px-4 py-2.5 text-sm leading-relaxed focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
               />
               {streaming ? (
                 <button

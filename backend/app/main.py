@@ -1,6 +1,7 @@
 """FastAPI application entrypoint and REST/SSE API routes for AcadGuard AI."""
 
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 import json
 import logging
 import os
@@ -70,9 +71,13 @@ from app.ingest import (
     ingest_pdf,
 )
 from app.rag_pipeline import PERF_HISTORY, get_reranker, two_gate_rag
+from app.verified_faq import load_faq_entries, save_faq_entries, verify_faq_entry
 from app.schemas import (
     ChatQueryResponse,
     CircularSupersessionInput,
+    FaqCreateRequest,
+    FaqEntry,
+    FaqUpdateRequest,
     DocumentListItem,
     LoginRequest,
     ProfileUpdateRequest,
@@ -103,7 +108,7 @@ class APIError(Exception):
 class ChatEndpointRequest(BaseModel):
     """Request body for POST /api/chat and POST /api/chat/stream."""
 
-    question: str = Field(..., min_length=3, max_length=1000)
+    question: str = Field(default="", max_length=5000)
     session_id: Optional[int] = None
     regulation_override: Optional[str] = Field(default=None, max_length=16)
     scope: Optional[str] = Field(default=None, max_length=32)
@@ -1019,6 +1024,93 @@ def delete_supersession(
         "target": target,
         "edges": graph_pruner.raw_data.get("edges", []),
     }
+
+
+@app.get("/api/admin/faq")
+def list_admin_faqs(
+    regulation: Optional[str] = Query(default=None),
+    status_filter: Optional[str] = Query(default=None, alias="status"),
+    _admin: User = Depends(require_roles("admin")),
+) -> List[Dict[str, Any]]:
+    """List Verified FAQ entries for Exam Branch review (admin only)."""
+    entries = load_faq_entries()
+    if regulation:
+        reg_up = regulation.strip().upper()
+        entries = [e for e in entries if str(e.get("regulation", "")).upper() == reg_up]
+    if status_filter:
+        st_low = status_filter.strip().lower()
+        entries = [e for e in entries if str(e.get("status", "")).lower() == st_low]
+    return entries
+
+
+@app.post("/api/admin/faq", status_code=status.HTTP_201_CREATED)
+def create_admin_faq(
+    payload: FaqCreateRequest,
+    _admin: User = Depends(require_roles("admin")),
+) -> Dict[str, Any]:
+    """Create a new FAQ draft and run deterministic PDF checks (admin only)."""
+    entries = load_faq_entries()
+    reg_up = payload.regulation.strip().upper()
+    new_id = f"FAQ_{reg_up}_{len(entries) + 1:03d}"
+    draft = {
+        "id": new_id,
+        "regulation": reg_up,
+        "question": payload.question.strip(),
+        "alt_phrasings": [a.strip() for a in payload.alt_phrasings if a.strip()],
+        "answer": payload.answer.strip(),
+        "source_clauses": [sc.model_dump() for sc in payload.source_clauses],
+        "status": "draft",
+        "verified_by": None,
+        "verified_on": None,
+    }
+    checked = verify_faq_entry(draft)
+    entries.append(checked)
+    save_faq_entries(entries)
+    return checked
+
+
+@app.put("/api/admin/faq/{faq_id}")
+def update_admin_faq(
+    faq_id: str,
+    payload: FaqUpdateRequest,
+    admin: User = Depends(require_roles("admin")),
+) -> Dict[str, Any]:
+    """Approve, edit, or reject a Verified FAQ entry (admin only)."""
+    entries = load_faq_entries()
+    target_idx = next((i for i, e in enumerate(entries) if e.get("id") == faq_id), None)
+    if target_idx is None:
+        raise APIError(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"FAQ entry '{faq_id}' not found.",
+            code="FAQ_NOT_FOUND",
+        )
+
+    entry = dict(entries[target_idx])
+    if payload.action == "approve":
+        entry["status"] = "verified"
+        entry["verified_by"] = admin.email or admin.full_name
+        entry["verified_on"] = datetime.now(timezone.utc).date().isoformat()
+    elif payload.action == "reject":
+        entry["status"] = "rejected"
+        entry["verified_by"] = None
+        entry["verified_on"] = None
+    elif payload.action == "edit":
+        if payload.question is not None:
+            entry["question"] = payload.question.strip()
+        if payload.alt_phrasings is not None:
+            entry["alt_phrasings"] = [a.strip() for a in payload.alt_phrasings if a.strip()]
+        if payload.answer is not None:
+            entry["answer"] = payload.answer.strip()
+        if payload.source_clauses is not None:
+            entry["source_clauses"] = [sc.model_dump() for sc in payload.source_clauses]
+        entry["status"] = "draft"
+        entry["verified_by"] = None
+        entry["verified_on"] = None
+        entry = verify_faq_entry(entry)
+
+    entries[target_idx] = entry
+    save_faq_entries(entries)
+    return entry
 
 
 @app.get("/api/staff/cohort-lookup")

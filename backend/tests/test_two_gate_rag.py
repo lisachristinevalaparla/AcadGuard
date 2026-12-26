@@ -278,3 +278,17 @@ def test_hype_vectors_exclude_quarantined_and_delete_on_doc_removal():
     removed = delete_hype_for_doc("TEST_HYPE_DOC", collection_name=test_col)
     assert removed == 2
     assert hcol.count() == 0
+
+
+def test_missing_regulation_r26_returns_not_uploaded_message():
+    """Any regulation with 0 indexed chunks (e.g. R26) returns the exact not-uploaded message."""
+    rag = TwoGateRAG()
+    resp = rag.query(
+        query="What is the minimum attendance required?",
+        regulation="R26",
+        user_identifier="26FE1A0501",
+    )
+    assert resp.answer == "The R26 regulation has not been uploaded yet. Please contact the Exam Branch."
+    assert resp.citations == []
+    assert resp.audit_log.gate1.status == "NOT_UPLOADED"
+    assert resp.audit_log.gate1.chunks_retrieved == 0

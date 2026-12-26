@@ -44,16 +44,42 @@ export default function AdminDashboard() {
   const [effectiveDate, setEffectiveDate] = useState("2026-12-01");
   const [savingEdge, setSavingEdge] = useState(false);
 
+  // Verified FAQ review state
+  const [faqs, setFaqs] = useState([]);
+  const [faqStatusFilter, setFaqStatusFilter] = useState("all");
+  const [editingFaqId, setEditingFaqId] = useState(null);
+  const [editFaqQ, setEditFaqQ] = useState("");
+  const [editFaqAns, setEditFaqAns] = useState("");
+
   const loadAll = async () => {
     try {
-      const [docs, sup] = await Promise.all([
+      const [docs, sup, faqRows] = await Promise.all([
         api.listDocuments(),
         api.getSupersessions(),
+        api.getAdminFaqs(),
       ]);
       setDocuments(docs);
       setGraph(sup);
+      setFaqs(Array.isArray(faqRows) ? faqRows : []);
     } catch (err) {
       setErrorMsg(err.message || "Failed to load admin data.");
+    }
+  };
+
+  const handleFaqAction = async (faqId, action) => {
+    setErrorMsg("");
+    setStatusMsg("");
+    try {
+      const payload =
+        action === "edit"
+          ? { action: "edit", question: editFaqQ, answer: editFaqAns }
+          : { action };
+      await api.updateAdminFaq(faqId, payload);
+      setEditingFaqId(null);
+      setStatusMsg(`FAQ ${faqId} updated (${action}).`);
+      await loadAll();
+    } catch (err) {
+      setErrorMsg(err.message || `Failed to ${action} FAQ.`);
     }
   };
 
@@ -525,6 +551,135 @@ export default function AdminDashboard() {
               )}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      {/* Verified FAQ Review Panel */}
+      <section className="mt-6 rounded-xl border border-surface-border bg-white p-6 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-bold text-ink">Verified FAQ Review (Exam Branch)</h2>
+            <p className="text-xs text-ink-muted">
+              Only admin-approved entries show &ldquo;Verified by Exam Branch&rdquo;. Machine-checked entries show &ldquo;Checked against the regulation&rdquo;.
+            </p>
+          </div>
+          <select
+            value={faqStatusFilter}
+            onChange={(e) => setFaqStatusFilter(e.target.value)}
+            className="rounded-lg border border-surface-border px-3 py-1.5 text-xs"
+          >
+            <option value="all">All statuses ({faqs.length})</option>
+            <option value="needs_review">Needs review</option>
+            <option value="machine_checked">Machine checked</option>
+            <option value="verified">Verified</option>
+            <option value="draft">Draft</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+
+        <div className="mt-4 space-y-3">
+          {faqs
+            .filter((f) => faqStatusFilter === "all" || f.status === faqStatusFilter)
+            .map((f) => (
+              <div
+                key={f.id}
+                className="rounded-lg border border-surface-border bg-surface-subtle/40 p-3 text-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-ink">{f.id}</span>
+                    <span className="rounded bg-primary-50 px-2 py-0.5 font-semibold text-primary-700">
+                      {f.regulation}
+                    </span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 font-semibold ${
+                        f.status === "verified"
+                          ? "bg-emerald-100 text-emerald-800"
+                          : f.status === "needs_review"
+                          ? "bg-amber-100 text-amber-800"
+                          : f.status === "rejected"
+                          ? "bg-red-100 text-red-800"
+                          : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      {f.status}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleFaqAction(f.id, "approve")}
+                      className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white hover:bg-emerald-700"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingFaqId(f.id);
+                        setEditFaqQ(f.question);
+                        setEditFaqAns(f.answer);
+                      }}
+                      className="rounded border border-surface-border bg-white px-2.5 py-1 font-semibold text-ink hover:bg-surface-subtle"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleFaqAction(f.id, "reject")}
+                      className="rounded bg-red-50 px-2.5 py-1 font-semibold text-red-700 hover:bg-red-100"
+                    >
+                      Reject
+                    </button>
+                  </div>
+                </div>
+
+                {editingFaqId === f.id ? (
+                  <div className="mt-3 space-y-2">
+                    <input
+                      type="text"
+                      value={editFaqQ}
+                      onChange={(e) => setEditFaqQ(e.target.value)}
+                      className="w-full rounded border border-surface-border px-2.5 py-1.5 text-xs"
+                    />
+                    <textarea
+                      rows={3}
+                      value={editFaqAns}
+                      onChange={(e) => setEditFaqAns(e.target.value)}
+                      className="w-full rounded border border-surface-border px-2.5 py-1.5 text-xs"
+                    />
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleFaqAction(f.id, "edit")}
+                        className="rounded bg-primary-600 px-3 py-1 font-semibold text-white"
+                      >
+                        Save & Re-check
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingFaqId(null)}
+                        className="rounded border border-surface-border px-3 py-1 text-ink-muted"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <p className="mt-2 font-semibold text-ink">{f.question}</p>
+                    <p className="mt-1 text-ink-muted">{f.answer}</p>
+                    <p className="mt-1 text-[11px] text-ink-muted">
+                      Source:{" "}
+                      {(f.source_clauses || [])
+                        .map((sc) => `${sc.doc} (p.${sc.page})`)
+                        .join(", ")}
+                      {f.verified_by ? ` · Verified by ${f.verified_by} on ${f.verified_on}` : ""}
+                    </p>
+                  </>
+                )}
+              </div>
+            ))}
         </div>
       </section>
     </main>

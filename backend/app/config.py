@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     DATA_DIR: Path = DATA_DIR
     SYNONYMS_PATH: Path = (DATA_DIR / "synonyms.json").resolve()
     HYPE_CACHE_PATH: Path = (DATA_DIR / "hype_cache.json").resolve()
+    VERIFIED_FAQ_PATH: Path = (DATA_DIR / "verified_faq.json").resolve()
     PDFS_DIR: Path = (DATA_DIR / "raw_pdfs").resolve()
     USER_UPLOADS_DIR: Path = (DATA_DIR / "user_uploads").resolve()
     GENERATED_DIR: Path = (DATA_DIR / "generated").resolve()
@@ -63,6 +64,8 @@ class Settings(BaseSettings):
     ABSTENTION_ENABLED: bool = False
     ABSTENTION_RERANK_THRESHOLD: float = 0.0
     ABSTENTION_TERM_COVERAGE_THRESHOLD: float = 0.25
+    ENABLE_SYNTHETIC_DEMO: bool = False
+    VERIFIED_FAQ_THRESHOLD: float = 0.86
     USER_DOCS_COLLECTION_NAME: str = "user_docs"
     USER_UPLOAD_MAX_BYTES: int = 10 * 1024 * 1024
     USER_UPLOAD_MAX_FILES_PER_SESSION: int = 5
@@ -73,9 +76,9 @@ class Settings(BaseSettings):
 
     # Ollama Local LLM
     OLLAMA_HOST: str = "http://localhost:11434"
-    OLLAMA_MODEL: str = "qwen2.5:0.5b"
+    OLLAMA_MODEL: str = "qwen2.5:1.5b"
     OLLAMA_KEEP_ALIVE: str = "60m"
-    CODE_MODEL: str = "qwen2.5:0.5b"
+    CODE_MODEL: str = "qwen2.5:1.5b"
     CODE_MODEL_KEEP_ALIVE: str = "2m"
     OLLAMA_NUM_CTX: int = 1024
     OLLAMA_NUM_PREDICT: int = 220

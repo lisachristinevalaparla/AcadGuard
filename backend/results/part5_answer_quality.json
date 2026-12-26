@@ -1,0 +1,196 @@
+{
+  "model": "qwen2.5:1.5b",
+  "n": 10,
+  "before": [
+    {
+      "id": "AQ01",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "preview": "The exam pattern for the Engineering curriculum as per the R23 Regulation (R23) is as follows: - **T"
+    },
+    {
+      "id": "AQ02",
+      "faithful": false,
+      "correct": true,
+      "raw_source": false,
+      "preview": "The marks for the theory subject are distributed as follows: 30 marks for Internal Assessment and 70"
+    },
+    {
+      "id": "AQ03",
+      "faithful": false,
+      "correct": true,
+      "raw_source": false,
+      "preview": "The exam pattern for the theory subject in this regulation is as follows: - **Marks Distribution**: "
+    },
+    {
+      "id": "AQ04",
+      "faithful": true,
+      "correct": true,
+      "raw_source": true,
+      "preview": "The exam pattern for the subject with design and/or drawing, such as Engineering Graphics, Engineeri"
+    },
+    {
+      "id": "AQ05",
+      "faithful": false,
+      "correct": true,
+      "raw_source": false,
+      "preview": "The exam pattern for the R16 Regulation includes: - Part-A and Part-B each worth 35 marks, totaling "
+    },
+    {
+      "id": "AQ06",
+      "faithful": true,
+      "correct": true,
+      "raw_source": true,
+      "preview": "The attendance rule for students, as per Regulation R23, considers both offline and online attendanc"
+    },
+    {
+      "id": "AQ07",
+      "faithful": true,
+      "correct": true,
+      "raw_source": true,
+      "preview": "According to the R23 Regulation (R23), the minimum attendance required for condonation is 75% of the"
+    },
+    {
+      "id": "AQ08",
+      "faithful": true,
+      "correct": true,
+      "raw_source": true,
+      "preview": "Under R23, for theory courses, the distribution of marks between Continuous Internal Assessment (CIA"
+    },
+    {
+      "id": "AQ09",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "preview": "Under R20, the CIE (Class Internal Examination) and SEE (School Examination) marks split for theory "
+    },
+    {
+      "id": "AQ10",
+      "faithful": true,
+      "correct": true,
+      "raw_source": true,
+      "preview": "The minimum attendance required to write R16 university exams is 75% of the aggregate of all subject"
+    }
+  ],
+  "after": [
+    {
+      "id": "AQ01",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "backend": "ollama:qwen2.5:1.5b",
+      "citations": [
+        "R23 Regulations \u00b7 p.7",
+        "R23 Regulations \u00b7 p.9"
+      ],
+      "preview": "For the engineering curriculum in 2023, the assessment pattern is as follows: - **Theory Subjects:** - Internal Evaluati"
+    },
+    {
+      "id": "AQ02",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "backend": "ollama:qwen2.5:1.5b",
+      "citations": [
+        "R23 Regulations \u00b7 p.7",
+        "R23 Regulations \u00b7 p.9",
+        "R23 Regulations \u00b7 p.8"
+      ],
+      "preview": "For the theory subject, the distribution is 30 marks for Internal Evaluation and 70 marks for the End-Examination. For t"
+    },
+    {
+      "id": "AQ03",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "backend": "ollama:qwen2.5:1.5b",
+      "citations": [
+        "R20 Regulations \u00b7 Sec 9 \u00b7 p.6",
+        "R20 Regulations \u00b7 p.7"
+      ],
+      "preview": "For theory subjects, 30 marks are allocated for Internal Evaluation, and 70 marks for End Examinations. For practical su"
+    },
+    {
+      "id": "AQ04",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "backend": "ollama:qwen2.5:1.5b",
+      "citations": [
+        "R19 Regulations \u00b7 p.2"
+      ],
+      "preview": "For subjects with design and/or drawing, such as Engineering Graphics, Engineering Drawing, and Machine Drawing, the dis"
+    },
+    {
+      "id": "AQ05",
+      "faithful": true,
+      "correct": false,
+      "raw_source": false,
+      "backend": "ollama:qwen2.5:1.5b",
+      "citations": [],
+      "preview": "This was not found in R16 regulations. Please contact the Exam Branch."
+    },
+    {
+      "id": "AQ06",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "backend": "ollama:qwen2.5:1.5b",
+      "citations": [
+        "R23 Regulations \u00b7 Sec 17 \u00b7 p.15"
+      ],
+      "preview": "The attendance rule for students in the induction program is to maintain attendance as per AICTE norms. This means the s"
+    },
+    {
+      "id": "AQ07",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "backend": "ollama:qwen2.5:1.5b",
+      "citations": [
+        "R23 Regulations \u00b7 Sec 18 \u00b7 p.16",
+        "R23 Regulations \u00b7 Sec 17 \u00b7 p.15",
+        "R23 Regulations \u00b7 Sec 23 \u00b7 p.19"
+      ],
+      "preview": "The minimum attendance required for condonation is 75% in aggregate of all subjects."
+    },
+    {
+      "id": "AQ08",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "backend": "ollama:qwen2.5:1.5b",
+      "citations": [
+        "R23 Regulations \u00b7 p.7",
+        "R23 Regulations \u00b7 Sec 9 \u00b7 p.6"
+      ],
+      "preview": "For theory courses, the distribution is 30 marks for Internal Evaluation and 70 marks for the End-Examination."
+    },
+    {
+      "id": "AQ09",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "backend": "ollama:qwen2.5:1.5b",
+      "citations": [
+        "R20 Regulations \u00b7 Sec 9 \u00b7 p.6",
+        "R20 Regulations \u00b7 p.7"
+      ],
+      "preview": "For theory courses, the CIE (Consolidated Internal Examination) and SEE (Semester End Examination) marks are split as fo"
+    },
+    {
+      "id": "AQ10",
+      "faithful": true,
+      "correct": true,
+      "raw_source": false,
+      "backend": "ollama:qwen2.5:1.5b",
+      "citations": [
+        "R16 Regulations \u00b7 Sec 4 \u00b7 p.4",
+        "R16 Regulations \u00b7 Sec 5 \u00b7 p.4",
+        "R16 Regulations \u00b7 Sec 3 \u00b7 p.8"
+      ],
+      "preview": "4. Attendance Requirements 1. A student is eligible to write the University examinations if he acquires a minimum of 75%"
+    }
+  ]
+}

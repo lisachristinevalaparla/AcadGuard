@@ -1,0 +1,452 @@
+{
+  "qwen2.5:0.5b": {
+    "mean_ttft_ms": 5170.8,
+    "mean_total_ms": 5278.4,
+    "faithful_pct": 100.0,
+    "correct_pct": 0.0,
+    "ps": [
+      {
+        "name": "qwen2.5:0.5b",
+        "model": "qwen2.5:0.5b",
+        "size": 486067403,
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "494.03M",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-23T22:32:08.6898297+05:30",
+        "size_vram": 0,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ],
+    "rows": [
+      {
+        "id": "G043",
+        "reg": "R23",
+        "ttft_ms": 8257.06,
+        "total_ms": 8386.47,
+        "load_ms": 2597.85,
+        "prompt_toks": 294,
+        "out_toks": 3,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "not found"
+      },
+      {
+        "id": "G044",
+        "reg": "R23",
+        "ttft_ms": 5009.21,
+        "total_ms": 5137.14,
+        "load_ms": 25.78,
+        "prompt_toks": 257,
+        "out_toks": 3,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "not found"
+      },
+      {
+        "id": "G046",
+        "reg": "R23",
+        "ttft_ms": 5166.53,
+        "total_ms": 5270.57,
+        "load_ms": 8.13,
+        "prompt_toks": 307,
+        "out_toks": 3,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "not found"
+      },
+      {
+        "id": "G028",
+        "reg": "R20",
+        "ttft_ms": 4744.99,
+        "total_ms": 4852.27,
+        "load_ms": 25.93,
+        "prompt_toks": 283,
+        "out_toks": 3,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "not found"
+      },
+      {
+        "id": "G029",
+        "reg": "R20",
+        "ttft_ms": 4453.96,
+        "total_ms": 4561.88,
+        "load_ms": 14.21,
+        "prompt_toks": 257,
+        "out_toks": 3,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "not found"
+      },
+      {
+        "id": "G031",
+        "reg": "R20",
+        "ttft_ms": 4824.5,
+        "total_ms": 4908.82,
+        "load_ms": 11.66,
+        "prompt_toks": 309,
+        "out_toks": 3,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "not found"
+      },
+      {
+        "id": "G016",
+        "reg": "R19",
+        "ttft_ms": 5099.98,
+        "total_ms": 5206.1,
+        "load_ms": 13.25,
+        "prompt_toks": 319,
+        "out_toks": 3,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "not found"
+      },
+      {
+        "id": "G017",
+        "reg": "R19",
+        "ttft_ms": 4848.75,
+        "total_ms": 4934.63,
+        "load_ms": 17.04,
+        "prompt_toks": 302,
+        "out_toks": 3,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "not found"
+      },
+      {
+        "id": "G001",
+        "reg": "R16",
+        "ttft_ms": 5142.8,
+        "total_ms": 5269.03,
+        "load_ms": 27.74,
+        "prompt_toks": 328,
+        "out_toks": 3,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "not found"
+      },
+      {
+        "id": "G002",
+        "reg": "R16",
+        "ttft_ms": 4160.02,
+        "total_ms": 4257.56,
+        "load_ms": 11.68,
+        "prompt_toks": 209,
+        "out_toks": 3,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "not found"
+      }
+    ]
+  },
+  "qwen2.5:1.5b": {
+    "mean_ttft_ms": 7288.0,
+    "mean_total_ms": 19357.3,
+    "faithful_pct": 100.0,
+    "correct_pct": 70.0,
+    "ps": [
+      {
+        "name": "qwen2.5:1.5b",
+        "model": "qwen2.5:1.5b",
+        "size": 1173136342,
+        "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "1.5B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-23T22:33:20.0923748+05:30",
+        "size_vram": 0,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ],
+    "rows": [
+      {
+        "id": "G043",
+        "reg": "R23",
+        "ttft_ms": 12064.14,
+        "total_ms": 15505.24,
+        "load_ms": 6249.33,
+        "prompt_toks": 294,
+        "out_toks": 32,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "The exam pattern for the theory subject is as follows: - 30 marks for Internal Evaluation - 70 marks for the E"
+      },
+      {
+        "id": "G044",
+        "reg": "R23",
+        "ttft_ms": 5211.2,
+        "total_ms": 15399.57,
+        "load_ms": 23.38,
+        "prompt_toks": 257,
+        "out_toks": 97,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "The attendance rule for eligibility to appear for University external examinations is that a student must achi"
+      },
+      {
+        "id": "G046",
+        "reg": "R23",
+        "ttft_ms": 5429.14,
+        "total_ms": 5729.4,
+        "load_ms": 33.33,
+        "prompt_toks": 307,
+        "out_toks": 4,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "40%"
+      },
+      {
+        "id": "G028",
+        "reg": "R20",
+        "ttft_ms": 5587.3,
+        "total_ms": 14540.29,
+        "load_ms": 13.09,
+        "prompt_toks": 283,
+        "out_toks": 84,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "The exam pattern for the theory subject is as follows: - 70 marks for the semester end examinations. - 30 mark"
+      },
+      {
+        "id": "G029",
+        "reg": "R20",
+        "ttft_ms": 5043.21,
+        "total_ms": 14642.39,
+        "load_ms": 12.53,
+        "prompt_toks": 257,
+        "out_toks": 87,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "The attendance rule for promotion to the next academic year in the B. Tech. (Regular) program is as follows: -"
+      },
+      {
+        "id": "G031",
+        "reg": "R20",
+        "ttft_ms": 5707.25,
+        "total_ms": 6045.63,
+        "load_ms": 18.76,
+        "prompt_toks": 309,
+        "out_toks": 4,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "75%"
+      },
+      {
+        "id": "G016",
+        "reg": "R19",
+        "ttft_ms": 13224.34,
+        "total_ms": 64915.05,
+        "load_ms": 132.95,
+        "prompt_toks": 319,
+        "out_toks": 169,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "The exam pattern for the subject with design and/or drawing and estimation is as follows: - Internal evaluatio"
+      },
+      {
+        "id": "G017",
+        "reg": "R19",
+        "ttft_ms": 7044.39,
+        "total_ms": 14709.15,
+        "load_ms": 218.18,
+        "prompt_toks": 302,
+        "out_toks": 65,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "A student is eligible to write the University examinations if they acquire a minimum of 50% in each subject an"
+      },
+      {
+        "id": "G001",
+        "reg": "R16",
+        "ttft_ms": 5250.27,
+        "total_ms": 30779.1,
+        "load_ms": 50.54,
+        "prompt_toks": 328,
+        "out_toks": 220,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "The exam pattern for the course is as follows: - **Total Marks**: 70 marks per question - **Total Marks for Pa"
+      },
+      {
+        "id": "G002",
+        "reg": "R16",
+        "ttft_ms": 8319.13,
+        "total_ms": 11307.34,
+        "load_ms": 296.76,
+        "prompt_toks": 209,
+        "out_toks": 30,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "A student is eligible to write the University examinations if he acquires a minimum of 75% of attendance in ag"
+      }
+    ]
+  },
+  "qwen2.5:3b": {
+    "mean_ttft_ms": 8408.0,
+    "mean_total_ms": 26194.0,
+    "faithful_pct": 70.0,
+    "correct_pct": 80.0,
+    "ps": [
+      {
+        "name": "qwen2.5:3b",
+        "model": "qwen2.5:3b",
+        "size": 2168371280,
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-23T22:37:19.7300417+05:30",
+        "size_vram": 0,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ],
+    "rows": [
+      {
+        "id": "G043",
+        "reg": "R23",
+        "ttft_ms": 25151.07,
+        "total_ms": 55425.15,
+        "load_ms": 16352.66,
+        "prompt_toks": 294,
+        "out_toks": 146,
+        "faithful": false,
+        "correct": true,
+        "answer_preview": "The exam pattern for the Engineering Curriculum in the 2023 JNTUK B.Tech. R23 Regulations is as follows: For t"
+      },
+      {
+        "id": "G044",
+        "reg": "R23",
+        "ttft_ms": 7141.77,
+        "total_ms": 23783.47,
+        "load_ms": 231.19,
+        "prompt_toks": 257,
+        "out_toks": 85,
+        "faithful": false,
+        "correct": true,
+        "answer_preview": "The attendance rule states that a student shall be eligible to appear for the University external examinations"
+      },
+      {
+        "id": "G046",
+        "reg": "R23",
+        "ttft_ms": 6546.44,
+        "total_ms": 10266.28,
+        "load_ms": 58.97,
+        "prompt_toks": 307,
+        "out_toks": 20,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "Under R23, the minimum aggregate attendance required to write university exams is 75%."
+      },
+      {
+        "id": "G028",
+        "reg": "R20",
+        "ttft_ms": 6611.7,
+        "total_ms": 19350.28,
+        "load_ms": 101.31,
+        "prompt_toks": 283,
+        "out_toks": 69,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "The exam pattern for the semester end theory examinations is as follows: - The total evaluation consists of 70"
+      },
+      {
+        "id": "G029",
+        "reg": "R20",
+        "ttft_ms": 5904.33,
+        "total_ms": 20003.18,
+        "load_ms": 21.9,
+        "prompt_toks": 257,
+        "out_toks": 75,
+        "faithful": false,
+        "correct": true,
+        "answer_preview": "The attendance rule states that a student is eligible to write the University examinations if he acquires a mi"
+      },
+      {
+        "id": "G031",
+        "reg": "R20",
+        "ttft_ms": 6510.61,
+        "total_ms": 10071.61,
+        "load_ms": 44.34,
+        "prompt_toks": 309,
+        "out_toks": 20,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "Under R20, the minimum aggregate attendance required to write university exams is 75%."
+      },
+      {
+        "id": "G016",
+        "reg": "R19",
+        "ttft_ms": 7142.14,
+        "total_ms": 46684.45,
+        "load_ms": 106.78,
+        "prompt_toks": 319,
+        "out_toks": 204,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "The exam pattern for the subject having design and/or drawing, including Engineering Graphics, Engineering Dra"
+      },
+      {
+        "id": "G017",
+        "reg": "R19",
+        "ttft_ms": 6635.24,
+        "total_ms": 40522.78,
+        "load_ms": 53.39,
+        "prompt_toks": 302,
+        "out_toks": 178,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "The attendance rule states that a student is eligible to write the University examinations if they acquire a m"
+      },
+      {
+        "id": "G001",
+        "reg": "R16",
+        "ttft_ms": 7399.14,
+        "total_ms": 24191.43,
+        "load_ms": 58.55,
+        "prompt_toks": 328,
+        "out_toks": 90,
+        "faithful": true,
+        "correct": false,
+        "answer_preview": "The exam pattern for Physics, Engineering Drawing, Machine Drawing, and Estimation subjects is as follows: - I"
+      },
+      {
+        "id": "G002",
+        "reg": "R16",
+        "ttft_ms": 5037.17,
+        "total_ms": 11641.22,
+        "load_ms": 71.39,
+        "prompt_toks": 209,
+        "out_toks": 40,
+        "faithful": true,
+        "correct": true,
+        "answer_preview": "[R16_SEC_4] 1. A student is eligible to write the University examinations if he acquires a minimum of 75% of a"
+      }
+    ]
+  }
+}

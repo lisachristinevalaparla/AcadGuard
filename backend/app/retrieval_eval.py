@@ -80,7 +80,7 @@ def run_retrieval_trace(
     reranker_model: Optional[str] = None,
     use_synonyms: bool = True,
     use_followup: bool = True,
-    use_applies_to: bool = True,
+    use_applies_to: Optional[bool] = None,
     exclude_grace_marks: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Execute retrieval-only Gate 1 + Gate 2 and return a structured diagnostic trace."""
@@ -260,7 +260,7 @@ def _evaluate_item(
     reranker_model: Optional[str] = None,
     use_synonyms: bool = True,
     use_followup: bool = True,
-    use_applies_to: bool = True,
+    use_applies_to: Optional[bool] = None,
     exclude_grace_marks: Optional[bool] = None,
     history: Optional[List[Dict[str, str]]] = None,
 ) -> Dict[str, Any]:
@@ -424,7 +424,7 @@ def run_evaluation(
     reranker_model: Optional[str] = None,
     use_synonyms: bool = True,
     use_followup: bool = True,
-    use_applies_to: bool = True,
+    use_applies_to: Optional[bool] = None,
     exclude_grace_marks: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Run retrieval-only evaluation and optionally write markdown report."""

@@ -6,10 +6,11 @@ const LazyCohortBeacon3D = lazy(() => import("./CohortBeacon3D"));
 const LazySupersessionGraph3D = lazy(() => import("./SupersessionGraph3D"));
 
 const REG_DESCRIPTIONS = {
+  R16: "R16 (2016-18 Batches): Legacy 10-point grading, attendance & grace-marks regulations.",
   R19: "R19 (2019 Batch): 160 credits, 50% subject + 75% aggregate attendance, 25 internal + 75 external.",
   R20: "R20 (2020-22 Batches): 40% subject + 75% aggregate attendance, 30 internal + 70 external.",
   R23: "R23 (2023-25 Batches): 160 credits, 40% subject + 75% aggregate attendance, NEP-aligned curriculum.",
-  R26: "R26 (2026+ Future Cohort): Isolated cohort slot ready for Exam Branch onboarding.",
+  R26: "R26 (coming soon): Future cohort slot — regulation PDF has not been uploaded yet.",
 };
 
 function Hero2DFallback({ selectedReg, onSelectReg }) {
@@ -19,8 +20,8 @@ function Hero2DFallback({ selectedReg, onSelectReg }) {
         <span>Gate 1: Cohort Lock</span>
         <span>Gate 2: Supersession</span>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {["R19", "R20", "R23", "R26"].map((r) => (
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        {["R16", "R19", "R20", "R23", "R26"].map((r) => (
           <button
             key={r}
             type="button"
@@ -31,7 +32,7 @@ function Hero2DFallback({ selectedReg, onSelectReg }) {
                 : "border-slate-700 bg-slate-800 text-slate-200 hover:border-slate-500"
             }`}
           >
-            {r} Layer
+            {r === "R26" ? "R26 (coming soon)" : `${r} Layer`}
           </button>
         ))}
       </div>
