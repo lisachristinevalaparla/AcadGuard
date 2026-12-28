@@ -12,7 +12,6 @@ backend/data/chroma_db/
 backend/data/user_uploads/
 backend/data/generated/
 backend/data/sample_pdfs/
-backend/data/raw_pdfs/
 backend/data/*cache*
 backend/results/*.log
 backups/
